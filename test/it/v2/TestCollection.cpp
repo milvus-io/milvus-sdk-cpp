@@ -577,8 +577,11 @@ TEST_F(UnconnectMilvusMockedTest, AddCollectionStructFieldNullableSubField) {
     auto client = CreateConnectedV2Client(service_, server_.ListenPort());
 
     milvus::StructFieldSchema struct_field;
-    struct_field.WithName("meta").WithMaxCapacity(10).WithNullable(true);
-    struct_field.AddField(milvus::FieldSchema("lang", milvus::DataType::VARCHAR).WithMaxLength(16).WithNullable(true));
+    struct_field.WithName("meta").WithMaxCapacity(10).WithNullable(true).WithExternalField("ext_meta");
+    struct_field.AddField(milvus::FieldSchema("lang", milvus::DataType::VARCHAR)
+                              .WithMaxLength(16)
+                              .WithNullable(true)
+                              .WithExternalField("ext_lang"));
     struct_field.AddField(milvus::FieldSchema("tags", milvus::DataType::ARRAY)
                               .WithElementType(milvus::DataType::INT32)
                               .WithMaxCapacity(8)
@@ -593,8 +596,10 @@ TEST_F(UnconnectMilvusMockedTest, AddCollectionStructFieldNullableSubField) {
             const auto& proto_struct = request->struct_array_field_schema();
             EXPECT_EQ(proto_struct.name(), "meta");
             EXPECT_TRUE(proto_struct.nullable());
+            EXPECT_EQ(proto_struct.external_field(), "ext_meta");
             EXPECT_EQ(proto_struct.fields_size(), 2);
             EXPECT_TRUE(proto_struct.fields(0).element_nullable());
+            EXPECT_EQ(proto_struct.fields(0).external_field(), "ext_lang");
             EXPECT_EQ(proto_struct.fields(1).element_type(), ::milvus::proto::schema::DataType::Array);
             EXPECT_TRUE(proto_struct.fields(1).element_nullable());
             EXPECT_TRUE(proto_struct.fields(1).has_type_schema());

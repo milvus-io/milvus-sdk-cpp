@@ -16,7 +16,7 @@
 
 include_guard(GLOBAL)
 
-set(PROTO_COMMIT 3c2afcbf9ce6d5c24757d951e530974eabdc5711)
+set(PROTO_COMMIT 907214cd3951ab6e7caaf45e8b619e849333daf1)
 
 include(FetchContent)
 

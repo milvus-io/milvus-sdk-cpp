@@ -499,6 +499,7 @@ ConvertStructSubFieldSchema(const proto::schema::FieldSchema& proto_field, const
                             FieldSchema& sub_field, int64_t& struct_max_capacity) {
     sub_field.SetName(StripStructSubFieldName(struct_name, proto_field.name()));
     sub_field.SetDescription(proto_field.description());
+    sub_field.SetExternalField(proto_field.external_field());
 
     DataType element_type = DataTypeCast(proto_field.element_type());
     if (element_type == DataType::ARRAY && proto_field.has_type_schema()) {
@@ -596,6 +597,7 @@ ConvertStructFieldSchema(const proto::schema::StructArrayFieldSchema& proto_sche
     field_schema.SetName(proto_schema.name());
     field_schema.SetDescription(proto_schema.description());
     field_schema.SetNullable(proto_schema.nullable());
+    field_schema.SetExternalField(proto_schema.external_field());
 
     std::map<std::string, std::string> params;
     for (int k = 0; k < proto_schema.type_params_size(); ++k) {
@@ -841,6 +843,7 @@ ConvertStructSubFieldSchema(const FieldSchema& field, bool row_nullable, int64_t
     proto_field.set_description(field.Description());
     proto_field.set_nullable(row_nullable);
     proto_field.set_element_type(DataTypeCast(field.FieldDataType()));
+    proto_field.set_external_field(field.ExternalField());
 
     std::map<std::string, std::string> params = field.TypeParams();
     proto_field.set_data_type(IsVectorType(field.FieldDataType()) ? proto::schema::DataType::ArrayOfVector
@@ -909,6 +912,7 @@ ConvertStructFieldSchema(const StructFieldSchema& schema, proto::schema::StructA
     proto_schema.set_name(schema.Name());
     proto_schema.set_description(schema.Description());
     proto_schema.set_nullable(schema.IsNullable());
+    proto_schema.set_external_field(schema.ExternalField());
 
     for (const auto& pair : schema.TypeParams()) {
         auto kv = proto_schema.add_type_params();

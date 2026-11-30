@@ -919,6 +919,7 @@ TEST_F(TypeUtilsTest, ConvertStructFieldSchemaFromProto) {
     milvus::proto::schema::StructArrayFieldSchema proto_schema;
     proto_schema.set_name("my_struct");
     proto_schema.set_description("test struct");
+    proto_schema.set_external_field("ext_struct");
     auto* kv1 = proto_schema.add_type_params();
     kv1->set_key("mmap.enabled");
     kv1->set_value("true");
@@ -928,6 +929,7 @@ TEST_F(TypeUtilsTest, ConvertStructFieldSchemaFromProto) {
     auto* f1 = proto_schema.add_fields();
     f1->set_name("sub_int32");
     f1->set_data_type(milvus::proto::schema::DataType::Int32);
+    f1->set_external_field("ext_sub_int");
     auto* f2 = proto_schema.add_fields();
     f2->set_name("sub_varchar");
     f2->set_data_type(milvus::proto::schema::DataType::VarChar);
@@ -936,9 +938,11 @@ TEST_F(TypeUtilsTest, ConvertStructFieldSchemaFromProto) {
     milvus::StructFieldSchema sdk_schema;
     milvus::ConvertStructFieldSchema(proto_schema, sdk_schema);
     EXPECT_EQ(sdk_schema.Name(), "my_struct");
+    EXPECT_EQ(sdk_schema.ExternalField(), "ext_struct");
     EXPECT_EQ(sdk_schema.TypeParams().at("mmap.enabled"), "true");
     EXPECT_EQ(sdk_schema.TypeParams().at("warmup"), "{\"policy\":\"async\"}");
     EXPECT_EQ(sdk_schema.Fields().size(), 2);
+    EXPECT_EQ(sdk_schema.Fields().at(0).ExternalField(), "ext_sub_int");
 }
 
 TEST_F(TypeUtilsTest, ConvertStructFieldSchemaStripsAddedSubFieldName) {
@@ -979,14 +983,20 @@ TEST_F(TypeUtilsTest, ConvertStructFieldSchemaViaCollectionSchema) {
     schema.AddField(milvus::FieldSchema("vec", milvus::DataType::FLOAT_VECTOR).WithDimension(4));
 
     milvus::StructFieldSchema struct_schema;
-    struct_schema.WithName("my_struct").WithMaxCapacity(5).AddTypeParam("mmap.enabled", "true");
-    struct_schema.AddField(milvus::FieldSchema("sub_int", milvus::DataType::INT32));
+    struct_schema.WithName("my_struct")
+        .WithMaxCapacity(5)
+        .WithExternalField("ext_struct")
+        .AddTypeParam("mmap.enabled", "true");
+    struct_schema.AddField(milvus::FieldSchema("sub_int", milvus::DataType::INT32).WithExternalField("ext_sub_int"));
     schema.AddStructField(std::move(struct_schema));
 
     milvus::proto::schema::CollectionSchema proto_schema;
     milvus::ConvertCollectionSchema(schema, proto_schema);
     EXPECT_EQ(proto_schema.struct_array_fields_size(), 1);
     EXPECT_EQ(proto_schema.struct_array_fields(0).name(), "my_struct");
+    EXPECT_EQ(proto_schema.struct_array_fields(0).external_field(), "ext_struct");
+    EXPECT_EQ(proto_schema.struct_array_fields(0).fields(0).name(), "sub_int");
+    EXPECT_EQ(proto_schema.struct_array_fields(0).fields(0).external_field(), "ext_sub_int");
     EXPECT_EQ(proto_schema.struct_array_fields(0).type_params_size(), 1);
     EXPECT_EQ(proto_schema.struct_array_fields(0).type_params(0).key(), "mmap.enabled");
     EXPECT_EQ(proto_schema.struct_array_fields(0).type_params(0).value(), "true");

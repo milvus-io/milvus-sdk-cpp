@@ -181,6 +181,27 @@ class MILVUS_SDK_API StructFieldSchema {
     StructFieldSchema&
     AddField(FieldSchema&& field_schema);
 
+    /**
+     * @brief Get external field mapping name.
+     * @return the external field.
+     */
+    const std::string&
+    ExternalField() const;
+
+    /**
+     * @brief Set external field mapping name.
+     * @param [in] external_field the external field.
+     */
+    void
+    SetExternalField(std::string external_field);
+
+    /**
+     * @brief Set external field mapping name.
+     * @param [in] external_field the external field.
+     */
+    StructFieldSchema&
+    WithExternalField(std::string external_field);
+
  private:
     std::string name_;
     std::string description_;
@@ -190,5 +211,7 @@ class MILVUS_SDK_API StructFieldSchema {
     std::map<std::string, std::string> type_params_;
 
     std::vector<FieldSchema> fields_;
+
+    std::string external_field_;
 };
 }  // namespace milvus
