@@ -26,6 +26,21 @@
 #include "milvus/utils/FP16.h"
 
 namespace milvus {
+
+const std::unordered_map<std::string, std::string>&
+ExtraParamsRequestBase::ExtraParams() const {
+    return extra_params_;
+}
+
+Status
+ExtraParamsRequestBase::AddExtraParam(const std::string& key, const std::string& value) {
+    auto status = IsAmbiguousParam(key);
+    if (status.IsOk()) {
+        extra_params_[key] = value;
+    }
+    return status;
+}
+
 const std::string&
 SearchRequestBase::Filter() const {
     return filter_expression_;
@@ -182,20 +197,6 @@ SearchRequestBase::SetMetricType(::milvus::MetricType metric_type) {
     // directly pass metric_type to server, no need to verify here
     metric_type_ = metric_type;
     return Status::OK();
-}
-
-Status
-SearchRequestBase::AddExtraParam(const std::string& key, const std::string& value) {
-    auto status = IsAmbiguousParam(key);
-    if (status.IsOk()) {
-        extra_params_[key] = value;
-    }
-    return status;
-}
-
-const std::unordered_map<std::string, std::string>&
-SearchRequestBase::ExtraParams() const {
-    return extra_params_;
 }
 
 double

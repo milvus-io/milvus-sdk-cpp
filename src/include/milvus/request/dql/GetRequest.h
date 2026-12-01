@@ -19,6 +19,7 @@
 #include <unordered_map>
 
 #include "../../types/IDArray.h"
+#include "../../types/SearchRequestBase.h"
 #include "./DQLRequestBase.h"
 #include "milvus/Export.h"
 
@@ -34,7 +35,7 @@ namespace milvus {
  * auto status = client->Get(request, response);
  * @endcode
  */
-class MILVUS_SDK_API GetRequest : public DQLRequestBase<GetRequest> {
+class MILVUS_SDK_API GetRequest : public DQLRequestBase<GetRequest>, public ExtraParamsRequestBase {
  public:
     /**
      * @brief Constructor
@@ -79,6 +80,14 @@ class MILVUS_SDK_API GetRequest : public DQLRequestBase<GetRequest> {
      */
     GetRequest&
     WithIDs(std::vector<std::string>&& id_array);
+
+    /**
+     * @brief Add an extra parameter, takes effect for the underlying query, e.g. "time_fields".
+     * @param [in] key the key.
+     * @param [in] value the value.
+     */
+    GetRequest&
+    AddExtraParam(const std::string& key, const std::string& value);
 
  private:
     IDArray ids_;

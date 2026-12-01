@@ -24,6 +24,7 @@
 
 #include "../Status.h"
 #include "ConsistencyLevel.h"
+#include "SearchRequestBase.h"
 #include "milvus/Export.h"
 
 namespace milvus {
@@ -31,7 +32,7 @@ namespace milvus {
 /**
  * @brief Arguments for MilvusClient::Query().
  */
-class MILVUS_SDK_API QueryArguments {
+class MILVUS_SDK_API QueryArguments : public ExtraParamsRequestBase {
  public:
     virtual ~QueryArguments() = default;
 
@@ -172,21 +173,6 @@ class MILVUS_SDK_API QueryArguments {
     SetIgnoreGrowing(bool ignore_growing);
 
     /**
-     * @brief Add extra param.
-     * @param [in] key the key.
-     * @param [in] value the value.
-     */
-    Status
-    AddExtraParam(const std::string& key, const std::string& value);
-
-    /**
-     * @brief Get extra param.
-     * @return the extra params.
-     */
-    const std::unordered_map<std::string, std::string>&
-    ExtraParams() const;
-
-    /**
      * @brief Get consistency level.
      * @return the consistency level.
      */
@@ -269,8 +255,6 @@ class MILVUS_SDK_API QueryArguments {
     std::set<std::string> output_field_names_;
     std::string filter_expression_;
     std::unordered_map<std::string, nlohmann::json> filter_templates_;
-
-    std::unordered_map<std::string, std::string> extra_params_;
 
     uint64_t travel_timestamp_{0};
 

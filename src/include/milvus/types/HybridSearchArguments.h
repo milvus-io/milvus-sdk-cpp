@@ -25,6 +25,7 @@
 #include "ConsistencyLevel.h"
 #include "FieldData.h"
 #include "Function.h"
+#include "SearchRequestBase.h"
 #include "SubSearchRequest.h"
 #include "milvus/Export.h"
 
@@ -33,7 +34,7 @@ namespace milvus {
 /**
  * @brief Arguments for MilvusClient::HybridSearch().
  */
-class MILVUS_SDK_API HybridSearchArguments {
+class MILVUS_SDK_API HybridSearchArguments : public ExtraParamsRequestBase {
  public:
     /**
      * @brief Get the target db name.
@@ -235,21 +236,6 @@ class MILVUS_SDK_API HybridSearchArguments {
     SetStrictGroupSize(bool strict_group_size);
 
     /**
-     * @brief Add extra param.
-     * @param [in] key the key.
-     * @param [in] value the value.
-     */
-    Status
-    AddExtraParam(const std::string& key, const std::string& value);
-
-    /**
-     * @brief Get extra param.
-     * @return the extra params.
-     */
-    const std::unordered_map<std::string, std::string>&
-    ExtraParams() const;
-
-    /**
      * @brief Validate for search arguments.
      * MilvusClient calls this method internally, users no need to mamually call it.
      * @return the validate.
@@ -266,7 +252,6 @@ class MILVUS_SDK_API HybridSearchArguments {
     FunctionPtr function_;
 
     int64_t limit_{10};
-    std::unordered_map<std::string, std::string> extra_params_;
 
     // ConsistencyLevel::NONE means using collection's default level
     ConsistencyLevel consistency_level_{ConsistencyLevel::NONE};

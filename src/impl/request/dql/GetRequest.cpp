@@ -17,6 +17,7 @@
 #include "milvus/request/dql/GetRequest.h"
 
 #include <memory>
+#include <utility>
 
 namespace milvus {
 
@@ -44,6 +45,12 @@ GetRequest::WithIDs(std::vector<int64_t>&& id_array) {
 GetRequest&
 GetRequest::WithIDs(std::vector<std::string>&& id_array) {
     SetIDs(std::move(id_array));
+    return *this;
+}
+
+GetRequest&
+GetRequest::AddExtraParam(const std::string& key, const std::string& value) {
+    ExtraParamsRequestBase::AddExtraParam(key, value);
     return *this;
 }
 

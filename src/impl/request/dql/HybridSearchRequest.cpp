@@ -151,13 +151,8 @@ HybridSearchRequest::WithIgnoreGrowing(bool ignore_growing) {
 
 HybridSearchRequest&
 HybridSearchRequest::AddExtraParam(const std::string& key, const std::string& value) {
-    extra_params_[key] = value;
+    ExtraParamsRequestBase::AddExtraParam(key, value);
     return *this;
-}
-
-const std::unordered_map<std::string, std::string>&
-HybridSearchRequest::ExtraParams() const {
-    return extra_params_;
 }
 
 std::string
@@ -205,6 +200,26 @@ HybridSearchRequest::SetStrictGroupSize(bool strict_group_size) {
 HybridSearchRequest&
 HybridSearchRequest::WithStrictGroupSize(bool strict_group_size) {
     SetStrictGroupSize(strict_group_size);
+    return *this;
+}
+
+std::string
+HybridSearchRequest::TimeFields() const {
+    return GetExtraStr(extra_params_, "time_fields", "");
+}
+
+void
+HybridSearchRequest::SetTimeFields(const std::string& time_fields) {
+    if (time_fields.empty()) {
+        extra_params_.erase("time_fields");
+        return;
+    }
+    SetExtraStr(extra_params_, "time_fields", time_fields);
+}
+
+HybridSearchRequest&
+HybridSearchRequest::WithTimeFields(const std::string& time_fields) {
+    SetTimeFields(time_fields);
     return *this;
 }
 

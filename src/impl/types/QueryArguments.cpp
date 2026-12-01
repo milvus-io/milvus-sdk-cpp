@@ -162,17 +162,6 @@ QueryArguments::SetIgnoreGrowing(bool ignore_growing) {
     return Status::OK();
 }
 
-Status
-QueryArguments::AddExtraParam(const std::string& key, const std::string& value) {
-    extra_params_[key] = value;
-    return Status::OK();
-}
-
-const std::unordered_map<std::string, std::string>&
-QueryArguments::ExtraParams() const {
-    return extra_params_;
-}
-
 ConsistencyLevel
 QueryArguments::GetConsistencyLevel() const {
     return consistency_level_;

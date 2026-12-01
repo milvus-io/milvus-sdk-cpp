@@ -666,3 +666,57 @@ TEST_F(UnconnectMilvusMockedTest, V2QueryIteratorCursorAfterLimitTrimsBatch) {
     // the cursor must point at the last delivered row (pk 1), not the end of the batch (pk 3)
     EXPECT_EQ(cursor.IntPk(), 1);
 }
+
+// The QueryIterator request inherits TimeFields from QueryRequest and the shared
+// ConvertQueryRequest path must forward it on the wire as a query_params entry.
+TEST_F(UnconnectMilvusMockedTest, V2QueryIteratorTimeFields) {
+    auto client = CreateV2Client(service_, server_.ListenPort());
+    const std::string collection_name = "query_iterator_time_fields";
+    MockDescribeCollection(service_, collection_name);
+
+    int data_calls = 0;
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillRepeatedly([&](::grpc::ServerContext*, const QueryRequest* request, QueryResults* response) {
+            // every iterator query (the limit=1 session probe and the data pages) must carry time_fields
+            bool found = false;
+            for (const auto& kv : request->query_params()) {
+                if (kv.key() == "time_fields") {
+                    EXPECT_EQ(kv.value(), "year, month, day");
+                    found = true;
+                }
+            }
+            EXPECT_TRUE(found);
+
+            int64_t query_limit = 0;
+            for (const auto& kv : request->query_params()) {
+                if (kv.key() == milvus::LIMIT) {
+                    query_limit = std::atoi(kv.value().c_str());
+                }
+            }
+            response->set_session_ts(999999);
+            if (query_limit == 1) {
+                // the session-setup probe query
+                return ::grpc::Status{};
+            }
+            ++data_calls;
+            response->mutable_fields_data()->Add(MakeInt64Field("id", {1}));
+            response->add_output_fields("id");
+            return ::grpc::Status{};
+        });
+
+    milvus::QueryIteratorRequest request;
+    request.SetCollectionName(collection_name);
+    request.SetBatchSize(100);
+    request.SetFilter("id >= 0");
+    request.AddOutputField("id");
+    request.WithTimeFields("year, month, day");
+    milvus::QueryIteratorPtr iterator;
+    auto status = client->QueryIterator(request, iterator);
+    ASSERT_TRUE(status.IsOk());
+
+    milvus::QueryResults results;
+    status = iterator->Next(results);
+    ASSERT_TRUE(status.IsOk());
+    ASSERT_EQ(results.GetRowCount(), 1);
+    EXPECT_EQ(data_calls, 1);
+}

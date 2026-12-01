@@ -66,6 +66,17 @@ TEST_F(QueryRequestTest, GettersAndSetters) {
     req.AddExtraParam("hints", "segcore");
     EXPECT_EQ(req.ExtraParams().at("hints"), "segcore");
 
+    // TimeFields
+    EXPECT_TRUE(req.TimeFields().empty());
+    req.WithTimeFields("year, month, day");
+    EXPECT_EQ(req.TimeFields(), "year, month, day");
+    EXPECT_EQ(req.ExtraParams().at("time_fields"), "year, month, day");
+    req.SetTimeFields("year,month");
+    EXPECT_EQ(req.TimeFields(), "year,month");
+    req.SetTimeFields("");
+    EXPECT_TRUE(req.TimeFields().empty());
+    EXPECT_TRUE(req.ExtraParams().find("time_fields") == req.ExtraParams().end());
+
     req.WithGroupByFields({"brand", "category"});
     EXPECT_EQ(req.GroupByFields(), (std::vector<std::string>{"brand", "category"}));
     EXPECT_EQ(req.ExtraParams().at("group_by_fields"), "brand,category");
@@ -196,6 +207,13 @@ TEST_F(GetRequestTest, GettersAndSetters) {
 
     req.WithConsistencyLevel(milvus::ConsistencyLevel::SESSION);
     EXPECT_EQ(req.GetConsistencyLevel(), milvus::ConsistencyLevel::SESSION);
+
+    // AddExtraParam (fluent, writes into the shared ExtraParams map)
+    EXPECT_TRUE(req.ExtraParams().empty());
+    auto& ref = req.AddExtraParam("timezone", "America/Chicago");
+    EXPECT_EQ(&ref, &req);
+    EXPECT_EQ(req.ExtraParams().at("timezone"), "America/Chicago");
+    EXPECT_EQ(req.ExtraParams().size(), 1);
 }
 
 TEST_F(GetRequestTest, DQLRequestBaseMethods) {
@@ -741,6 +759,17 @@ TEST_F(SearchRequestTest, SearchRequestBaseSetMethods) {
     req.SetTimezone("UTC+8");
     EXPECT_EQ(req.Timezone(), "UTC+8");
 
+    // SetTimeFields / TimeFields
+    EXPECT_TRUE(req.TimeFields().empty());
+    req.WithTimeFields("year, month, day");
+    EXPECT_EQ(req.TimeFields(), "year, month, day");
+    EXPECT_EQ(req.ExtraParams().at("time_fields"), "year, month, day");
+    req.SetTimeFields("year,month");
+    EXPECT_EQ(req.TimeFields(), "year,month");
+    req.SetTimeFields("");
+    EXPECT_TRUE(req.TimeFields().empty());
+    EXPECT_TRUE(req.ExtraParams().find("time_fields") == req.ExtraParams().end());
+
     // Filter / SetFilter (via SearchRequestBase through SearchRequest)
     req.WithFilter("age > 10");
     EXPECT_EQ(req.Filter(), "age > 10");
@@ -806,6 +835,17 @@ TEST_F(HybridSearchRequestTest, GettersAndSetters) {
     // AddExtraParam
     req.AddExtraParam("hints", "segcore");
     EXPECT_EQ(req.ExtraParams().at("hints"), "segcore");
+
+    // TimeFields
+    EXPECT_TRUE(req.TimeFields().empty());
+    req.WithTimeFields("year, month, day");
+    EXPECT_EQ(req.TimeFields(), "year, month, day");
+    EXPECT_EQ(req.ExtraParams().at("time_fields"), "year, month, day");
+    req.SetTimeFields("year,month");
+    EXPECT_EQ(req.TimeFields(), "year,month");
+    req.SetTimeFields("");
+    EXPECT_TRUE(req.TimeFields().empty());
+    EXPECT_TRUE(req.ExtraParams().find("time_fields") == req.ExtraParams().end());
 
     // ConsistencyLevel (inherited from DQLRequestBase)
     req.WithConsistencyLevel(milvus::ConsistencyLevel::STRONG);
@@ -1180,4 +1220,24 @@ TEST_F(QueryIteratorRequestTest, RlsContext) {
     req.SetSkipRLS(false);
     EXPECT_EQ(req.RLSPrincipal(), "bob");
     EXPECT_FALSE(req.SkipRLS());
+}
+
+TEST_F(QueryRequestTest, FluentAddExtraParamRejectsAmbiguousKeys) {
+    milvus::QueryRequest req;
+    req.AddExtraParam("metric_type", "COSINE");
+    req.AddExtraParam("topk", "5");
+    EXPECT_TRUE(req.ExtraParams().empty());
+}
+
+TEST_F(HybridSearchRequestTest, FluentAddExtraParamRejectsAmbiguousKeys) {
+    milvus::HybridSearchRequest req;
+    req.AddExtraParam("metric_type", "COSINE");
+    req.AddExtraParam("params", R"({"nprobe":"16"})");
+    EXPECT_TRUE(req.ExtraParams().empty());
+}
+
+TEST_F(GetRequestTest, FluentAddExtraParamRejectsAmbiguousKeys) {
+    milvus::GetRequest req;
+    req.AddExtraParam("cluster_id", "cluster-a");
+    EXPECT_TRUE(req.ExtraParams().empty());
 }
