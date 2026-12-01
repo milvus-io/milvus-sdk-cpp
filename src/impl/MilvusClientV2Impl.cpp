@@ -4372,11 +4372,21 @@ MilvusClientV2Impl::ListRowPolicies(const ListRowPoliciesRequest& request, ListR
         for (const auto& rpc_policy : rpc_response.policies()) {
             RowPolicy policy;
             policy.SetPolicyName(rpc_policy.policy_name());
-            policy.SetPolicyType(static_cast<RowPolicyType>(rpc_policy.policy_type()));
+            const auto policy_type = rpc_policy.policy_type();
+            policy.SetPolicyType(policy_type == proto::milvus::RowPolicyType::RowPolicyTypePermissive ||
+                                         policy_type == proto::milvus::RowPolicyType::RowPolicyTypeRestrictive
+                                     ? static_cast<RowPolicyType>(policy_type)
+                                     : RowPolicyType::UNKNOWN);
             std::vector<RowPolicyAction> actions;
             actions.reserve(rpc_policy.actions_size());
             for (auto action : rpc_policy.actions()) {
-                actions.push_back(static_cast<RowPolicyAction>(action));
+                // Guard against proto codes the SDK enum does not mirror (e.g. the proto's
+                // RowPolicyAction::Update = 8) or any unrecognized value: surface as UNKNOWN
+                // instead of an out-of-range enum.
+                actions.push_back(action >= proto::milvus::RowPolicyAction::Query &&
+                                          action <= proto::milvus::RowPolicyAction::HybridSearch
+                                      ? static_cast<RowPolicyAction>(action)
+                                      : RowPolicyAction::UNKNOWN);
             }
             policy.SetActions(std::move(actions));
             policy.SetUsingExpr(rpc_policy.using_expr());

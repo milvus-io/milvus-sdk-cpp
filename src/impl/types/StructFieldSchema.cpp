@@ -134,4 +134,20 @@ StructFieldSchema::AddField(FieldSchema&& field_schema) {
     return *this;
 }
 
+const std::string&
+StructFieldSchema::ExternalField() const {
+    return external_field_;
+}
+
+void
+StructFieldSchema::SetExternalField(std::string external_field) {
+    external_field_ = std::move(external_field);
+}
+
+StructFieldSchema&
+StructFieldSchema::WithExternalField(std::string external_field) {
+    SetExternalField(std::move(external_field));
+    return *this;
+}
+
 }  // namespace milvus

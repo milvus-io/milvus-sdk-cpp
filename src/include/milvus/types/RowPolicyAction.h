@@ -25,9 +25,15 @@ namespace milvus {
  *
  * The numeric values MUST match the corresponding values of
  * proto::milvus::RowPolicyAction in milvus-proto (see milvus.proto).
- * Do not renumber existing values.
+ * Do not renumber existing values. UNKNOWN is a local sentinel with no
+ * wire counterpart; map any proto code outside QUERY..HYBRID_SEARCH
+ * (for example a newer server's RowPolicyAction::Update) to it.
  */
 enum class RowPolicyAction {
+    /**
+     * @brief Unrecognized action reported by the server.
+     */
+    UNKNOWN = -1,
     /**
      * @brief Query rows.
      */

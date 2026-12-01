@@ -138,3 +138,23 @@ TEST_F(StructFieldSchemaTest, ChainingMethods) {
     EXPECT_EQ(schema.TypeParams().at("mmap.enabled"), "true");
     EXPECT_EQ(schema.Fields().size(), 2);
 }
+
+TEST_F(StructFieldSchemaTest, ExternalField) {
+    milvus::StructFieldSchema schema;
+    EXPECT_TRUE(schema.ExternalField().empty());
+
+    schema.SetExternalField("ext_struct");
+    EXPECT_EQ(schema.ExternalField(), "ext_struct");
+
+    auto& ref = schema.WithExternalField("ext_struct_2");
+    EXPECT_EQ(&ref, &schema);
+    EXPECT_EQ(schema.ExternalField(), "ext_struct_2");
+}
+
+TEST_F(StructFieldSchemaTest, ExternalFieldChained) {
+    milvus::StructFieldSchema schema;
+    schema.WithName("s1").WithExternalField("ext_struct").AddField(milvus::FieldSchema("f1", milvus::DataType::INT32));
+    EXPECT_EQ(schema.Name(), "s1");
+    EXPECT_EQ(schema.ExternalField(), "ext_struct");
+    EXPECT_EQ(schema.Fields().size(), 1);
+}

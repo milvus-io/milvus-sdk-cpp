@@ -195,6 +195,41 @@ TEST_F(UnconnectMilvusMockedTest, ListRowPolicies) {
     EXPECT_EQ(response.Policies()[0].CreatedAt(), 1234);
 }
 
+TEST_F(UnconnectMilvusMockedTest, ListRowPoliciesMapsUnknownActionToUnknown) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ListRowPolicies(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ListRowPoliciesRequest* request, ListRowPoliciesResponse* response) {
+            EXPECT_EQ(request->db_name(), "my_db");
+            EXPECT_EQ(request->collection_name(), "my_coll");
+
+            auto policy = response->add_policies();
+            policy->set_policy_name("policy_1");
+            policy->add_actions(::milvus::proto::milvus::RowPolicyAction::Query);
+            // proto code 8 (RowPolicyAction::Update) and an unrecognized value are legal on
+            // the wire but outside the SDK enum; they must surface as UNKNOWN, not as
+            // out-of-range numeric enum values.
+            policy->add_actions(::milvus::proto::milvus::RowPolicyAction::Update);
+            policy->add_actions(static_cast<::milvus::proto::milvus::RowPolicyAction>(99));
+            // an unrecognized policy-type code surfaces as UNKNOWN as well
+            policy->set_policy_type(static_cast<::milvus::proto::milvus::RowPolicyType>(99));
+            return ::grpc::Status{};
+        });
+
+    milvus::ListRowPoliciesRequest request;
+    request.WithDatabaseName("my_db").WithCollectionName("my_coll");
+    milvus::ListRowPoliciesResponse response;
+    auto status = client->ListRowPolicies(request, response);
+    EXPECT_TRUE(status.IsOk());
+
+    ASSERT_EQ(response.Policies().size(), 1);
+    EXPECT_EQ(response.Policies()[0].PolicyType(), milvus::RowPolicyType::UNKNOWN);
+    ASSERT_EQ(response.Policies()[0].Actions().size(), 3);
+    EXPECT_EQ(response.Policies()[0].Actions()[0], milvus::RowPolicyAction::QUERY);
+    EXPECT_EQ(response.Policies()[0].Actions()[1], milvus::RowPolicyAction::UNKNOWN);
+    EXPECT_EQ(response.Policies()[0].Actions()[2], milvus::RowPolicyAction::UNKNOWN);
+}
+
 TEST_F(UnconnectMilvusMockedTest, SetRLSPrincipalTags) {
     auto client = CreateConnectedV2Client(service_, server_.ListenPort());
 
