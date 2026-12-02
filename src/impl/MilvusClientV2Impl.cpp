@@ -2576,6 +2576,9 @@ MilvusClientV2Impl::getWithoutTelemetry(const GetRequest& request, GetResponse& 
                               .WithOutputFields(std::move(output_fields))
                               .WithRLSPrincipal(request.RLSPrincipal())
                               .WithSkipRLS(request.SkipRLS());
+    for (const auto& extra_param : request.ExtraParams()) {
+        actual_request.AddExtraParam(extra_param.first, extra_param.second);
+    }
 
     return query(endpoint, database_name, actual_request, response, cluster_id, false);
 }

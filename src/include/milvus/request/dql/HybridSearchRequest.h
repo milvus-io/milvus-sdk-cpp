@@ -18,6 +18,7 @@
 
 #include "../../types/Function.h"
 #include "../../types/FunctionChain.h"
+#include "../../types/SearchRequestBase.h"
 #include "../../types/SubSearchRequest.h"
 #include "./DQLRequestBase.h"
 #include "milvus/Export.h"
@@ -38,7 +39,7 @@ namespace milvus {
  * auto status = client->HybridSearch(request, response);
  * @endcode
  */
-class MILVUS_SDK_API HybridSearchRequest : public DQLRequestBase<HybridSearchRequest> {
+class MILVUS_SDK_API HybridSearchRequest : public DQLRequestBase<HybridSearchRequest>, public ExtraParamsRequestBase {
  public:
     /**
      * @brief Constructor
@@ -219,13 +220,6 @@ class MILVUS_SDK_API HybridSearchRequest : public DQLRequestBase<HybridSearchReq
     AddExtraParam(const std::string& key, const std::string& value);
 
     /**
-     * @brief Get extra param
-     * @return the extra params.
-     */
-    const std::unordered_map<std::string, std::string>&
-    ExtraParams() const;
-
-    /**
      * @brief Get group by field value.
      * @return the group by field name.
      */
@@ -289,6 +283,30 @@ class MILVUS_SDK_API HybridSearchRequest : public DQLRequestBase<HybridSearchReq
     WithStrictGroupSize(bool strict_group_size);
 
     /**
+     * @brief Get the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @return the time fields, a comma-separated list such as "year, month, day".
+     */
+    std::string
+    TimeFields() const;
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    void
+    SetTimeFields(const std::string& time_fields);
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    HybridSearchRequest&
+    WithTimeFields(const std::string& time_fields);
+
+    /**
      * @brief Validate the hybrid search request before sending it to the server.
      * @return Status::OK when the request is valid, otherwise an INVALID_ARGUMENT error.
      */
@@ -301,7 +319,6 @@ class MILVUS_SDK_API HybridSearchRequest : public DQLRequestBase<HybridSearchReq
     std::vector<FunctionChain> function_chains_;
 
     int64_t limit_{10};
-    std::unordered_map<std::string, std::string> extra_params_;
     ::milvus::ConsistencyLevel consistency_level_{ConsistencyLevel::NONE};
 };
 

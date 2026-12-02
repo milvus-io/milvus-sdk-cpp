@@ -24,6 +24,7 @@
 #include "milvus/Export.h"
 #include "milvus/types/IDArray.h"
 #include "milvus/types/OrderByField.h"
+#include "milvus/types/SearchRequestBase.h"
 
 namespace milvus {
 
@@ -42,7 +43,7 @@ namespace milvus {
  * }
  * @endcode
  */
-class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest> {
+class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest>, public ExtraParamsRequestBase {
  public:
     /**
      * @brief Constructor
@@ -255,13 +256,6 @@ class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest> {
     AddExtraParam(const std::string& key, const std::string& value);
 
     /**
-     * @brief Get extra param.
-     * @return the extra params.
-     */
-    const std::unordered_map<std::string, std::string>&
-    ExtraParams() const;
-
-    /**
      * @brief Get timezone, takes effect for Timestamptz field.
      * Note: this value is stored in the ExtraParams.
      * @return the timezone.
@@ -284,6 +278,30 @@ class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest> {
      */
     QueryRequest&
     WithTimezone(const std::string& timezone);
+
+    /**
+     * @brief Get the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @return the time fields, a comma-separated list such as "year, month, day".
+     */
+    std::string
+    TimeFields() const;
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    void
+    SetTimeFields(const std::string& time_fields);
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    QueryRequest&
+    WithTimeFields(const std::string& time_fields);
 
     /**
      * @brief Get fields used to order query results.
@@ -317,7 +335,6 @@ class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest> {
     IDArray ids_;
     std::string filter_;
     std::unordered_map<std::string, nlohmann::json> filter_templates_;
-    std::unordered_map<std::string, std::string> extra_params_;
     std::vector<OrderByField> order_by_fields_;
 };
 

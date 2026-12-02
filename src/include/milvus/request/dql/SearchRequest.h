@@ -369,6 +369,30 @@ class MILVUS_SDK_API SearchRequest : public DQLRequestBase<SearchRequest>,
     WithTimezone(const std::string& timezone);
 
     /**
+     * @brief Get the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @return the time fields, a comma-separated list such as "year, month, day".
+     */
+    std::string
+    TimeFields() const;
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    void
+    SetTimeFields(const std::string& time_fields);
+
+    /**
+     * @brief Set the timestamp elements to extract from Timestamptz fields.
+     * Note: this value is stored in the ExtraParams.
+     * @param [in] time_fields a comma-separated list of elements, for example "year, month, day".
+     */
+    SearchRequest&
+    WithTimeFields(const std::string& time_fields);
+
+    /**
      * @brief Get highlighter.
      * @return the highlighter.
      */

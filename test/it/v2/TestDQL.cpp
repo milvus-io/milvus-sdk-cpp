@@ -21,6 +21,7 @@
 
 #include "../mocks/MilvusMockedTest.h"
 #include "milvus/MilvusClientV2.h"
+#include "utils/TypeUtils.h"
 
 using ::milvus::StatusCode;
 using ::testing::_;
@@ -375,5 +376,120 @@ TEST_F(UnconnectMilvusMockedTest, HybridSearchRlsContext) {
     request.WithRLSPrincipal("alice").WithSkipRLS(true);
     milvus::HybridSearchResponse response;
     auto status = client->HybridSearch(request, response);
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryTimeFields) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::QueryRequest* request,
+                     ::milvus::proto::milvus::QueryResults* response) {
+            bool found = false;
+            for (const auto& kv : request->query_params()) {
+                if (kv.key() == "time_fields") {
+                    EXPECT_EQ(kv.value(), "year, month, day");
+                    found = true;
+                }
+            }
+            EXPECT_TRUE(found);
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            return ::grpc::Status{};
+        });
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithTimeFields("year, month, day");
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(UnconnectMilvusMockedTest, SearchTimeFields) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, Search(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::SearchRequest* request,
+                     ::milvus::proto::milvus::SearchResults* response) {
+            bool found = false;
+            for (const auto& kv : request->search_params()) {
+                if (kv.key() == "time_fields") {
+                    EXPECT_EQ(kv.value(), "year, month, day");
+                    found = true;
+                }
+            }
+            EXPECT_TRUE(found);
+            FillMinimalV2SearchResults(response);
+            return ::grpc::Status{};
+        });
+
+    auto request = CreateV2SearchRequest();
+    request.WithTimeFields("year, month, day");
+    milvus::SearchResponse response;
+    auto status = client->Search(request, response);
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(UnconnectMilvusMockedTest, HybridSearchTimeFields) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, HybridSearch(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::HybridSearchRequest* request,
+                     ::milvus::proto::milvus::SearchResults* response) {
+            bool found = false;
+            for (const auto& kv : request->rank_params()) {
+                if (kv.key() == "time_fields") {
+                    EXPECT_EQ(kv.value(), "year, month, day");
+                    found = true;
+                }
+            }
+            EXPECT_TRUE(found);
+            FillMinimalV2SearchResults(response);
+            return ::grpc::Status{};
+        });
+
+    auto request = CreateV2HybridSearchRequest();
+    request.WithTimeFields("year, month, day");
+    milvus::HybridSearchResponse response;
+    auto status = client->HybridSearch(request, response);
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(UnconnectMilvusMockedTest, GetTimeFields) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    const std::string collection_name = "get_time_fields";
+    milvus::CollectionSchema schema(collection_name);
+    schema.AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "", true, false));
+    EXPECT_CALL(
+        service_,
+        DescribeCollection(
+            _, Property(&milvus::proto::milvus::DescribeCollectionRequest::collection_name, collection_name), _))
+        .WillOnce([&schema](::grpc::ServerContext*, const ::milvus::proto::milvus::DescribeCollectionRequest*,
+                            ::milvus::proto::milvus::DescribeCollectionResponse* response) {
+            response->set_collectionid(100);
+            milvus::ConvertCollectionSchema(schema, *response->mutable_schema());
+            return ::grpc::Status{};
+        });
+
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::QueryRequest* request,
+                     ::milvus::proto::milvus::QueryResults* response) {
+            bool found = false;
+            for (const auto& kv : request->query_params()) {
+                if (kv.key() == "time_fields") {
+                    EXPECT_EQ(kv.value(), "year, month, day");
+                    found = true;
+                }
+            }
+            EXPECT_TRUE(found);
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            return ::grpc::Status{};
+        });
+
+    milvus::GetRequest request;
+    request.WithCollectionName(collection_name).WithIDs(std::vector<int64_t>{1});
+    request.AddExtraParam("time_fields", "year, month, day");
+    milvus::GetResponse response;
+    auto status = client->Get(request, response);
     EXPECT_TRUE(status.IsOk());
 }

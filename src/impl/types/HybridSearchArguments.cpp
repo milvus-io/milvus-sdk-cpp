@@ -189,20 +189,6 @@ HybridSearchArguments::SetStrictGroupSize(bool strict_group_size) {
 }
 
 Status
-HybridSearchArguments::AddExtraParam(const std::string& key, const std::string& value) {
-    auto status = IsAmbiguousParam(key);
-    if (status.IsOk()) {
-        extra_params_[key] = value;
-    }
-    return status;
-}
-
-const std::unordered_map<std::string, std::string>&
-HybridSearchArguments::ExtraParams() const {
-    return extra_params_;
-}
-
-Status
 HybridSearchArguments::Validate() const {
     auto status = ValidateLimit(limit_);
     if (!status.IsOk()) {

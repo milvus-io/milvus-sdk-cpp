@@ -30,9 +30,44 @@
 namespace milvus {
 
 /**
+ * @brief Base class holding the extra-parameters key/value map shared by DQL requests.
+ *
+ * ExtraParams() exposes the map read-only; AddExtraParam() validates the key against
+ * IsAmbiguousParam() (defined in the implementation layer) and writes into the
+ * protected map. Derived classes keep their historical AddExtraParam() overload
+ * (Status for legacy arguments, the concrete request reference for V2 requests); the
+ * V2 fluent overloads delegate to this implementation.
+ */
+class MILVUS_SDK_API ExtraParamsRequestBase {
+ public:
+    /**
+     * @brief Get the extra parameters.
+     * @return the extra params.
+     */
+    const std::unordered_map<std::string, std::string>&
+    ExtraParams() const;
+
+    /**
+     * @brief Add an extra parameter.
+     * @param [in] key the key.
+     * @param [in] value the value.
+     */
+    Status
+    AddExtraParam(const std::string& key, const std::string& value);
+
+ protected:
+    /**
+     * @brief Constructor
+     */
+    ExtraParamsRequestBase() = default;
+
+    std::unordered_map<std::string, std::string> extra_params_;
+};
+
+/**
  * @brief A base class for SubSearchRequest and SearchArguments
  */
-class MILVUS_SDK_API SearchRequestBase {
+class MILVUS_SDK_API SearchRequestBase : public ExtraParamsRequestBase {
  protected:
     /**
      * @brief Constructor
@@ -219,23 +254,6 @@ class MILVUS_SDK_API SearchRequestBase {
      */
     Status
     SetMetricType(::milvus::MetricType metric_type);
-
-    /**
-     * @brief Add extra param.
-     * Note: this method was redefined in v2.4, which may affect older client code.
-     * @param [in] key the key.
-     * @param [in] value the value.
-     */
-    Status
-    AddExtraParam(const std::string& key, const std::string& value);
-
-    /**
-     * @brief Get extra param.
-     * Note: this method was redefined in v2.4, which may affect older client code.
-     * @return the extra params.
-     */
-    const std::unordered_map<std::string, std::string>&
-    ExtraParams() const;
 
     /**
      * @brief Get range radius.
@@ -425,8 +443,6 @@ class MILVUS_SDK_API SearchRequestBase {
     std::unordered_map<std::string, nlohmann::json> filter_templates_;
 
     ::milvus::MetricType metric_type_{::milvus::MetricType::DEFAULT};
-
-    std::unordered_map<std::string, std::string> extra_params_;
 };
 
 /**

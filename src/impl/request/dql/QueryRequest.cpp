@@ -160,13 +160,8 @@ QueryRequest::WithGroupByFields(std::vector<std::string>&& group_by_fields) {
 
 QueryRequest&
 QueryRequest::AddExtraParam(const std::string& key, const std::string& value) {
-    extra_params_[key] = value;
+    ExtraParamsRequestBase::AddExtraParam(key, value);
     return *this;
-}
-
-const std::unordered_map<std::string, std::string>&
-QueryRequest::ExtraParams() const {
-    return extra_params_;
 }
 
 std::string
@@ -182,6 +177,26 @@ QueryRequest::SetTimezone(const std::string& timezone) {
 QueryRequest&
 QueryRequest::WithTimezone(const std::string& timezone) {
     SetTimezone(timezone);
+    return *this;
+}
+
+std::string
+QueryRequest::TimeFields() const {
+    return GetExtraStr(extra_params_, "time_fields", "");
+}
+
+void
+QueryRequest::SetTimeFields(const std::string& time_fields) {
+    if (time_fields.empty()) {
+        extra_params_.erase("time_fields");
+        return;
+    }
+    SetExtraStr(extra_params_, "time_fields", time_fields);
+}
+
+QueryRequest&
+QueryRequest::WithTimeFields(const std::string& time_fields) {
+    SetTimeFields(time_fields);
     return *this;
 }
 

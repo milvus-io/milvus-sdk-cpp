@@ -253,6 +253,26 @@ SearchRequest::WithTimezone(const std::string& timezone) {
     return *this;
 }
 
+std::string
+SearchRequest::TimeFields() const {
+    return GetExtraStr(extra_params_, "time_fields", "");
+}
+
+void
+SearchRequest::SetTimeFields(const std::string& time_fields) {
+    if (time_fields.empty()) {
+        extra_params_.erase("time_fields");
+        return;
+    }
+    SetExtraStr(extra_params_, "time_fields", time_fields);
+}
+
+SearchRequest&
+SearchRequest::WithTimeFields(const std::string& time_fields) {
+    SetTimeFields(time_fields);
+    return *this;
+}
+
 const HighlighterPtr&
 SearchRequest::GetHighlighter() const {
     return highlighter_;
