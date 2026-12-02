@@ -8,7 +8,7 @@ pull_request_rules:
       #  In this pull request, the changes are based on the 2.x branch
           - &2X_BRANCH base~=2\.\d
 
-      - -status-success=DCO
+      - -check-success=DCO
     actions:
       label:
         remove:
@@ -23,7 +23,7 @@ pull_request_rules:
     conditions:
       # branch condition: in this pull request, the changes are based on any branch referenced by BRANCHES
       - or: *BRANCHES
-      - status-success=DCO
+      - check-success=DCO
     actions:
       label:
         remove:
