@@ -37,6 +37,15 @@ Status::OK() {
     return {};
 }
 
+Status
+Status::Wrap(const Status& status, const std::string& prefix) {
+    if (status.IsOk()) {
+        return status;
+    }
+    return {status.code_, prefix + status.msg_, status.rpc_err_code_, status.server_err_code_,
+            status.legacy_server_code_};
+}
+
 bool
 Status::IsOk() const {
     return code_ == StatusCode::OK;

@@ -555,3 +555,47 @@ TEST_F(MilvusMockedTest, SearchIteratorEscapesVarcharIdsInNotInFilter) {
     EXPECT_TRUE(status.IsOk());
     EXPECT_EQ(second_page.GetRowCount(), 1);
 }
+
+TEST_F(MilvusMockedTest, SearchIteratorProbeFailurePreservesServerCode) {
+    milvus::ConnectParam connect_param{"127.0.0.1", server_.ListenPort()};
+    auto status = client_->Connect(connect_param);
+    EXPECT_TRUE(status.IsOk());
+
+    const std::string collection_name = "Foo";
+    milvus::CollectionSchema collection_schema(collection_name);
+    milvus::BuildCollectionSchema(collection_schema);
+
+    EXPECT_CALL(service_,
+                DescribeCollection(_, Property(&DescribeCollectionRequest::collection_name, collection_name), _))
+        .WillOnce([&](::grpc::ServerContext*, const DescribeCollectionRequest*, DescribeCollectionResponse* response) {
+            response->set_collectionid(100);
+            auto proto_schema = response->mutable_schema();
+            milvus::ConvertCollectionSchema(collection_schema, *proto_schema);
+            return ::grpc::Status{};
+        });
+
+    // the compatibility probe Search fails with a server-side business error
+    EXPECT_CALL(service_, Search(_, _, _))
+        .WillOnce([&](::grpc::ServerContext*, const SearchRequest*, SearchResults* response) {
+            response->mutable_status()->set_code(1100);
+            response->mutable_status()->set_reason(
+                "collection Foo has no vector field, search is not supported: invalid parameter");
+            return ::grpc::Status{};
+        });
+
+    milvus::SearchIteratorArguments arguments;
+    arguments.SetBatchSize(1);
+    arguments.SetLimit(2);
+    arguments.SetCollectionName(collection_name);
+    arguments.SetConsistencyLevel(milvus::ConsistencyLevel::STRONG);
+    arguments.SetMetricType(milvus::MetricType::L2);
+    std::vector<float> vector(milvus::T_DIMENSION, 1.0f);
+    status = arguments.AddFloat16Vector("f16_vector", vector);
+    EXPECT_TRUE(status.IsOk());
+
+    milvus::SearchIteratorPtr iterator;
+    status = client_->SearchIterator(arguments, iterator);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.ServerCode(), 1100);
+    EXPECT_NE(status.Message().find("Fail to init search iterator, error: "), std::string::npos);
+}

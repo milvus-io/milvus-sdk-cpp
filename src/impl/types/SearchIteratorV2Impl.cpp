@@ -131,7 +131,7 @@ SearchIteratorV2Impl<T>::probeForCompability() {
     proto::milvus::SearchResults rpc_response;
     auto status = executeSearch(temp_args, rpc_response, true);
     if (!status.IsOk()) {
-        return {status.Code(), "Fail to init search iterator, error: " + status.Message()};
+        return Status::Wrap(status, "Fail to init search iterator, error: ");
     }
 
     return checkTokenExists(rpc_response);
