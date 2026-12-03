@@ -1,5 +1,12 @@
 # Changelog
 
+## milvus-sdk-cpp 3.0.6 (2026-12-02)
+### Feature
+- Support extracting timestamp components from `TIMESTAMPTZ` fields via `time_fields` in Query, Search, HybridSearch, Get, and iterators
+- Support external-field mapping for StructArrayFieldSchema
+- Support gzip compression for outgoing gRPC messages via ConnectParam
+- Add LRU eviction to CollectionTsCache and expose cache capacity controls
+
 ## milvus-sdk-cpp 3.0.5 (2026-11-17)
 ### Feature
 - Support element-level null, nested Array sub-fields, and struct sub-field add/drop
