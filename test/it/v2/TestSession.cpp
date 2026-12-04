@@ -431,6 +431,87 @@ TEST_F(UnconnectMilvusMockedTest, V2SessionSearchIteratorV1FallbackRoutesRequest
     EXPECT_EQ(request.CollectionID(), 0);
 }
 
+TEST_F(UnconnectMilvusMockedTest, V2SearchIteratorProbeFailurePreservesServerCode) {
+    auto client = CreateConnectedClient(service_, server_.ListenPort());
+
+    const std::string collection_name = "foo";
+    milvus::CollectionSchema schema(collection_name);
+    schema.AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "", true, false));
+    schema.AddField(milvus::FieldSchema("vec", milvus::DataType::FLOAT_VECTOR).WithDimension(2));
+    EXPECT_CALL(service_, DescribeCollection(_, _, _))
+        .WillOnce([&](::grpc::ServerContext*, const milvus::proto::milvus::DescribeCollectionRequest*,
+                      milvus::proto::milvus::DescribeCollectionResponse* response) {
+            response->set_collectionid(100);
+            milvus::ConvertCollectionSchema(schema, *response->mutable_schema());
+            return ::grpc::Status{};
+        });
+
+    // the compatibility probe Search fails with a server-side business error
+    EXPECT_CALL(service_, Search(_, _, _))
+        .WillOnce([&](::grpc::ServerContext*, const milvus::proto::milvus::SearchRequest*,
+                      milvus::proto::milvus::SearchResults* response) {
+            response->mutable_status()->set_code(1100);
+            response->mutable_status()->set_reason(
+                "collection foo has no vector field, search is not supported: invalid parameter");
+            return ::grpc::Status{};
+        });
+
+    milvus::SearchIteratorRequest request;
+    request.WithCollectionName(collection_name).WithAnnsField("vec").WithMetricType(milvus::MetricType::L2);
+    request.SetBatchSize(1);
+    request.WithLimit(2).AddFloatVector({1.f, 0.f});
+    milvus::SearchIteratorPtr iterator;
+    auto status = client->SearchIterator(request, iterator);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.ServerCode(), 1100);
+    EXPECT_NE(status.Message().find("Fail to init search iterator, error: "), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, V2SearchIteratorV1FallbackWrapPreservesServerCode) {
+    auto client = CreateConnectedClient(service_, server_.ListenPort());
+
+    const std::string collection_name = "foo";
+    milvus::CollectionSchema schema(collection_name);
+    schema.AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "", true, false));
+    schema.AddField(milvus::FieldSchema("vec", milvus::DataType::FLOAT_VECTOR).WithDimension(2));
+    EXPECT_CALL(service_, DescribeCollection(_, _, _))
+        .WillOnce([&](::grpc::ServerContext*, const milvus::proto::milvus::DescribeCollectionRequest*,
+                      milvus::proto::milvus::DescribeCollectionResponse* response) {
+            response->set_collectionid(100);
+            milvus::ConvertCollectionSchema(schema, *response->mutable_schema());
+            return ::grpc::Status{};
+        });
+
+    int call_count = 0;
+    EXPECT_CALL(service_, Search(_, _, _))
+        .Times(2)
+        .WillRepeatedly([&](::grpc::ServerContext*, const milvus::proto::milvus::SearchRequest*,
+                            milvus::proto::milvus::SearchResults* response) {
+            ++call_count;
+            if (call_count == 1) {
+                // the V2 compatibility probe succeeds with an empty token, forcing the V1 fallback
+                response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+                response->mutable_results()->mutable_search_iterator_v2_results()->set_token("");
+                return ::grpc::Status{};
+            }
+            // the V1 init Search fails with a server-side business error
+            response->mutable_status()->set_code(1100);
+            response->mutable_status()->set_reason(
+                "collection foo has no vector field, search is not supported: invalid parameter");
+            return ::grpc::Status{};
+        });
+
+    milvus::SearchIteratorRequest request;
+    request.WithCollectionName(collection_name).WithAnnsField("vec").WithMetricType(milvus::MetricType::L2);
+    request.SetBatchSize(1);
+    request.WithLimit(2).AddFloatVector({1.f, 0.f});
+    milvus::SearchIteratorPtr iterator;
+    auto status = client->SearchIterator(request, iterator);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.ServerCode(), 1100);
+    EXPECT_NE(status.Message().find("Unable to create search iterator, error: "), std::string::npos);
+}
+
 TEST_F(UnconnectMilvusMockedTest, V2SessionGetRoutesTranslatedQuery) {
     auto client = CreateConnectedClient(service_, server_.ListenPort());
     milvus::MilvusClientV2SessionPtr session;

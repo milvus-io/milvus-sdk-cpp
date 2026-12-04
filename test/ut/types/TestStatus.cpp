@@ -81,3 +81,20 @@ TEST_F(StatusTest, LegacyServerCodeDefault) {
     milvus::Status status;
     EXPECT_EQ(status.LegacyServerCode(), 0);
 }
+
+TEST_F(StatusTest, WrapPreservesErrorCodes) {
+    milvus::Status original{milvus::StatusCode::SERVER_FAILED, "search is not supported", 14, 1100, 100};
+    auto wrapped = milvus::Status::Wrap(original, "Fail to init search iterator, error: ");
+    EXPECT_FALSE(wrapped.IsOk());
+    EXPECT_EQ(wrapped.Code(), milvus::StatusCode::SERVER_FAILED);
+    EXPECT_EQ(wrapped.Message(), "Fail to init search iterator, error: search is not supported");
+    EXPECT_EQ(wrapped.RpcErrCode(), 14);
+    EXPECT_EQ(wrapped.ServerCode(), 1100);
+    EXPECT_EQ(wrapped.LegacyServerCode(), 100);
+}
+
+TEST_F(StatusTest, WrapOkReturnsOk) {
+    milvus::Status wrapped = milvus::Status::Wrap(milvus::Status::OK(), "Fail to init search iterator, error: ");
+    EXPECT_TRUE(wrapped.IsOk());
+    EXPECT_EQ(wrapped.Message(), "OK");
+}

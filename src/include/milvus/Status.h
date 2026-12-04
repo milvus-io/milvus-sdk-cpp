@@ -87,6 +87,21 @@ class MILVUS_SDK_API Status {
     OK();
 
     /**
+     * @brief Wrap a Status with extra context while preserving all error details.
+     *
+     * The message becomes "prefix + original message"; the code and the rpc/server/legacy
+     * server error codes are copied unchanged. A non-OK Status therefore keeps its
+     * actionable server-side error code after being wrapped.
+     *
+     * @param [in] status the original status.
+     * @param [in] prefix context text prepended to the original message.
+     * @return an OK status unchanged, or a wrapped non-OK status carrying the original
+     *         code, error codes, and a prefixed message.
+     */
+    static Status
+    Wrap(const Status& status, const std::string& prefix);
+
+    /**
      * @brief Indicate the status is ok.
      * @return true if the status is ok.
      */

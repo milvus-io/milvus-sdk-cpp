@@ -2394,7 +2394,7 @@ MilvusClientV2Impl::searchIterator(SearchIteratorRequest& request, SearchIterato
             std::make_shared<SearchIteratorImpl<SearchIteratorRequest>>(connection, request, retry_param, cluster_id);
         status = ptrV1->Init();
         if (!status.IsOk()) {
-            return {status.Code(), "Unable to create search iterator, error: " + status.Message()};
+            return Status::Wrap(status, "Unable to create search iterator, error: ");
         }
         iterator = ptrV1;
     }
@@ -2606,7 +2606,7 @@ MilvusClientV2Impl::queryIterator(QueryIteratorRequest& request, QueryIteratorPt
                                                                          connection_.GetRetryParam(), cluster_id);
     status = ptr->Init();
     if (!status.IsOk()) {
-        return {status.Code(), "Unable to create query iterator, error: " + status.Message()};
+        return Status::Wrap(status, "Unable to create query iterator, error: ");
     }
     iterator = ptr;
     return Status::OK();

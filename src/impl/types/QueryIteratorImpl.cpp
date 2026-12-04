@@ -267,12 +267,12 @@ QueryIteratorImpl<T>::seek() {
         QueryResults results;
         auto status = executeQuery(filter, batch_size, true, results);
         if (!status.IsOk()) {
-            return {status.Code(), "Iterator fails to seek, error: " + status.Message()};
+            return Status::Wrap(status, "Iterator fails to seek, error: ");
         }
 
         status = updateCursor(results);
         if (!status.IsOk()) {
-            return {status.Code(), "Iterator fails to seek, error: " + status.Message()};
+            return Status::Wrap(status, "Iterator fails to seek, error: ");
         }
 
         // The server interprets the offset of an element-filter query in matched-element

@@ -268,7 +268,7 @@ SearchIteratorImpl<T>::initSearchIterator() {
     SingleResultPtr single_result;
     auto status = executeSearch(args_.Filter(), false, single_result);
     if (!status.IsOk()) {
-        return {status.Code(), "Fail to init search iterator, error: " + status.Message()};
+        return Status::Wrap(status, "Fail to init search iterator, error: ");
     }
     if (single_result->GetRowCount() == 0) {
         std::string msg = std::string("Cannot init search iterator because init page contains no matched rows, ") +
