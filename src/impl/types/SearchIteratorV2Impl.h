@@ -64,6 +64,7 @@ class SearchIteratorV2Impl : public SearchIterator {
     int64_t original_limit_{0};
     int64_t returned_count_{0};
     uint64_t session_ts_{0};
+    std::string cursor_;
     std::list<SingleResultPtr> cache_;
 };
 

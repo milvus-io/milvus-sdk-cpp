@@ -160,9 +160,14 @@ SearchIteratorV2Impl<T>::executeSearch(const T& args, proto::milvus::SearchResul
     std::string current_db =
         args.DatabaseName().empty() ? connection_->GetConnectParam().DbName() : args.DatabaseName();
 
+    T request_args = args;
+    if (!is_probe && !cursor_.empty()) {
+        request_args.AddExtraParam(ITER_SEARCH_CURSOR_KEY, cursor_);
+    }
+
     proto::milvus::SearchRequest rpc_request;
-    auto status =
-        ConvertSearchRequest<T>(args, current_db, rpc_request, cluster_id_, connection_->GetConnectParam().Uri());
+    auto status = ConvertSearchRequest<T>(request_args, current_db, rpc_request, cluster_id_,
+                                          connection_->GetConnectParam().Uri());
     if (!status.IsOk()) {
         return status;
     }
@@ -216,6 +221,7 @@ SearchIteratorV2Impl<T>::next(SingleResultPtr& results) {
     if (params.find(ITER_SEARCH_ID_KEY) == params.end()) {
         args_.AddExtraParam(ITER_SEARCH_ID_KEY, rpc_results.token());
     }
+    cursor_ = rpc_results.cursor();
 
     SearchResults search_results;
     status = ConvertSearchResults(rpc_response, args_.PkSchema().Name(), search_results);
