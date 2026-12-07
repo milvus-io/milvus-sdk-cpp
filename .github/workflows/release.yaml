@@ -358,7 +358,7 @@ jobs:
           if errorlevel 1 exit /b %errorlevel%
           python -m pip install -U pip
           if errorlevel 1 exit /b %errorlevel%
-          python -m pip install "conan>=2,<3"
+          python -m pip install "conan==2.33.0"
           if errorlevel 1 exit /b %errorlevel%
           cmake --version
           ninja --version

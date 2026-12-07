@@ -72,6 +72,7 @@ $ CMAKE_INSTALL_PREFIX=/opt/milvus make install
 $ BUILD_SHARED_LIBS=OFF make all-release
 $ CPPSTD=17 make test
 $ UNITY=ON LINE=ON JOBS=4 make test
+$ CONAN_EXTRA='-s compiler=gcc -s compiler.version=13 -s compiler.libcxx=libstdc++11' make test
 ```
 `scripts/build.sh` also supports command-line flags. Most users should prefer the make targets above, but the script can be invoked directly for more control:
 
@@ -86,6 +87,38 @@ $ bash scripts/build.sh -f -t Release       # release build without in-place cla
 $ bash scripts/build.sh -v v3.0.6 -t Release
 ```
 `MILVUS_SDK_VERSION` is embedded into the SDK version string generated from `src/impl/version.h.in`. If you do not pass `MILVUS_SDK_VERSION` or `scripts/build.sh -v`, CMake derives the version from the latest reachable git tag. For release builds, pass the intended version explicitly or build from the release tag.
+
+`scripts/build.sh` appends the `CONAN_EXTRA` environment variable verbatim to the `conan install` command, so
+you can point Conan at a compiler other than the detected default without editing a profile:
+
+```shell
+$ CONAN_EXTRA='-s compiler=clang -s compiler.version=17 -s compiler.libcxx=libstdc++11' bash scripts/build.sh -u -t Release -f
+```
+
+Alternatively, `CONAN_PROFILE` applies one custom Conan profile to both the host and build contexts
+(`-pr:h`/`-pr:b`), e.g. a profile that pins a compiler and, via `[conf]`, the actual compiler binaries:
+
+```shell
+$ CC=gcc-13 CXX=g++-13 conan profile detect --name gcc13 --force
+$ printf '\n[conf]\ntools.build:compiler_executables={"c":"gcc-13","cpp":"g++-13"}\n' >> "$(conan profile path gcc13)"
+$ CONAN_PROFILE=gcc13 make test
+```
+
+Conan settings (a profile's `[settings]` or `-s`) only describe the compiler; the binaries that CMake and
+dependencies actually invoke come from `CC/CXX`/`PATH` or `tools.build:compiler_executables`. Command-line
+`-s` flags in `CONAN_EXTRA` override profile settings, so the two can be combined.
+
+## Try-build workflow
+
+`.github/workflows/try-build.yaml` is a manually triggered (`workflow_dispatch`) workflow for verifying that the
+SDK compiles and its unit/mocked tests pass on runner/compiler combinations outside the regular CI matrix. From the
+Actions page, pick a runner (`ubuntu-22.04`, `ubuntu-24.04`, `macos-15`, `macos-26`) and a compiler
+(`runner-native`, `gcc-11`..`gcc-16`, `clang-15/16/17/19/21/22/23`), optionally append extra Conan flags via
+`extra_options`. The job installs the toolchain for the chosen OS/compiler, verifies the resolved compiler's major
+version (parsing the first dotted segment of the `--version` line, which packaging suffixes cannot fake),
+and runs `bash scripts/build.sh -u -t Release -f` with matching Conan compiler settings. Runs are cold builds
+without Conan/ccache caching, so upper-bound compiler combinations (e.g. gcc-16, clang-22/23) build the dependency
+stack from source and can take a long time.
 
 ## Speed up local builds
 

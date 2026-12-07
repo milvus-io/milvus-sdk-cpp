@@ -92,6 +92,9 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_COMPRESS: 1
       CCACHE_COMPRESSLEVEL: 5
+      # pch_defines lets ccache cache TUs built against the target_precompile_headers
+      # PCH (it cannot see the macros inside it); time_macros is defensive only.
+      CCACHE_SLOPPINESS: "pch_defines,time_macros"
       CCACHE_MAXSIZE: 2G
       BUILD_SHARED_LIBS: ${{ matrix.os.build_shared_libs }}
       UNITY: ON
@@ -163,6 +166,14 @@ jobs:
         run: |
           cmake --build cmake_build --target package --parallel 4
           sh scripts/verify_package_linux.sh cmake_build/Pack
+      - name: Show ccache stats
+        # Prints ccache hit/miss counts for this job (lint + unit builds) so the
+        # effect of CCACHE_SLOPPINESS on the PCH builds can be measured across
+        # commits instead of inferred from wall-clock time. Run even when an
+        # earlier step fails: that is exactly when the diagnostics matter.
+        if: always()
+        run: |
+          ccache --show-stats || true
       - name: Slim Conan cache
         # conan leaves build trees (p/b) and unpacked sources (p/s) behind after
         # --build=missing; they are dead weight on cache restore (only the final
@@ -197,6 +208,9 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_COMPRESS: 1
       CCACHE_COMPRESSLEVEL: 5
+      # pch_defines lets ccache cache TUs built against the target_precompile_headers
+      # PCH (it cannot see the macros inside it); time_macros is defensive only.
+      CCACHE_SLOPPINESS: "pch_defines,time_macros"
       # Coverage objects carry gcov sections plus line-tables debug info here (or
       # full DWARF when LINE is toggled off); 2G only held a fraction of the 200+
       # entries, crippling follow-up-commit hit rates. 8G is deliberately conservative
@@ -287,6 +301,9 @@ jobs:
       CCACHE_COMPRESS: 1
       CCACHE_CPP2: true
       CCACHE_COMPRESSLEVEL: 5
+      # pch_defines lets ccache cache TUs built against the target_precompile_headers
+      # PCH (it cannot see the macros inside it); time_macros is defensive only.
+      CCACHE_SLOPPINESS: "pch_defines,time_macros"
       CCACHE_MAXSIZE: 2G
       UNITY: ON
       LINE: ON
@@ -358,6 +375,11 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_COMPRESS: 1
       CCACHE_COMPRESSLEVEL: 5
+      # pch_defines lets ccache cache TUs built against the target_precompile_headers
+      # PCH (it cannot see the macros inside it); time_macros is defensive only.
+      # Applied on Windows for uniformity: with MSVC's /Yc//Yu, ccache hashes the
+      # .pch directly, so pch_defines is inert there.
+      CCACHE_SLOPPINESS: "pch_defines,time_macros"
     steps:
       - name: Checkout
         uses: actions/checkout@v4

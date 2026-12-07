@@ -76,9 +76,9 @@ install_conan() {
     # Inside a virtualenv, pip --user is invalid; install into the venv.
     # Otherwise use --user to avoid requiring sudo/polluting system Python.
     if [ -n "${VIRTUAL_ENV}" ] ; then
-        pip3 install -U "conan>=2,<3" || exit 1
+        pip3 install -U "conan==2.33.0" || exit 1
     else
-        pip3 install --user -U "conan>=2,<3" || exit 1
+        pip3 install --user -U "conan==2.33.0" || exit 1
     fi
 
     if ! command -v conan >/dev/null 2>&1 ; then
