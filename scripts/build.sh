@@ -34,6 +34,18 @@ LINE=${LINE:-OFF}
 MILVUS_UNITY_BATCH_SIZE=${MILVUS_UNITY_BATCH_SIZE:-8}
 BUILD_FROM_CONAN="ON"
 CPPSTD=${CPPSTD:-14}
+# Extra flags appended verbatim to the `conan install` command (e.g.
+# "-s compiler=gcc -s compiler.version=13 -s compiler.libcxx=libstdc++11" to
+# build with a compiler other than the detected default). Word-split with quote
+# handling (see CONAN_EXTRA_ARGS below), so callers may embed quotes (e.g. for
+# -c tools.build:exelinkflags='["-Wl,..."]').
+CONAN_EXTRA=${CONAN_EXTRA:-}
+# One custom Conan profile applied to both the host and build profiles
+# (-pr:h/-pr:b), e.g. a profile that pins a specific compiler and, via
+# [conf] tools.build:compiler_executables, the actual compiler binaries.
+# Kept separate from CONAN_EXTRA so the two never clobber each other;
+# command-line -s settings in CONAN_EXTRA still override profile settings.
+CONAN_PROFILE=${CONAN_PROFILE:-}
 if [[ ! "${CPPSTD}" =~ ^[0-9]+$ ]]; then
   echo "ERROR! CPPSTD must be a numeric C++ standard value, such as 14, 17, or 20"
   exit 1
@@ -202,6 +214,43 @@ if [[ "${BUILD_FROM_CONAN}" == "ON" ]]; then
   # which breaks older Conan recipes (e.g. c-ares/1.19.1).
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
+  # Parse CONAN_EXTRA as the shell would (word-split while honoring embedded
+  # quotes), so it behaves like flags typed directly on the conan command line.
+  # Use shlex rather than eval: malformed quoting or command substitution can
+  # never execute or be silently dropped, and any parse error fails the build.
+  CONAN_EXTRA_ARGS=()
+  if [[ -n "${CONAN_EXTRA}" ]]; then
+    _conan_extra_tmp="$(mktemp)"
+    if ! python3 - "${CONAN_EXTRA}" > "${_conan_extra_tmp}" <<'PY'
+import shlex, sys
+try:
+    args = shlex.split(sys.argv[1])
+except ValueError as exc:
+    sys.stderr.write(f"CONAN_EXTRA parse error: {exc}\n")
+    sys.exit(1)
+if args:
+    sys.stdout.write("\0".join(args) + "\0")
+PY
+    then
+      rm -f "${_conan_extra_tmp}"
+      echo "ERROR! CONAN_EXTRA could not be parsed: ${CONAN_EXTRA}"
+      exit 1
+    fi
+    # mapfile -d requires bash 4.4, but macOS ships /bin/bash 3.2.57; use a
+    # bash-3.2-compatible NUL-delimited reader so a parse failure is never
+    # silently swallowed.
+    while IFS= read -r -d '' _conan_extra_arg; do
+      CONAN_EXTRA_ARGS+=("${_conan_extra_arg}")
+    done < "${_conan_extra_tmp}"
+    rm -f "${_conan_extra_tmp}"
+  fi
+
+  # Apply one custom profile to both the host and build contexts.
+  CONAN_PROFILE_ARGS=()
+  if [[ -n "${CONAN_PROFILE}" ]]; then
+    CONAN_PROFILE_ARGS=("-pr:h" "${CONAN_PROFILE}" "-pr:b" "${CONAN_PROFILE}")
+  fi
+
   ${CONAN} install .. \
     -of . \
     -s build_type=${BUILD_TYPE} \
@@ -211,7 +260,9 @@ if [[ "${BUILD_FROM_CONAN}" == "ON" ]]; then
     -s:b compiler.cppstd=${BUILD_CPPSTD} \
     -o "&:with_tests=${CONAN_WITH_TESTS}" \
     -c tools.build:jobs=${JOBS} \
-    --build=missing || exit 1
+    --build=missing \
+    "${CONAN_PROFILE_ARGS[@]}" \
+    "${CONAN_EXTRA_ARGS[@]}" || exit 1
 
   TOOLCHAIN_FILE="${PWD}/build/${BUILD_TYPE}/generators/conan_toolchain.cmake"
   if [ ! -f "${TOOLCHAIN_FILE}" ]; then

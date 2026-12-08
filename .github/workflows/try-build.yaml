@@ -1,0 +1,340 @@
+name: Try Build
+
+run-name: Try build on ${{ inputs.runner }}${{ inputs.compiler != 'runner-native' && format(' ({0})', inputs.compiler) || '' }}
+
+# Manually triggered workflow to verify the SDK builds and its unit/mocked tests
+# pass on runner/compiler environments not covered by the regular CI matrix in
+# main.yaml. Manual runs are cold builds without Conan/ccache caching.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'GitHub-hosted runner to use'
+        required: true
+        type: choice
+        options:
+          - ubuntu-22.04
+          - ubuntu-24.04
+          - macos-15
+          - macos-26
+        default: ubuntu-24.04
+      compiler:
+        description: 'compiler toolchain (runner-native = runner default compiler)'
+        required: true
+        type: choice
+        options:
+          - runner-native
+          - gcc-11
+          - gcc-12
+          - gcc-13
+          - gcc-14
+          - gcc-15
+          - gcc-16
+          - clang-15
+          - clang-16
+          - clang-17
+          - clang-19
+          - clang-21
+          - clang-22
+          - clang-23
+        default: runner-native
+      extra_options:
+        description: 'extra conan options appended to CONAN_EXTRA (e.g. -o grpc:shared=True)'
+        required: false
+        default: ''
+
+jobs:
+  resolve-runner:
+    # Map the workflow_dispatch runner input to a fixed allowlist so runs-on
+    # never evaluates an event-derived expression (GitHub's security-hardening
+    # guidance); unknown values fail here instead of routing the job to an
+    # arbitrary runner label.
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.map.outputs.runner }}
+    steps:
+      - id: map
+        env:
+          INPUT_RUNNER: ${{ github.event.inputs.runner }}
+        run: |
+          case "$INPUT_RUNNER" in
+            ubuntu-22.04|ubuntu-24.04|macos-15|macos-26) echo "runner=$INPUT_RUNNER" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::unsupported runner label: $INPUT_RUNNER" >&2; exit 1 ;;
+          esac
+
+  try-build:
+    name: Try build (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }})
+    needs: resolve-runner
+    runs-on: ${{ needs.resolve-runner.outputs.runner }}
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Dependency
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            # gcc/g++ provide the system libstdc++ headers that clang toolchains
+            # consume on Linux; they are also the runner-native compiler.
+            sudo apt update && sudo apt install -y cmake make wget gcc g++ libssl-dev python3 python3-pip python3-venv
+            # Use a venv: ubuntu-24.04 (noble) enforces PEP 668
+            # (EXTERNALLY-MANAGED), so a bare pip3 install fails there.
+            python3 -m venv "$RUNNER_TEMP/conan-venv"
+            "$RUNNER_TEMP/conan-venv/bin/python" -m pip install "conan==2.33.0"
+            echo "$RUNNER_TEMP/conan-venv/bin" >> "$GITHUB_PATH"
+          else
+            brew install openssl@3
+            python3 -m venv "$RUNNER_TEMP/conan-venv"
+            "$RUNNER_TEMP/conan-venv/bin/python" -m pip install "conan==2.33.0" "cmake<4"
+            echo "$RUNNER_TEMP/conan-venv/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Install toolchain
+        if: github.event.inputs.compiler != 'runner-native'
+        env:
+          INPUT_COMPILER: ${{ github.event.inputs.compiler }}
+          INPUT_RUNNER: ${{ github.event.inputs.runner }}
+        run: |
+          set -euo pipefail
+          COMPILER_TYPE=${INPUT_COMPILER%%-*}      # gcc or clang
+          COMPILER_VERSION=${INPUT_COMPILER##*-}  # e.g. 12, 16, 23
+          BIN_DIR="$RUNNER_TEMP/toolchain-bin"
+          mkdir -p "$BIN_DIR"
+          case "$RUNNER_OS/$COMPILER_TYPE" in
+            macOS/clang)
+              brew install "llvm@$COMPILER_VERSION"
+              # Resolve the requested compiler to absolute paths. CC/CXX are
+              # honored before any PATH/name search, so nothing can silently
+              # drift to the runner default (CMake otherwise finds /usr/bin/c++
+              # = Apple clang first: its name search tries "c++" before
+              # "clang++", and Homebrew llvm is keg-only so /opt/homebrew/bin
+              # has no clang++ at all).
+              BREW_LLVM="$(brew --prefix "llvm@$COMPILER_VERSION")"
+              CC="$BREW_LLVM/bin/clang"
+              CXX="$BREW_LLVM/bin/clang++"
+              # Build tools that ignore CC/CXX and invoke clang/clang++/cc/c++
+              # by name (b2, meson, autoconf, some CMake internals) must also
+              # hit the requested toolchain, so expose it under every common
+              # name in a prepended BIN_DIR instead of relying on PATH order.
+              ln -sf "$CC"  "$BIN_DIR/clang"
+              ln -sf "$CXX" "$BIN_DIR/clang++"
+              ln -sf "$CC"  "$BIN_DIR/cc"
+              ln -sf "$CXX" "$BIN_DIR/c++"
+              echo "$BIN_DIR" >> "$GITHUB_PATH"
+              # Export the macOS SDK so compilers invoked without an explicit
+              # -isysroot (e.g. Boost.Build/b2, raw autotools) can still find
+              # the system headers. Old clang (e.g. 15.0.7) cannot auto-detect
+              # very new SDKs and otherwise fails with "unistd.h not found".
+              echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
+              ;;
+            macOS/gcc)
+              brew install "gcc@$COMPILER_VERSION"
+              BREW_GCC="$(brew --prefix "gcc@$COMPILER_VERSION")"
+              CC="$BREW_GCC/bin/gcc-$COMPILER_VERSION"
+              CXX="$BREW_GCC/bin/g++-$COMPILER_VERSION"
+              ln -sf "$CC"  "$BIN_DIR/gcc"
+              ln -sf "$CXX" "$BIN_DIR/g++"
+              ln -sf "$CC"  "$BIN_DIR/cc"
+              ln -sf "$CXX" "$BIN_DIR/c++"
+              echo "$BIN_DIR" >> "$GITHUB_PATH"
+              # Same rationale as macOS/clang: let gcc reach the SDK headers.
+              echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
+              ;;
+            Linux/clang)
+              # apt.llvm.org publishes only the development branch plus the last
+              # two LLVM releases (currently 22/23) for jammy/noble; the older
+              # versioned suites (15/16/17/19/21) were removed, so clang-<N>
+              # cannot be installed there. Fail fast like the gcc branch instead
+              # of failing at the apt step; those versions remain selectable on
+              # macOS via Homebrew's llvm@N formulae.
+              case "$COMPILER_VERSION" in
+                22|23) ;;
+                *)
+                  echo "::error::clang-$COMPILER_VERSION is not available from apt.llvm.org on Linux (only 22/23 are published); use macOS or a supported version" >&2
+                  exit 1
+                  ;;
+              esac
+              wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
+              chmod +x /tmp/llvm.sh
+              sudo /tmp/llvm.sh "$COMPILER_VERSION"
+              CC="/usr/bin/clang-$COMPILER_VERSION"
+              CXX="/usr/bin/clang++-$COMPILER_VERSION"
+              ln -sf "$CC"  "$BIN_DIR/clang"
+              ln -sf "$CXX" "$BIN_DIR/clang++"
+              ln -sf "$CC"  "$BIN_DIR/cc"
+              ln -sf "$CXX" "$BIN_DIR/c++"
+              echo "$BIN_DIR" >> "$GITHUB_PATH"
+              ;;
+            Linux/gcc)
+              # gcc-15/16 are not packaged by ubuntu-22.04 or its toolchain PPA;
+              # the Homebrew fallback is unusable there because its bundled glibc
+              # (2.39) mismatches the runner's system libc (2.35). Fail fast
+              # instead of installing Homebrew and then failing the build.
+              if [ "$INPUT_RUNNER" = "ubuntu-22.04" ] \
+                 && { [ "$COMPILER_VERSION" = "15" ] || [ "$COMPILER_VERSION" = "16" ]; }; then
+                echo "::error::gcc-$COMPILER_VERSION is not supported on ubuntu-22.04 (Homebrew-on-Linux glibc mismatch); use ubuntu-24.04" >&2
+                exit 1
+              fi
+              # Prefer the distro's gcc when it provides this version. Homebrew
+              # gcc@N on Linux pulls in Homebrew's own glibc (e.g. 2.39) whose
+              # headers leak into the build and mismatch the system libc
+              # (ubuntu-22.04 glibc 2.35), breaking configure detection and
+              # links against the older system libc.
+              sudo apt-get update
+              GCC_BIN=""
+              if sudo apt-get install -y --no-install-recommends "gcc-$COMPILER_VERSION" "g++-$COMPILER_VERSION"; then
+                GCC_BIN="/usr/bin"
+              elif sudo apt-get install -y --no-install-recommends software-properties-common \
+                && sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test \
+                && sudo apt-get update \
+                && sudo apt-get install -y --no-install-recommends "gcc-$COMPILER_VERSION" "g++-$COMPILER_VERSION"; then
+                # The Ubuntu toolchain PPA ships a distro-glibc-consistent gcc
+                # (e.g. gcc-13 on ubuntu-22.04, where the distro apt lacks it).
+                GCC_BIN="/usr/bin"
+              else
+                # Fall back to Homebrew for versions not packaged by the distro
+                # or the toolchain PPA (e.g. gcc-15/16 on ubuntu-22.04/24.04).
+                # Only viable where Homebrew's glibc (2.39) matches the system
+                # libc (ubuntu-24.04 glibc 2.39).
+                NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+                eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+                brew install "gcc@$COMPILER_VERSION"
+                GCC_BIN="$(brew --prefix "gcc@$COMPILER_VERSION")/bin"
+                # Newer GCC emits .base64 pseudo-ops that need binutils >= 2.43;
+                # the runner's system as is older, so prefer the binutils bundled
+                # with Homebrew gcc.
+                echo "$(brew --prefix binutils)/bin" >> "$GITHUB_PATH"
+              fi
+              CC="$GCC_BIN/gcc-$COMPILER_VERSION"
+              CXX="$GCC_BIN/g++-$COMPILER_VERSION"
+              ln -sf "$CC"  "$BIN_DIR/gcc"
+              ln -sf "$CXX" "$BIN_DIR/g++"
+              ln -sf "$CC"  "$BIN_DIR/cc"
+              ln -sf "$CXX" "$BIN_DIR/c++"
+              echo "$BIN_DIR" >> "$GITHUB_PATH"
+              ;;
+            *)
+              echo "Unsupported OS/compiler combination: $RUNNER_OS/$INPUT_COMPILER" >&2
+              exit 1
+              ;;
+          esac
+          # Absolute paths defeat every name-resolution path: CMake honors
+          # CC/CXX env before its "cc"/"c++" name search, and name-calling
+          # tools hit the BIN_DIR symlinks prepended above.
+          echo "CC=$CC" >> "$GITHUB_ENV"
+          echo "CXX=$CXX" >> "$GITHUB_ENV"
+
+      - name: Verify toolchain matches the requested compiler
+        if: github.event.inputs.compiler != 'runner-native'
+        env:
+          INPUT_COMPILER: ${{ github.event.inputs.compiler }}
+        run: |
+          set -euo pipefail
+          COMPILER_VERSION=${INPUT_COMPILER##*-}
+
+          for TOOL in "$CC" "$CXX"; do
+            if [ ! -x "$TOOL" ]; then
+              echo "::error::$INPUT_COMPILER: resolved compiler '$TOOL' is not executable" >&2
+              exit 1
+            fi
+          done
+
+          # Fail fast when the resolved compiler's reported major version does
+          # not match the requested one. This is the tripwire for the class of
+          # bug where the build silently used the runner default compiler
+          # while the Conan profile claimed the requested version. Take the
+          # FIRST dotted segment on the --version line: packaging suffixes
+          # (e.g. apt.llvm.org "-0ubuntu1.1") follow the real version and
+          # would otherwise be misread as the version.
+          check_major_version() {
+            local tool="$1" name="$2" line ver major
+            line="$("$tool" --version 2>&1 | head -n 1)"
+            echo "::notice::$name=$tool ($line)"
+            ver="$(grep -oE '[0-9]+(\.[0-9]+)+' <<<"$line" | head -n 1)"
+            major="${ver%%.*}"
+            if [ "$major" != "$COMPILER_VERSION" ]; then
+              echo "::error::$name='$tool' reported '$line' but compiler '$INPUT_COMPILER' requires major version $COMPILER_VERSION" >&2
+              exit 1
+            fi
+          }
+          check_major_version "$CC"  "CC"
+          check_major_version "$CXX" "CXX"
+
+      - name: Compute Conan compiler settings
+        if: github.event.inputs.compiler != 'runner-native'
+        id: toolchain
+        env:
+          INPUT_COMPILER: ${{ github.event.inputs.compiler }}
+        run: |
+          set -euo pipefail
+          COMPILER_TYPE=${INPUT_COMPILER%%-*}
+          COMPILER_VERSION=${INPUT_COMPILER##*-}
+          case "$COMPILER_TYPE" in
+            gcc)
+              COMPILER=gcc
+              LIBCXX=libstdc++11
+              ;;
+            clang)
+              COMPILER=clang
+              if [ "$RUNNER_OS" = "macOS" ]; then
+                LIBCXX=libc++
+              else
+                LIBCXX=libstdc++11
+              fi
+              ;;
+            *)
+              echo "Unsupported compiler: $INPUT_COMPILER" >&2
+              exit 1
+              ;;
+          esac
+          echo "Using compiler=$COMPILER/$COMPILER_VERSION (libcxx=$LIBCXX)"
+          echo "compiler=$COMPILER" >> "$GITHUB_OUTPUT"
+          echo "compiler_version=$COMPILER_VERSION" >> "$GITHUB_OUTPUT"
+          echo "libcxx=$LIBCXX" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Conan
+        run: |
+          conan profile detect --force
+
+      - name: Try build
+        env:
+          INPUT_COMPILER: ${{ github.event.inputs.compiler }}
+          INPUT_EXTRA_OPTIONS: ${{ github.event.inputs.extra_options }}
+          COMPILER: ${{ steps.toolchain.outputs.compiler }}
+          COMPILER_VERSION: ${{ steps.toolchain.outputs.compiler_version }}
+          LIBCXX: ${{ steps.toolchain.outputs.libcxx }}
+        run: |
+          set -euo pipefail
+          CONAN_EXTRA=""
+          if [ -n "$INPUT_EXTRA_OPTIONS" ]; then
+            CONAN_EXTRA="$INPUT_EXTRA_OPTIONS"
+          fi
+          if [ "$INPUT_COMPILER" != "runner-native" ]; then
+            # The workflow's own -s settings come last so a value the dispatcher
+            # enters in extra_options cannot silently override the selected
+            # toolchain (Conan applies the last occurrence of a -s setting).
+            CONAN_EXTRA="$CONAN_EXTRA -s compiler=$COMPILER -s compiler.version=$COMPILER_VERSION -s compiler.libcxx=$LIBCXX"
+          fi
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            # OpenSSL source builds on macOS need header padding for Conan's install_name_tool rpath rewrite.
+            CONAN_EXTRA="$CONAN_EXTRA -c tools.build:exelinkflags='[\"-Wl,-headerpad_max_install_names\"]' -c tools.build:sharedlinkflags='[\"-Wl,-headerpad_max_install_names\"]'"
+          fi
+          export CONAN_EXTRA
+          # -f skips the in-place clang-format of the sources (no clang-format is
+          # installed here); -u builds and runs the unit and mocked tests.
+          bash scripts/build.sh -u -t Release -f
+
+      - name: Print build summary
+        run: |
+          echo "Runner/OS: ${{ github.event.inputs.runner }} ($RUNNER_OS)"
+          echo "OS: $(uname -a)"
+          echo "Requested compiler: ${{ github.event.inputs.compiler }}"
+          if [ "${{ github.event.inputs.compiler }}" != "runner-native" ]; then
+            echo "CC: $CC ($($CC --version 2>&1 | head -n 1))"
+            echo "CXX: $CXX ($($CXX --version 2>&1 | head -n 1))"
+          else
+            echo "Compiler: runner-native (runner default: $($(command -v c++ || command -v cc) --version 2>&1 | head -n 1))"
+          fi
+          echo "C++ standard: host compiler.cppstd from scripts/build.sh CPPSTD (default 14); build profile uses 17"
