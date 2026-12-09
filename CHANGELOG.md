@@ -1,5 +1,12 @@
 # Changelog
 
+## milvus-sdk-cpp 3.0.7 (2026-12-09)
+### Feature
+- Forward the SearchIteratorV2 cursor across pages so page 2+ follows the server-provided cursor instead of the initial search ID
+
+### Bug
+- Preserve the server error code when a SearchIterator compatibility probe fails, so iterator init failures surface the same Milvus business code as ordinary Search errors
+
 ## milvus-sdk-cpp 3.0.6 (2026-12-02)
 ### Feature
 - Support extracting timestamp components from `TIMESTAMPTZ` fields via `time_fields` in Query, Search, HybridSearch, Get, and iterators
