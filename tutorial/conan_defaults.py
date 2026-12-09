@@ -2,7 +2,7 @@ import os
 
 # Single source of truth for the tutorial-pinned SDK version. Bump this in the
 # release-prep commit (Prepare for vX.Y.Z).
-MILVUS_SDK_DEFAULT_VERSION = "3.0.6"
+MILVUS_SDK_DEFAULT_VERSION = "3.0.7"
 
 
 def milvus_sdk_requires():

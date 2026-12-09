@@ -11,6 +11,7 @@ on:
       - '!LICENSE'
       - '!OWNERS'
       - '!libmilvus.spec.rpkg'
+      - '!tutorial/conan_defaults.py'
   push:
     branches:
       - master
@@ -25,6 +26,7 @@ on:
       - '!LICENSE'
       - '!OWNERS'
       - '!libmilvus.spec.rpkg'
+      - '!tutorial/conan_defaults.py'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -37,6 +39,10 @@ jobs:
   # example changes still build the SDK and are exercised by the examples/tutorial
   # steps, so they count as core_relevant; markdown/docs-only changes never trigger
   # this workflow because the on.*.paths rules above filter them out entirely.
+  # tutorial/conan_defaults.py only pins the published SDK version for tutorial
+  # consumers; the CI tutorial build overrides it via MILVUS_SDK_VERSION/... env
+  # vars (scripts/build_tutorials.sh), so it never reaches the compile and is
+  # treated as a peripheral file.
   changes:
     name: Detect path changes
     if: github.event_name == 'pull_request'
@@ -58,6 +64,7 @@ jobs:
               - '!LICENSE'
               - '!OWNERS'
               - '!libmilvus.spec.rpkg'
+              - '!tutorial/conan_defaults.py'
 
   linux:
     name: Build and test AMD64 ${{ matrix.os.distro }} ${{ matrix.os.version }}
