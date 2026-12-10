@@ -18,19 +18,36 @@ include_guard(GLOBAL)
 
 include(FetchContent)
 
-# milvus server v2.4.23 is using grpc v1.59.0
-# There is a upb lib linking error is occurring on macOS ARM64 with gRPC 1.65.0.
-# Use grpc 1.59.0 for macOS, 1.65.0 for other platforms
-if (APPLE)
-    set(GRPC_VERSION 1.59.0)
-else()
-    set(GRPC_VERSION 1.65.0)
-endif()
+# The superbuild tracks the same dependency versions as the Conan path
+# (conanfile.py: grpc/1.69.0, abseil/20250127.0).
+#
+# Why grpc is bumped to 1.69.0: abseil/20240116.2 does not compile with
+# newer toolchains (e.g. gcc-16) because absl/container/internal/
+# container_memory.h uses uintptr_t without including <cstdint>, so abseil
+# must move to 20250127.0. grpc/1.65.0's published ConanCenter recipe pins
+# abseil to [>=20240116.1 <20240117.0], which excludes 20250127.0, so grpc
+# must move alongside. grpc/1.69.0 is the last grpc that stays on C++14
+# (grpc >= 1.70 requires C++17), keeping the SDK's deliberate C++14 ABI.
+#
+# Why zlib/abseil are overridden here: grpc 1.69.0 still vendors a broken
+# zlib 1.3 (its zutil.h defines fdopen(fd,mode) NULL under TARGET_OS_MAC,
+# which clashes with the macOS SDK's <stdio.h> and does not compile on
+# macOS) and a broken abseil (2024-08, missing the <cstdint> include that
+# container_memory.h needs on newer compilers). gRPC's module providers
+# honor ZLIB_ROOT_DIR / ABSL_ROOT_DIR, so this superbuild FetchContent's
+# zlib 1.3.1 and abseil 20250127.0 and feeds them to grpc instead of the
+# vendored copies. Both fixes are upstream (zlib 1.3.1, abseil 20250127.0);
+# none of these are milvus-sdk-cpp issues.
+set(GRPC_VERSION 1.69.0)
 set(GOOGLETEST_VERSION 1.12.1)
+set(ZLIB_VERSION 1.3.1)
+set(ABSEIL_VERSION 20250127.0)
 Set(FETCHCONTENT_QUIET FALSE)
 
 set(GRPC_SRC_URL https://github.com/grpc/grpc.git)
 set(GTEST_SRC_URL https://github.com/google/googletest.git)
+set(ZLIB_SRC_URL https://github.com/madler/zlib.git)
+set(ABSEIL_SRC_URL https://github.com/abseil/abseil-cpp.git)
 
 # grpc
 FetchContent_Declare(
@@ -46,6 +63,22 @@ FetchContent_Declare(
     googletest
     GIT_REPOSITORY    ${GTEST_SRC_URL}
     GIT_TAG           release-${GOOGLETEST_VERSION}
+    GIT_SHALLOW       TRUE
+    GIT_PROGRESS      TRUE
+)
+
+# Fixed replacements for gRPC's vendored zlib/abseil (see the note above).
+FetchContent_Declare(
+    zlib_override
+    GIT_REPOSITORY    ${ZLIB_SRC_URL}
+    GIT_TAG           v${ZLIB_VERSION}
+    GIT_SHALLOW       TRUE
+    GIT_PROGRESS      TRUE
+)
+FetchContent_Declare(
+    abseil_override
+    GIT_REPOSITORY    ${ABSEIL_SRC_URL}
+    GIT_TAG           ${ABSEIL_VERSION}
     GIT_SHALLOW       TRUE
     GIT_PROGRESS      TRUE
 )
@@ -92,6 +125,12 @@ else ()
         # depend on googletest/gmock targets that aren't part of the export.
         set(ABSL_ENABLE_INSTALL OFF CACHE INTERNAL "")
         set(ABSL_PROPAGATE_CXX_STD ON CACHE INTERNAL "")
+        # Point gRPC's module providers at the fixed zlib/abseil sources so
+        # add_subdirectory(gRPC) builds those instead of the vendored copies.
+        FetchContent_Populate(zlib_override)
+        FetchContent_Populate(abseil_override)
+        set(ZLIB_ROOT_DIR "${zlib_override_SOURCE_DIR}" CACHE INTERNAL "")
+        set(ABSL_ROOT_DIR "${abseil_override_SOURCE_DIR}" CACHE INTERNAL "")
         set(_MILVUS_BUILD_SHARED_LIBS "${BUILD_SHARED_LIBS}")
         set(BUILD_SHARED_LIBS OFF)
         add_subdirectory(${grpc_SOURCE_DIR} ${grpc_BINARY_DIR} EXCLUDE_FROM_ALL)
