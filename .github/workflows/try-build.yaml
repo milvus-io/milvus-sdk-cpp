@@ -1,6 +1,6 @@
 name: Try Build
 
-run-name: Try build on ${{ inputs.runner }}${{ inputs.compiler != 'runner-native' && format(' ({0})', inputs.compiler) || '' }} (${{ inputs.build_type }})
+run-name: Try build on ${{ inputs.runner }}${{ inputs.compiler != 'runner-native' && format(' ({0} {1})', inputs.compiler, inputs.build_type) || format(' ({0})', inputs.build_type) }}
 
 # Manually triggered workflow to verify the SDK builds and its unit/mocked tests
 # pass on runner/compiler environments not covered by the regular CI matrix in
@@ -46,6 +46,14 @@ on:
           - Release
           - Debug
         default: Release
+      build_mode:
+        description: 'dependency management (conan = Conan-managed, no-conan = FetchContent superbuild)'
+        required: true
+        type: choice
+        options:
+          - conan
+          - no-conan
+        default: conan
       extra_options:
         description: 'extra conan options appended to CONAN_EXTRA (e.g. -o grpc:shared=True)'
         required: false
@@ -71,7 +79,7 @@ jobs:
           esac
 
   try-build:
-    name: Try build (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }} / ${{ github.event.inputs.build_type }})
+    name: Try build (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }} ${{ github.event.inputs.build_type }})
     needs: resolve-runner
     runs-on: ${{ needs.resolve-runner.outputs.runner }}
     timeout-minutes: 300
@@ -311,6 +319,7 @@ jobs:
           INPUT_COMPILER: ${{ github.event.inputs.compiler }}
           INPUT_EXTRA_OPTIONS: ${{ github.event.inputs.extra_options }}
           INPUT_BUILD_TYPE: ${{ github.event.inputs.build_type }}
+          INPUT_BUILD_MODE: ${{ github.event.inputs.build_mode }}
           COMPILER: ${{ steps.toolchain.outputs.compiler }}
           COMPILER_VERSION: ${{ steps.toolchain.outputs.compiler_version }}
           LIBCXX: ${{ steps.toolchain.outputs.libcxx }}
@@ -333,7 +342,12 @@ jobs:
           export CONAN_EXTRA
           # -f skips the in-place clang-format of the sources (no clang-format is
           # installed here); -u builds and runs the unit and mocked tests.
-          bash scripts/build.sh -u -t "${INPUT_BUILD_TYPE}" -f
+          MODE_FLAG=""
+          if [ "$INPUT_BUILD_MODE" = "no-conan" ]; then
+            MODE_FLAG="-z"
+          fi
+          # shellcheck disable=SC2086
+          bash scripts/build.sh -u -t "${INPUT_BUILD_TYPE}" ${MODE_FLAG} -f
 
       - name: Print build summary
         run: |
