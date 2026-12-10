@@ -112,11 +112,13 @@ dependencies actually invoke come from `CC/CXX`/`PATH` or `tools.build:compiler_
 
 `.github/workflows/try-build.yaml` is a manually triggered (`workflow_dispatch`) workflow for verifying that the
 SDK compiles and its unit/mocked tests pass on runner/compiler combinations outside the regular CI matrix. From the
-Actions page, pick a runner (`ubuntu-22.04`, `ubuntu-24.04`, `macos-15`, `macos-26`) and a compiler
-(`runner-native`, `gcc-11`..`gcc-16`, `clang-15/16/17/19/21/22/23`), optionally append extra Conan flags via
-`extra_options`. The job installs the toolchain for the chosen OS/compiler, verifies the resolved compiler's major
-version (parsing the first dotted segment of the `--version` line, which packaging suffixes cannot fake),
-and runs `bash scripts/build.sh -u -t Release -f` with matching Conan compiler settings. Runs are cold builds
+Actions page, pick a runner (`ubuntu-22.04`, `ubuntu-24.04`, `macos-15`, `macos-26`), a compiler
+(`runner-native`, `gcc-11`..`gcc-16`, `clang-15/16/17/19/21/22/23`), and a build type (`Release` or `Debug`,
+default `Release`), optionally append extra Conan flags via `extra_options`. The job installs the toolchain for
+the chosen OS/compiler, verifies the resolved compiler's major version (parsing the first dotted segment of the
+`--version` line, which packaging suffixes cannot fake), and runs
+`bash scripts/build.sh -u -t "${INPUT_BUILD_TYPE}" -f` with matching Conan compiler settings, so the Conan
+dependency stack and the SDK's own CMake build share the selected build type. Runs are cold builds
 without Conan/ccache caching, so upper-bound compiler combinations (e.g. gcc-16, clang-22/23) build the dependency
 stack from source and can take a long time.
 

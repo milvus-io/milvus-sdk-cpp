@@ -12,6 +12,7 @@ on:
       - '!OWNERS'
       - '!libmilvus.spec.rpkg'
       - '!tutorial/conan_defaults.py'
+      - '!.github/workflows/try-build.yaml'
   push:
     branches:
       - master
@@ -27,6 +28,7 @@ on:
       - '!OWNERS'
       - '!libmilvus.spec.rpkg'
       - '!tutorial/conan_defaults.py'
+      - '!.github/workflows/try-build.yaml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -42,7 +44,9 @@ jobs:
   # tutorial/conan_defaults.py only pins the published SDK version for tutorial
   # consumers; the CI tutorial build overrides it via MILVUS_SDK_VERSION/... env
   # vars (scripts/build_tutorials.sh), so it never reaches the compile and is
-  # treated as a peripheral file.
+  # treated as a peripheral file. try-build.yaml is a workflow_dispatch-only
+  # manual build verification that never runs in the PR context, so it too is
+  # peripheral: changing it must not trigger the full CI matrix.
   changes:
     name: Detect path changes
     if: github.event_name == 'pull_request'
@@ -65,6 +69,7 @@ jobs:
               - '!OWNERS'
               - '!libmilvus.spec.rpkg'
               - '!tutorial/conan_defaults.py'
+              - '!.github/workflows/try-build.yaml'
 
   linux:
     name: Build and test AMD64 ${{ matrix.os.distro }} ${{ matrix.os.version }}
