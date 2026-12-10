@@ -1,6 +1,6 @@
 name: Try Build
 
-run-name: Try build on ${{ inputs.runner }}${{ inputs.compiler != 'runner-native' && format(' ({0})', inputs.compiler) || '' }}
+run-name: Try build on ${{ inputs.runner }}${{ inputs.compiler != 'runner-native' && format(' ({0})', inputs.compiler) || '' }} (${{ inputs.build_type }})
 
 # Manually triggered workflow to verify the SDK builds and its unit/mocked tests
 # pass on runner/compiler environments not covered by the regular CI matrix in
@@ -38,6 +38,14 @@ on:
           - clang-22
           - clang-23
         default: runner-native
+      build_type:
+        description: 'CMake/Conan build type'
+        required: true
+        type: choice
+        options:
+          - Release
+          - Debug
+        default: Release
       extra_options:
         description: 'extra conan options appended to CONAN_EXTRA (e.g. -o grpc:shared=True)'
         required: false
@@ -63,7 +71,7 @@ jobs:
           esac
 
   try-build:
-    name: Try build (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }})
+    name: Try build (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }} / ${{ github.event.inputs.build_type }})
     needs: resolve-runner
     runs-on: ${{ needs.resolve-runner.outputs.runner }}
     timeout-minutes: 300
@@ -302,6 +310,7 @@ jobs:
         env:
           INPUT_COMPILER: ${{ github.event.inputs.compiler }}
           INPUT_EXTRA_OPTIONS: ${{ github.event.inputs.extra_options }}
+          INPUT_BUILD_TYPE: ${{ github.event.inputs.build_type }}
           COMPILER: ${{ steps.toolchain.outputs.compiler }}
           COMPILER_VERSION: ${{ steps.toolchain.outputs.compiler_version }}
           LIBCXX: ${{ steps.toolchain.outputs.libcxx }}
@@ -324,11 +333,12 @@ jobs:
           export CONAN_EXTRA
           # -f skips the in-place clang-format of the sources (no clang-format is
           # installed here); -u builds and runs the unit and mocked tests.
-          bash scripts/build.sh -u -t Release -f
+          bash scripts/build.sh -u -t "${INPUT_BUILD_TYPE}" -f
 
       - name: Print build summary
         run: |
           echo "Runner/OS: ${{ github.event.inputs.runner }} ($RUNNER_OS)"
+          echo "Build type: ${{ github.event.inputs.build_type }}"
           echo "OS: $(uname -a)"
           echo "Requested compiler: ${{ github.event.inputs.compiler }}"
           if [ "${{ github.event.inputs.compiler }}" != "runner-native" ]; then
