@@ -49,10 +49,10 @@ class MilvusSdkCppConan(ConanFile):
     def requirements(self):
         # ConanCenter currently provides these gRPC versions; pick one close to
         # what upstream uses while still available.
-        self.requires("grpc/1.65.0")
-        # grpc/1.65.0 expects protobuf 5.x and abseil 20240116.x.
+        self.requires("grpc/1.69.0")
+        # grpc/1.69.0 expects protobuf 5.x and supports abseil up to 20250127.0.
         self.requires("protobuf/5.27.0")
-        self.requires("abseil/20240116.2")
+        self.requires("abseil/20250127.0")
 
         if self.options.with_tests:
             self.requires("gtest/1.12.1")

@@ -18,14 +18,14 @@ include_guard(GLOBAL)
 
 include(FetchContent)
 
-# milvus server v2.4.23 is using grpc v1.59.0
-# There is a upb lib linking error is occurring on macOS ARM64 with gRPC 1.65.0.
-# Use grpc 1.59.0 for macOS, 1.65.0 for other platforms
-if (APPLE)
-    set(GRPC_VERSION 1.59.0)
-else()
-    set(GRPC_VERSION 1.65.0)
-endif()
+# The superbuild pins the same gRPC version as the Conan path (grpc/1.69.0).
+# NOTE: grpc 1.69.0's vendored zlib 1.3 does not compile on macOS: its
+# zutil.h defines fdopen(fd,mode) NULL under TARGET_OS_MAC, which clashes
+# with the macOS SDK's <stdio.h> fdopen declaration. This is an upstream
+# zlib/grpc issue, not a milvus-sdk-cpp one. macOS users should build via
+# the Conan path, which uses a fixed zlib (1.3.1+) from ConanCenter through
+# gRPC_ZLIB_PROVIDER=package.
+set(GRPC_VERSION 1.69.0)
 set(GOOGLETEST_VERSION 1.12.1)
 Set(FETCHCONTENT_QUIET FALSE)
 
