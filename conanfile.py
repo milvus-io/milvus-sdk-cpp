@@ -47,12 +47,15 @@ class MilvusSdkCppConan(ConanFile):
     )
 
     def requirements(self):
-        # ConanCenter currently provides these gRPC versions; pick one close to
-        # what upstream uses while still available.
-        self.requires("grpc/1.65.0")
-        # grpc/1.65.0 expects protobuf 5.x and abseil 20240116.x.
+        # abseil must move to 20250127.0 (20240116.2 fails to compile with newer
+        # toolchains, e.g. gcc-16, over a missing <cstdint> in container_memory.h),
+        # but grpc/1.65.0's published ConanCenter recipe pins abseil below
+        # 20240117.0, so grpc must move too. grpc/1.69.0 is the last C++14 grpc
+        # (grpc >= 1.70 requires C++17), preserving the SDK's C++14 ABI.
+        self.requires("grpc/1.69.0")
+        # grpc/1.69.0 expects protobuf 5.x and supports abseil up to 20250127.0.
         self.requires("protobuf/5.27.0")
-        self.requires("abseil/20240116.2")
+        self.requires("abseil/20250127.0")
 
         if self.options.with_tests:
             self.requires("gtest/1.12.1")

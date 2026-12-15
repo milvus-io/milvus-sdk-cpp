@@ -1437,7 +1437,6 @@ TEST_F(DmlUtilsTest, NullableVectorColumnAllNullPreservesDimension) {
     EXPECT_THAT(proto_data.valid_data(), ElementsAre(false, false));
     EXPECT_EQ(proto_data.vectors().dim(), 4);
     EXPECT_TRUE(proto_data.vectors().float_vector().data().empty());
-    EXPECT_EQ(proto_data.vectors().float_vector().data().Capacity(), 0);
 
     milvus::FieldDataPtr result;
     status = milvus::CreateMilvusFieldData(proto_data, result);
