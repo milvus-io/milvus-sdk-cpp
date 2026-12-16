@@ -1306,6 +1306,49 @@ EnsureStructVectorCellPayload(const FieldSchema& sub_schema, proto::schema::Vect
     }
 }
 
+// Ensure the row-based payload message exists for a nullable scalar field. The
+// server normalizes the validity bitmap and discards it when the field oneof is
+// nil, so an all-null batch must still materialize the typed empty payload,
+// matching pymilvus payload.SetInParent().
+void
+EnsureNullableScalarPayload(const FieldSchema& fs, proto::schema::ScalarField* sf) {
+    switch (fs.FieldDataType()) {
+        case DataType::BOOL:
+            sf->mutable_bool_data();
+            break;
+        case DataType::INT8:
+        case DataType::INT16:
+        case DataType::INT32:
+            sf->mutable_int_data();
+            break;
+        case DataType::INT64:
+            sf->mutable_long_data();
+            break;
+        case DataType::FLOAT:
+            sf->mutable_float_data();
+            break;
+        case DataType::DOUBLE:
+            sf->mutable_double_data();
+            break;
+        case DataType::VARCHAR:
+        case DataType::TEXT:
+        case DataType::TIMESTAMPTZ:
+            sf->mutable_string_data();
+            break;
+        case DataType::GEOMETRY:
+            sf->mutable_geometry_wkt_data();
+            break;
+        case DataType::JSON:
+            sf->mutable_json_data();
+            break;
+        case DataType::ARRAY:
+            sf->mutable_array_data()->set_element_type(DataTypeCast(fs.ElementType()));
+            break;
+        default:
+            break;
+    }
+}
+
 }  // namespace
 
 Status
@@ -1858,10 +1901,9 @@ CheckAndSetNullableDefaultScalar(const nlohmann::json& obj, const FieldSchema& f
 
     // the fd.scalars only stores non-null values
     if (temp_obj.is_null()) {
-        // for array field, we need to set the element type since CheckAndSetScalar() is not called
-        if (fs.FieldDataType() == DataType::ARRAY) {
-            fd.mutable_scalars()->mutable_array_data()->set_element_type(DataTypeCast(fs.ElementType()));
-        }
+        // an all-null batch must still carry the typed empty payload, otherwise
+        // the server discards the validity bitmap and rejects the write with 1100
+        EnsureNullableScalarPayload(fs, fd.mutable_scalars());
         return Status::OK();
     }
 

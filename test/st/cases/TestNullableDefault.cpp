@@ -137,6 +137,71 @@ TEST_F(MilvusServerTestNullable, InsertRowBasedWithNull) {
     EXPECT_EQ(rows2[0]["age"].get<int8_t>(), 25);
 }
 
+TEST_F(MilvusServerTestNullable, InsertRowBasedAllNull) {
+    // Regression for #658: an all-null nullable scalar batch must still carry the
+    // typed payload, otherwise the server discards the validity bitmap and
+    // rejects the write with code 1100.
+    milvus::EntityRows rows_data;
+    // explicit null for every nullable field
+    rows_data.push_back(nlohmann::json{
+        {"id", 0},
+        {"vec", {0.1f, 0.2f, 0.3f, 0.4f}},
+        {"name", nullptr},
+        {"age", nullptr},
+        {"scores", nullptr},
+    });
+    // omitted nullable fields
+    rows_data.push_back(nlohmann::json{
+        {"id", 1},
+        {"vec", {0.5f, 0.6f, 0.7f, 0.8f}},
+    });
+
+    milvus::InsertRequest insert_req;
+    insert_req.WithCollectionName(collection_name).WithRowsData(std::move(rows_data));
+    milvus::InsertResponse insert_resp;
+    auto status = client_->Insert(insert_req, insert_resp);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(insert_resp.Results().InsertCount(), 2);
+
+    // upsert with another all-null nullable batch
+    milvus::EntityRows upsert_rows{
+        nlohmann::json{
+            {"id", 0},
+            {"vec", {0.1f, 0.2f, 0.3f, 0.4f}},
+            {"name", nullptr},
+            {"age", nullptr},
+            {"scores", nullptr},
+        },
+        nlohmann::json{{"id", 2}, {"vec", {0.9f, 1.0f, 1.1f, 1.2f}}},
+    };
+    milvus::UpsertRequest upsert_req;
+    upsert_req.WithCollectionName(collection_name).WithRowsData(std::move(upsert_rows));
+    milvus::UpsertResponse upsert_resp;
+    status = client_->Upsert(upsert_req, upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+
+    // read the all-null rows back: present and null
+    milvus::QueryRequest query_req;
+    query_req.WithCollectionName(collection_name);
+    query_req.WithFilter("age is null");
+    query_req.AddOutputField("id");
+    query_req.AddOutputField("name");
+    query_req.AddOutputField("age");
+    query_req.WithConsistencyLevel(milvus::ConsistencyLevel::STRONG);
+
+    milvus::QueryResponse query_resp;
+    status = client_->Query(query_req, query_resp);
+    milvus::test::ExpectStatusOK(status);
+
+    milvus::EntityRows rows;
+    query_resp.Results().OutputRows(rows);
+    EXPECT_EQ(rows.size(), 3);  // ids 0, 1, 2
+    for (const auto& row : rows) {
+        EXPECT_TRUE(row["name"].is_null());
+        EXPECT_TRUE(row["age"].is_null());
+    }
+}
+
 TEST_F(MilvusServerTestNullable, InsertColumnBasedWithNull) {
     auto id_field = std::make_shared<milvus::Int64FieldData>("id");
     auto vec_field = std::make_shared<milvus::FloatVecFieldData>("vec");
