@@ -1036,6 +1036,172 @@ TEST_F(DmlUtilsTest, CheckAndSetRowDataNullableField) {
     EXPECT_TRUE(status.IsOk());
 }
 
+TEST_F(DmlUtilsTest, CheckAndSetRowDataAllNullNullableField) {
+    // An all-null nullable scalar batch must still materialize the typed payload:
+    // the server discards the validity bitmap when the field oneof is nil and
+    // rejects the write with code 1100 (issue #658).
+    milvus::CollectionSchema schema("nullable_all_null_coll");
+    schema.AddField(milvus::FieldSchema("pk", milvus::DataType::INT64, "pk", true, true));
+    schema.AddField(milvus::FieldSchema("score", milvus::DataType::INT64).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("name", milvus::DataType::VARCHAR).WithMaxLength(64).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("ratio", milvus::DataType::FLOAT).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("extra", milvus::DataType::JSON).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("flag", milvus::DataType::BOOL).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("tiny", milvus::DataType::INT8).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("small", milvus::DataType::INT16).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("med", milvus::DataType::INT32).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("big", milvus::DataType::DOUBLE).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("body", milvus::DataType::TEXT).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("tsz", milvus::DataType::TIMESTAMPTZ).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("geo", milvus::DataType::GEOMETRY).WithNullable(true));
+    schema.AddField(milvus::FieldSchema("arr", milvus::DataType::ARRAY)
+                        .WithElementType(milvus::DataType::INT32)
+                        .WithMaxCapacity(10)
+                        .WithNullable(true));
+    schema.AddField(milvus::FieldSchema("vec", milvus::DataType::FLOAT_VECTOR).WithDimension(2));
+
+    auto find_field = [](const std::vector<milvus::proto::schema::FieldData>& fields,
+                         const std::string& name) -> const milvus::proto::schema::FieldData* {
+        for (const auto& field : fields) {
+            if (field.field_name() == name) {
+                return &field;
+            }
+        }
+        return nullptr;
+    };
+
+    milvus::EntityRows rows;
+    // explicit null for every nullable field
+    rows.push_back(nlohmann::json{{"pk", 1},
+                                  {"score", nullptr},
+                                  {"name", nullptr},
+                                  {"ratio", nullptr},
+                                  {"extra", nullptr},
+                                  {"flag", nullptr},
+                                  {"tiny", nullptr},
+                                  {"small", nullptr},
+                                  {"med", nullptr},
+                                  {"big", nullptr},
+                                  {"body", nullptr},
+                                  {"tsz", nullptr},
+                                  {"geo", nullptr},
+                                  {"arr", nullptr},
+                                  {"vec", {0.1, 0.2}}});
+    // omitted nullable fields (also null)
+    rows.push_back(nlohmann::json{{"pk", 2}, {"vec", {0.3, 0.4}}});
+    rows.push_back(nlohmann::json{{"pk", 3},
+                                  {"score", nullptr},
+                                  {"name", nullptr},
+                                  {"ratio", nullptr},
+                                  {"extra", nullptr},
+                                  {"flag", nullptr},
+                                  {"tiny", nullptr},
+                                  {"small", nullptr},
+                                  {"med", nullptr},
+                                  {"big", nullptr},
+                                  {"body", nullptr},
+                                  {"tsz", nullptr},
+                                  {"geo", nullptr},
+                                  {"arr", nullptr},
+                                  {"vec", {0.5, 0.6}}});
+
+    for (bool is_upsert : {false, true}) {
+        std::vector<milvus::proto::schema::FieldData> rpc_fields;
+        auto status = milvus::CheckAndSetRowData(rows, schema, is_upsert, false, rpc_fields);
+        ASSERT_TRUE(status.IsOk());
+
+        const auto* score = find_field(rpc_fields, "score");
+        ASSERT_NE(score, nullptr);
+        EXPECT_TRUE(score->has_scalars());
+        EXPECT_TRUE(score->scalars().has_long_data());
+        EXPECT_EQ(score->scalars().long_data().data_size(), 0);
+        EXPECT_THAT(score->valid_data(), ElementsAre(false, false, false));
+
+        const auto* name = find_field(rpc_fields, "name");
+        ASSERT_NE(name, nullptr);
+        EXPECT_TRUE(name->has_scalars());
+        EXPECT_TRUE(name->scalars().has_string_data());
+        EXPECT_EQ(name->scalars().string_data().data_size(), 0);
+
+        const auto* ratio = find_field(rpc_fields, "ratio");
+        ASSERT_NE(ratio, nullptr);
+        EXPECT_TRUE(ratio->has_scalars());
+        EXPECT_TRUE(ratio->scalars().has_float_data());
+        EXPECT_EQ(ratio->scalars().float_data().data_size(), 0);
+
+        const auto* extra = find_field(rpc_fields, "extra");
+        ASSERT_NE(extra, nullptr);
+        EXPECT_TRUE(extra->has_scalars());
+        EXPECT_TRUE(extra->scalars().has_json_data());
+        EXPECT_EQ(extra->scalars().json_data().data_size(), 0);
+
+        const auto* flag = find_field(rpc_fields, "flag");
+        ASSERT_NE(flag, nullptr);
+        EXPECT_TRUE(flag->has_scalars());
+        EXPECT_TRUE(flag->scalars().has_bool_data());
+        EXPECT_EQ(flag->scalars().bool_data().data_size(), 0);
+
+        const auto* tiny = find_field(rpc_fields, "tiny");
+        ASSERT_NE(tiny, nullptr);
+        EXPECT_TRUE(tiny->has_scalars());
+        EXPECT_TRUE(tiny->scalars().has_int_data());
+        EXPECT_EQ(tiny->scalars().int_data().data_size(), 0);
+
+        const auto* small = find_field(rpc_fields, "small");
+        ASSERT_NE(small, nullptr);
+        EXPECT_TRUE(small->has_scalars());
+        EXPECT_TRUE(small->scalars().has_int_data());
+
+        const auto* med = find_field(rpc_fields, "med");
+        ASSERT_NE(med, nullptr);
+        EXPECT_TRUE(med->has_scalars());
+        EXPECT_TRUE(med->scalars().has_int_data());
+
+        const auto* big = find_field(rpc_fields, "big");
+        ASSERT_NE(big, nullptr);
+        EXPECT_TRUE(big->has_scalars());
+        EXPECT_TRUE(big->scalars().has_double_data());
+        EXPECT_EQ(big->scalars().double_data().data_size(), 0);
+
+        const auto* body = find_field(rpc_fields, "body");
+        ASSERT_NE(body, nullptr);
+        EXPECT_TRUE(body->has_scalars());
+        EXPECT_TRUE(body->scalars().has_string_data());
+
+        const auto* tsz = find_field(rpc_fields, "tsz");
+        ASSERT_NE(tsz, nullptr);
+        EXPECT_TRUE(tsz->has_scalars());
+        EXPECT_TRUE(tsz->scalars().has_string_data());
+
+        const auto* geo = find_field(rpc_fields, "geo");
+        ASSERT_NE(geo, nullptr);
+        EXPECT_TRUE(geo->has_scalars());
+        EXPECT_TRUE(geo->scalars().has_geometry_wkt_data());
+        EXPECT_EQ(geo->scalars().geometry_wkt_data().data_size(), 0);
+
+        const auto* arr = find_field(rpc_fields, "arr");
+        ASSERT_NE(arr, nullptr);
+        EXPECT_TRUE(arr->has_scalars());
+        EXPECT_TRUE(arr->scalars().has_array_data());
+        EXPECT_EQ(arr->scalars().array_data().element_type(), milvus::proto::schema::DataType::Int32);
+        EXPECT_EQ(arr->scalars().array_data().data_size(), 0);
+    }
+
+    // control: a mixed batch still compacts only the non-null values
+    milvus::EntityRows mixed_rows{
+        nlohmann::json{{"pk", 1}, {"score", nullptr}, {"vec", {0.1, 0.2}}},
+        nlohmann::json{{"pk", 2}, {"score", 7}, {"vec", {0.3, 0.4}}},
+    };
+    std::vector<milvus::proto::schema::FieldData> rpc_fields;
+    auto status = milvus::CheckAndSetRowData(mixed_rows, schema, false, false, rpc_fields);
+    ASSERT_TRUE(status.IsOk());
+    const auto* score = find_field(rpc_fields, "score");
+    ASSERT_NE(score, nullptr);
+    EXPECT_TRUE(score->scalars().has_long_data());
+    EXPECT_THAT(score->scalars().long_data().data(), ElementsAre(7));
+    EXPECT_THAT(score->valid_data(), ElementsAre(false, true));
+}
+
 TEST_F(DmlUtilsTest, CheckAndSetRowDataDefaultValue) {
     milvus::CollectionSchema schema("default_coll");
     schema.AddField(milvus::FieldSchema("pk", milvus::DataType::INT64, "pk", true, true));
