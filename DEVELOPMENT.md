@@ -123,6 +123,9 @@ dependency stack and the SDK's own CMake build share the selected build type. Ru
 without Conan/ccache caching, so upper-bound compiler combinations (e.g. gcc-16, clang-22/23) build the dependency
 stack from source and can take a long time.
 
+Validated runner/compiler combinations for both build modes are tracked in
+[`BUILD_MATRIX.md`](BUILD_MATRIX.md); when you verify a new combination, record it there.
+
 ## Speed up local builds
 
 Two make-level switches reduce cold-build wall time without changing runtime behavior. They
