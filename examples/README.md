@@ -41,6 +41,7 @@ Legacy examples for MilvusClient (maintenance mode):
 Recommended examples for MilvusClientV2:
 - `./cmake_build/examples/v2/sdk_alias_v2`: example to show the usage of aliases, including createAlias(), listAliases(), describeAlias(), alterAlias() and dropAlias().
 - `./cmake_build/examples/v2/sdk_array_v2`: example to show the usage of Array field.
+- `./cmake_build/examples/v2/sdk_calc_distance_v2`: example to show the usage of calc_distance, returning a per-row distance/similarity column from query(). Requires the server to be fully upgraded with the calc_distance feature (milvus-io/milvus#54878); excluded from `run_examples.sh`.
 - `./cmake_build/examples/v2/sdk_cdc_v2`: example to show the usage of CDC interfaces including DumpMessages().
 - `./cmake_build/examples/v2/sdk_db_v2`: example to show the usage of databases.
 - `./cmake_build/examples/v2/sdk_default_value_v2`: example to show the usage of default value.
