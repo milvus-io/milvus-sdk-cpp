@@ -96,6 +96,44 @@ TEST_F(UnconnectMilvusMockedTest, ListIndexesWithoutFieldNameReturnsAll) {
     EXPECT_THAT(response.IndexNames(), ElementsAre("index_a", "index_b"));
 }
 
+TEST_F(UnconnectMilvusMockedTest, DescribeIndexByIndexNameSendsIndexName) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, DescribeIndex(_, Property(&DescribeIndexRequest::collection_name, "collection"), _))
+        .WillOnce([](::grpc::ServerContext*, const DescribeIndexRequest* request, DescribeIndexResponse* response) {
+            EXPECT_EQ(request->index_name(), "index_a");
+            EXPECT_EQ(request->field_name(), "");
+            AddIndexDescription(response, "vec_field_a", "index_a");
+            return ::grpc::Status{};
+        });
+
+    milvus::DescribeIndexResponse response;
+    auto status = client->DescribeIndex(
+        milvus::DescribeIndexRequest().WithCollectionName("collection").WithIndexName("index_a"), response);
+    EXPECT_TRUE(status.IsOk());
+    ASSERT_EQ(response.Descs().size(), 1);
+    EXPECT_EQ(response.Descs()[0].IndexName(), "index_a");
+}
+
+TEST_F(UnconnectMilvusMockedTest, DescribeIndexByFieldNameSendsFieldName) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, DescribeIndex(_, Property(&DescribeIndexRequest::collection_name, "collection"), _))
+        .WillOnce([](::grpc::ServerContext*, const DescribeIndexRequest* request, DescribeIndexResponse* response) {
+            EXPECT_EQ(request->field_name(), "vec_field_a");
+            EXPECT_EQ(request->index_name(), "");
+            AddIndexDescription(response, "vec_field_a", "index_a");
+            return ::grpc::Status{};
+        });
+
+    milvus::DescribeIndexResponse response;
+    auto status = client->DescribeIndex(
+        milvus::DescribeIndexRequest().WithCollectionName("collection").WithFieldName("vec_field_a"), response);
+    EXPECT_TRUE(status.IsOk());
+    ASSERT_EQ(response.Descs().size(), 1);
+    EXPECT_EQ(response.Descs()[0].FieldName(), "vec_field_a");
+}
+
 TEST_F(UnconnectMilvusMockedTest, CreateIndexRejectsEmptyIndexes) {
     auto client = CreateConnectedV2Client(service_, server_.ListenPort());
 

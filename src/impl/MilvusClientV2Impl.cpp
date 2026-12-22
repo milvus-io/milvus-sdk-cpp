@@ -1715,9 +1715,9 @@ MilvusClientV2Impl::describeIndex(const DescribeIndexRequest& request, DescribeI
     auto pre = [&request](proto::milvus::DescribeIndexRequest& rpc_request) {
         rpc_request.set_db_name(request.DatabaseName());
         rpc_request.set_collection_name(request.CollectionName());
-        // the proto uses field_name to pass index name or field name
+        // describe by index name or field name; each goes in its own proto field
         if (!request.IndexName().empty()) {
-            rpc_request.set_field_name(request.IndexName());
+            rpc_request.set_index_name(request.IndexName());
         } else if (!request.FieldName().empty()) {
             rpc_request.set_field_name(request.FieldName());
         }
