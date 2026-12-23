@@ -87,3 +87,17 @@ pull_request_rules:
       label:
         add:
           - ci-passed
+
+  - name: Auto-queue when all review labels present
+    conditions:
+      - or: *BRANCHES
+      - and:
+          - label=approved
+          - label=dco-passed
+          - label=ci-passed
+          - label=lgtm
+      # Never queue PRs that carry a do-not-merge label so the hold intent
+      # stays honored after switching to Mergify-managed merges.
+      - -label~=^do-not-merge/
+    actions:
+      queue:
