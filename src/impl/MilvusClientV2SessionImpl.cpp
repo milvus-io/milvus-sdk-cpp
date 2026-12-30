@@ -57,6 +57,13 @@ MilvusClientV2SessionImpl::HybridSearch(const HybridSearchRequest& request, Hybr
 }
 
 Status
+MilvusClientV2SessionImpl::ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) {
+    std::shared_ptr<MilvusClientV2Impl> parent;
+    auto status = getParent(parent);
+    return status.IsOk() ? parent->executeDql(request, response, cluster_id_) : status;
+}
+
+Status
 MilvusClientV2SessionImpl::Query(const QueryRequest& request, QueryResponse& response) {
     std::shared_ptr<MilvusClientV2Impl> parent;
     auto status = getParent(parent);

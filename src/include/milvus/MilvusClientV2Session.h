@@ -20,6 +20,7 @@
 
 #include "Status.h"
 #include "milvus/Export.h"
+#include "request/dql/ExecuteDqlRequest.h"
 #include "request/dql/GetRequest.h"
 #include "request/dql/GrepRequest.h"
 #include "request/dql/HybridSearchRequest.h"
@@ -27,6 +28,7 @@
 #include "request/dql/QueryRequest.h"
 #include "request/dql/SearchIteratorRequest.h"
 #include "request/dql/SearchRequest.h"
+#include "response/dql/ExecuteDqlResponse.h"
 #include "response/dql/QueryResponse.h"
 #include "response/dql/SearchResponse.h"
 #include "types/Iterator.h"
@@ -88,6 +90,16 @@ class MILVUS_SDK_API MilvusClientV2Session {
      */
     virtual Status
     HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response) = 0;
+
+    /**
+     * @brief Execute an ordered batch of independent read-only search requests on the target cluster.
+     *
+     * @param [in] request input parameters.
+     * @param [out] response output results.
+     * @return Status operation result.
+     */
+    virtual Status
+    ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) = 0;
 
     /**
      * @brief Query entities on the target cluster with an expression filter.

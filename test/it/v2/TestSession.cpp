@@ -219,6 +219,36 @@ TEST_F(UnconnectMilvusMockedTest, V2SessionUnaryRoutingAndIsolation) {
     EXPECT_TRUE(client->Query(query_request, query_response).IsOk());
 }
 
+TEST_F(UnconnectMilvusMockedTest, V2SessionExecuteDqlRoutesWithClusterId) {
+    auto client = CreateConnectedClient(service_, server_.ListenPort());
+    milvus::MilvusClientV2SessionPtr session_a;
+    ASSERT_TRUE(client->Session("cluster-a", session_a).IsOk());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const milvus::proto::milvus::ExecuteDQLRequest* request,
+                     milvus::proto::milvus::ExecuteDQLResponse* response) {
+            if (request->requests_size() != 1) {
+                ADD_FAILURE() << "Expected one request, got " << request->requests_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(CountParam(request->requests(0).search().search_params(), "cluster_id", "cluster-a"), 1);
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            auto* result = response->add_results();
+            result->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillSearchResults(result->mutable_search());
+            return ::grpc::Status{};
+        });
+
+    milvus::SearchRequest search_request;
+    search_request.WithCollectionName("foo").WithLimit(1).AddFloatVector({0.1f, 0.2f});
+    milvus::ExecuteDqlRequest request;
+    request.AddRequest(search_request);
+    milvus::ExecuteDqlResponse response;
+    EXPECT_TRUE(session_a->ExecuteDql(request, response).IsOk());
+    ASSERT_EQ(response.Results().size(), 1u);
+    EXPECT_TRUE(response.Results()[0].Ok());
+}
+
 TEST_F(UnconnectMilvusMockedTest, V2QueryByIDsAndRejectsFilterCombination) {
     auto client = CreateConnectedClient(service_, server_.ListenPort());
 

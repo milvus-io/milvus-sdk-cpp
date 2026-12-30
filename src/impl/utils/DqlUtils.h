@@ -36,6 +36,7 @@
 namespace milvus {
 class SearchResponse;
 class QueryResponse;
+class DqlResult;
 
 /**
  * @brief Escape a server-returned value for safe interpolation into a Milvus filter-expression
@@ -161,6 +162,22 @@ Status
 ConvertSearchRequest(const T& request, const std::string& current_db, proto::milvus::SearchRequest& rpc_request,
                      const std::string& cluster_id = "", const std::string& endpoint = "");
 
+/**
+ * @brief Convert a SearchRequest into a proto SearchRequest including the rerank,
+ * function-chain and search-aggregation extras. Shared by the single Search() and
+ * the ExecuteDql() batch paths so both stay synchronized.
+ * @param [in] request the search request.
+ * @param [in] current_db the current database.
+ * @param [out] rpc_request the proto search request.
+ * @param [in] cluster_id the cluster id.
+ * @param [in] endpoint the server endpoint.
+ * @return Status the conversion result.
+ */
+Status
+ConvertSearchRequestWithExtras(const SearchRequest& request, const std::string& current_db,
+                               proto::milvus::SearchRequest& rpc_request, const std::string& cluster_id = "",
+                               const std::string& endpoint = "");
+
 Status
 ConvertSearchResults(const proto::milvus::SearchResults& rpc_results, const std::string& pk_name,
                      SearchResults& results);
@@ -265,5 +282,8 @@ FillResponseExtraInfo<SearchResponse>(const proto::common::Status&, SearchRespon
 
 extern template void
 FillResponseExtraInfo<QueryResponse>(const proto::common::Status&, QueryResponse&);
+
+extern template void
+FillResponseExtraInfo<DqlResult>(const proto::common::Status&, DqlResult&);
 
 }  // namespace milvus

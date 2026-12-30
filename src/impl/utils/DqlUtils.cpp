@@ -27,6 +27,7 @@
 #include "./MiscUtils.h"
 #include "./TypeUtils.h"
 #include "./cache/CollectionTsCache.h"
+#include "milvus/response/dql/ExecuteDqlResponse.h"
 #include "milvus/response/dql/QueryResponse.h"
 #include "milvus/response/dql/SearchResponse.h"
 #include "milvus/types/Constants.h"
@@ -2111,6 +2112,30 @@ ConvertSearchAggregation(const SearchAggregation& from, proto::common::SearchAgg
 }
 
 Status
+ConvertSearchRequestWithExtras(const SearchRequest& request, const std::string& current_db,
+                               proto::milvus::SearchRequest& rpc_request, const std::string& cluster_id,
+                               const std::string& endpoint) {
+    auto status = ConvertSearchRequest<SearchRequest>(request, current_db, rpc_request, cluster_id, endpoint);
+    if (!status.IsOk()) {
+        return status;
+    }
+    if (request.Rerank()) {
+        auto function_score = rpc_request.mutable_function_score();
+        ConvertFunctionScore(request.Rerank(), *function_score);
+    }
+    for (const auto& function_chain : request.FunctionChains()) {
+        auto chain_status = ConvertFunctionChain(function_chain, *rpc_request.add_function_chains());
+        if (!chain_status.IsOk()) {
+            return chain_status;
+        }
+    }
+    if (request.GetSearchAggregation() != nullptr) {
+        ConvertSearchAggregation(*request.GetSearchAggregation(), *rpc_request.mutable_search_aggregation());
+    }
+    return Status::OK();
+}
+
+Status
 ConvertSearchResults(const proto::milvus::SearchResults& rpc_results, const std::string& pk_name,
                      SearchResults& results) {
     const auto& result_data = rpc_results.results();
@@ -3046,5 +3071,8 @@ FillResponseExtraInfo<SearchResponse>(const proto::common::Status&, SearchRespon
 
 template void
 FillResponseExtraInfo<QueryResponse>(const proto::common::Status&, QueryResponse&);
+
+template void
+FillResponseExtraInfo<DqlResult>(const proto::common::Status&, DqlResult&);
 
 }  // namespace milvus

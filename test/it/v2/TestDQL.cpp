@@ -360,6 +360,311 @@ TEST_F(UnconnectMilvusMockedTest, QueryRlsContext) {
     EXPECT_TRUE(status.IsOk());
 }
 
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlBatchSendsSearchRequestsAndUnpacksResults) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            if (request->requests_size() != 2) {
+                ADD_FAILURE() << "Expected two requests, got " << request->requests_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(request->requests(0).search().collection_name(), "foo");
+            EXPECT_EQ(request->requests(1).search().collection_name(), "bar");
+            EXPECT_EQ(request->requests(0).search().db_name(), "");
+            EXPECT_EQ(request->requests(1).search().db_name(), "db_x");
+            EXPECT_EQ(request->max_concurrency(), 4);
+            if (!request->has_timeout_ms()) {
+                ADD_FAILURE() << "Expected a timeout budget";
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(request->timeout_ms(), 3000);
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            for (int i = 0; i < 2; ++i) {
+                auto* result = response->add_results();
+                result->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+                FillMinimalV2SearchResults(result->mutable_search());
+                auto* extra_info = result->mutable_search()->mutable_status()->mutable_extra_info();
+                (*extra_info)["report_value"] = "101";
+                (*extra_info)["scanned_remote_bytes"] = "102";
+                (*extra_info)["scanned_total_bytes"] = "103";
+                (*extra_info)["cache_hit_ratio"] = "0.5";
+            }
+            return ::grpc::Status{};
+        });
+
+    milvus::SearchRequest search_foo = CreateV2SearchRequest();
+    search_foo.WithCollectionName("foo");
+    milvus::SearchRequest search_bar = CreateV2SearchRequest();
+    search_bar.WithCollectionName("bar").WithDatabaseName("db_x");
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).WithTimeoutMs(3000).AddRequest(search_foo).AddRequest(search_bar);
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 2);
+    for (const auto& item : response.Results()) {
+        EXPECT_TRUE(item.Ok());
+        EXPECT_TRUE(item.HasSearch());
+        EXPECT_EQ(item.Search().Results().size(), 1u);
+        EXPECT_EQ(item.SessionTs(), 123456);
+        EXPECT_EQ(item.Cost(), 101);
+        EXPECT_EQ(item.ScannedRemoteBytes(), 102);
+        EXPECT_EQ(item.ScannedTotalBytes(), 103);
+        EXPECT_FLOAT_EQ(item.CacheHitRatio(), 0.5f);
+    }
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlRejectsEmptyBatch) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::ExecuteDqlRequest request;
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlIsolatesPerItemFailures) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            // item 0 fails without a search payload
+            auto* failed = response->add_results();
+            failed->mutable_status()->set_code(1100);
+            failed->mutable_status()->set_reason("item-level failure");
+            // item 1 succeeds
+            auto* ok = response->add_results();
+            ok->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(ok->mutable_search());
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest()).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 2);
+
+    EXPECT_FALSE(response.Results()[0].Ok());
+    EXPECT_FALSE(response.Results()[0].HasSearch());
+    EXPECT_EQ(response.Results()[0].GetStatus().ServerCode(), 1100);
+
+    EXPECT_TRUE(response.Results()[1].Ok());
+    EXPECT_TRUE(response.Results()[1].HasSearch());
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlRejectsResultCountMismatch) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest()).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::UNKNOWN_ERROR);
+    EXPECT_NE(status.Message().find("result count mismatch"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlIsolatesSuccessWithoutSearchPayload) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            // item 0 succeeds at the RPC level but carries no search payload
+            auto* no_payload = response->add_results();
+            no_payload->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            // item 1 succeeds
+            auto* ok = response->add_results();
+            ok->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(ok->mutable_search());
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest()).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 2);
+
+    EXPECT_FALSE(response.Results()[0].Ok());
+    EXPECT_FALSE(response.Results()[0].HasSearch());
+    EXPECT_EQ(response.Results()[0].GetStatus().Code(), milvus::StatusCode::UNKNOWN_ERROR);
+    EXPECT_NE(response.Results()[0].GetStatus().Message().find("succeeded without a search result payload"),
+              std::string::npos);
+
+    EXPECT_TRUE(response.Results()[1].Ok());
+    EXPECT_TRUE(response.Results()[1].HasSearch());
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlIsolatesSearchConversionFailures) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            // item 0 carries malformed search data: num_queries=1 with no topks and no agg
+            // buckets, so ConvertSearchResults fails client-side
+            auto* bad = response->add_results();
+            bad->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            auto* bad_search = bad->mutable_search();
+            bad_search->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            auto* bad_results = bad_search->mutable_results();
+            bad_results->set_num_queries(1);
+            bad_results->set_primary_field_name("id");
+            // item 1 succeeds
+            auto* ok = response->add_results();
+            ok->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(ok->mutable_search());
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest()).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 2);
+
+    EXPECT_FALSE(response.Results()[0].Ok());
+    EXPECT_FALSE(response.Results()[0].HasSearch());
+    EXPECT_EQ(response.Results()[0].GetStatus().Code(), milvus::StatusCode::UNKNOWN_ERROR);
+    EXPECT_NE(response.Results()[0].GetStatus().Message().find("do not contain topk for every query"),
+              std::string::npos);
+
+    EXPECT_TRUE(response.Results()[1].Ok());
+    EXPECT_TRUE(response.Results()[1].HasSearch());
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlSurfacesAggregationBuckets) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            auto* result = response->add_results();
+            result->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(result->mutable_search());
+            auto* agg_results = result->mutable_search()->mutable_results();
+            agg_results->mutable_agg_topks()->Add(1);
+            auto* bucket = agg_results->add_agg_buckets();
+            bucket->set_count(7);
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 1);
+    EXPECT_TRUE(response.Results()[0].Ok());
+    EXPECT_TRUE(response.Results()[0].HasSearch());
+    EXPECT_TRUE(response.Results()[0].HasAggregationBuckets());
+    ASSERT_EQ(response.Results()[0].AggregationBuckets().size(), 1);
+    ASSERT_EQ(response.Results()[0].AggregationBuckets().at(0).size(), 1);
+    EXPECT_EQ(response.Results()[0].AggregationBuckets().at(0).at(0).count, 7);
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlIsolatesAggregationBucketMismatch) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            // item 0 carries malformed aggregation data: agg_topks count != num_queries
+            auto* bad = response->add_results();
+            bad->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(bad->mutable_search());
+            auto* bad_agg = bad->mutable_search()->mutable_results();
+            bad_agg->mutable_agg_topks()->Add(1);
+            bad_agg->mutable_agg_topks()->Add(1);  // two entries, num_queries is 1
+            auto* bad_bucket = bad_agg->add_agg_buckets();
+            bad_bucket->set_count(7);
+            // item 1 succeeds
+            auto* ok = response->add_results();
+            ok->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(ok->mutable_search());
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest()).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 2);
+
+    EXPECT_FALSE(response.Results()[0].Ok());
+    EXPECT_NE(response.Results()[0].GetStatus().Message().find("Aggregation aggTopks count"), std::string::npos);
+
+    EXPECT_TRUE(response.Results()[1].Ok());
+    EXPECT_TRUE(response.Results()[1].HasSearch());
+}
+
+TEST_F(UnconnectMilvusMockedTest, ExecuteDqlFallsBackToSchemaPrimaryKeyName) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, DescribeCollection(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const milvus::proto::milvus::DescribeCollectionRequest*,
+                     milvus::proto::milvus::DescribeCollectionResponse* response) {
+            auto* id = response->mutable_schema()->add_fields();
+            id->set_name("id");
+            id->set_data_type(milvus::proto::schema::DataType::Int64);
+            id->set_is_primary_key(true);
+            return ::grpc::Status{};
+        });
+
+    EXPECT_CALL(service_, ExecuteDQL(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest* request,
+                     ::milvus::proto::milvus::ExecuteDQLResponse* response) {
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            auto* result = response->add_results();
+            result->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            FillMinimalV2SearchResults(result->mutable_search());
+            // leave primary_field_name empty so the post handler falls back to the schema
+            result->mutable_search()->mutable_results()->clear_primary_field_name();
+            return ::grpc::Status{};
+        });
+
+    milvus::ExecuteDqlRequest request;
+    request.WithMaxConcurrency(4).AddRequest(CreateV2SearchRequest());
+
+    milvus::ExecuteDqlResponse response;
+    auto status = client->ExecuteDql(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    ASSERT_EQ(response.Results().size(), 1);
+    EXPECT_TRUE(response.Results()[0].Ok());
+    EXPECT_TRUE(response.Results()[0].HasSearch());
+    EXPECT_EQ(response.Results()[0].Search().Results().size(), 1u);
+}
+
 TEST_F(UnconnectMilvusMockedTest, HybridSearchRlsContext) {
     auto client = CreateConnectedV2Client(service_, server_.ListenPort());
 

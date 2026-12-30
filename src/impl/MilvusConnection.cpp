@@ -647,6 +647,12 @@ MilvusConnection::Query(const proto::milvus::QueryRequest& request, proto::milvu
 }
 
 Status
+MilvusConnection::ExecuteDQL(const proto::milvus::ExecuteDQLRequest& request,
+                             proto::milvus::ExecuteDQLResponse& response, const GrpcContextOptions& options) {
+    return grpcCall("ExecuteDQL", &Stub::ExecuteDQL, request, response, options);
+}
+
+Status
 MilvusConnection::RunAnalyzer(const proto::milvus::RunAnalyzerRequest& request,
                               proto::milvus::RunAnalyzerResponse& response, const GrpcContextOptions& options) {
     return grpcCall("RunAnalyzer", &Stub::RunAnalyzer, request, response, options);

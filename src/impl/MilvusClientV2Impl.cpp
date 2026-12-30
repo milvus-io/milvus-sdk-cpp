@@ -2274,25 +2274,7 @@ MilvusClientV2Impl::search(const SearchRequest& request, SearchResponse& respons
     auto validate = [&request]() { return request.Validate(); };
 
     auto pre = [&endpoint, &database_name, &request, &cluster_id](proto::milvus::SearchRequest& rpc_request) {
-        auto status = ConvertSearchRequest<SearchRequest>(request, database_name, rpc_request, cluster_id, endpoint);
-        if (!status.IsOk()) {
-            return status;
-        }
-
-        if (request.Rerank()) {
-            auto function_score = rpc_request.mutable_function_score();
-            ConvertFunctionScore(request.Rerank(), *function_score);
-        }
-        for (const auto& function_chain : request.FunctionChains()) {
-            auto status = ConvertFunctionChain(function_chain, *rpc_request.add_function_chains());
-            if (!status.IsOk()) {
-                return status;
-            }
-        }
-        if (request.GetSearchAggregation() != nullptr) {
-            ConvertSearchAggregation(*request.GetSearchAggregation(), *rpc_request.mutable_search_aggregation());
-        }
-        return Status::OK();
+        return ConvertSearchRequestWithExtras(request, database_name, rpc_request, cluster_id, endpoint);
     };
 
     auto post = [this, &endpoint, &database_name, &request,
@@ -2465,6 +2447,109 @@ MilvusClientV2Impl::hybridSearch(const HybridSearchRequest& request, HybridSearc
     return InvokeWithTelemetry(connection_, "HybridSearch", request.CollectionName(), [&]() {
         return connection_.Invoke<proto::milvus::HybridSearchRequest, proto::milvus::SearchResults>(
             validate, pre, &MilvusConnection::HybridSearch, post);
+    });
+}
+
+Status
+MilvusClientV2Impl::ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) {
+    return executeDql(request, response, "");
+}
+
+Status
+MilvusClientV2Impl::executeDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response,
+                               const std::string& cluster_id) {
+    const auto endpoint = connection_.CurrentEndpoint();
+    auto validate = [&request]() { return request.Validate(); };
+
+    auto pre = [this, &endpoint, &cluster_id, &request](proto::milvus::ExecuteDQLRequest& rpc_request) {
+        rpc_request.set_max_concurrency(request.MaxConcurrency());
+        if (request.HasTimeoutMs()) {
+            rpc_request.set_timeout_ms(request.TimeoutMs());
+        }
+
+        const auto& items = request.Requests();
+        for (const auto& item : items) {
+            const auto database_name = connection_.CurrentDbName(item.DatabaseName());
+            auto* rpc_item = rpc_request.add_requests();
+            auto* rpc_search = rpc_item->mutable_search();
+            auto status = ConvertSearchRequestWithExtras(item, database_name, *rpc_search, cluster_id, endpoint);
+            if (!status.IsOk()) {
+                return status;
+            }
+        }
+        return Status::OK();
+    };
+
+    auto post = [this, &endpoint, &request, &response](const proto::milvus::ExecuteDQLResponse& rpc_response) {
+        if (rpc_response.results_size() != static_cast<int>(request.Requests().size())) {
+            return Status{StatusCode::UNKNOWN_ERROR, "ExecuteDql response result count mismatch: expected " +
+                                                         std::to_string(request.Requests().size()) + ", got " +
+                                                         std::to_string(rpc_response.results_size())};
+        }
+
+        std::vector<DqlResult> results;
+        results.reserve(rpc_response.results_size());
+        const auto& items = request.Requests();
+        for (int i = 0; i < rpc_response.results_size(); ++i) {
+            const auto& rpc_result = rpc_response.results(i);
+
+            DqlResult item;
+            const auto& result_status = rpc_result.status();
+            auto legacy_code = result_status.error_code();
+            if (result_status.code() != 0 || legacy_code != proto::common::ErrorCode::Success) {
+                item.SetStatus(
+                    Status{StatusCode::SERVER_FAILED, result_status.reason(), 0, result_status.code(), legacy_code});
+                results.emplace_back(std::move(item));
+                continue;
+            }
+            if (!rpc_result.has_search()) {
+                item.SetStatus(
+                    Status{StatusCode::UNKNOWN_ERROR,
+                           "ExecuteDql item succeeded without a search result payload at index " + std::to_string(i)});
+                results.emplace_back(std::move(item));
+                continue;
+            }
+
+            const auto& rpc_search = rpc_result.search();
+            SearchResults search_results;
+            auto pk_name = rpc_search.results().primary_field_name();
+            if (pk_name.empty()) {
+                CollectionDescPtr collection_desc;
+                auto desc_status = getCollectionDesc(endpoint, connection_.CurrentDbName(items[i].DatabaseName()),
+                                                     items[i].CollectionName(), false, collection_desc);
+                if (desc_status.IsOk() && collection_desc != nullptr) {
+                    pk_name = collection_desc->Schema().PrimaryFieldName();
+                }
+            }
+            auto status = ConvertSearchResults(rpc_search, pk_name, search_results);
+            if (!status.IsOk()) {
+                item.SetStatus(status);
+                results.emplace_back(std::move(item));
+                continue;
+            }
+            AggregationBuckets aggregation_buckets;
+            status = ConvertAggregationBuckets(rpc_search, aggregation_buckets);
+            if (!status.IsOk()) {
+                item.SetStatus(std::move(status));
+                results.emplace_back(std::move(item));
+                continue;
+            }
+            item.SetStatus(Status::OK());
+            item.SetSearch(std::move(search_results));
+            item.SetSessionTs(rpc_search.session_ts());
+            FillResponseExtraInfo(rpc_search.status(), item);
+            if (!aggregation_buckets.empty()) {
+                item.SetAggregationBuckets(std::move(aggregation_buckets));
+            }
+            results.emplace_back(std::move(item));
+        }
+        response.SetResults(std::move(results));
+        return Status::OK();
+    };
+
+    return InvokeWithTelemetry(connection_, "ExecuteDql", "", [&]() {
+        return connection_.Invoke<proto::milvus::ExecuteDQLRequest, proto::milvus::ExecuteDQLResponse>(
+            validate, pre, &MilvusConnection::ExecuteDQL, post);
     });
 }
 
