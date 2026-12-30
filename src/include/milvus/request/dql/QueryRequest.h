@@ -22,6 +22,7 @@
 
 #include "./DQLRequestBase.h"
 #include "milvus/Export.h"
+#include "milvus/types/FunctionChain.h"
 #include "milvus/types/IDArray.h"
 #include "milvus/types/OrderByField.h"
 #include "milvus/types/SearchRequestBase.h"
@@ -331,11 +332,40 @@ class MILVUS_SDK_API QueryRequest : public DQLRequestBase<QueryRequest>, public 
     QueryRequest&
     AddOrderByField(OrderByField order_by_field);
 
+    /**
+     * @brief Get function chains.
+     * @return the function chains.
+     */
+    const std::vector<FunctionChain>&
+    FunctionChains() const;
+
+    /**
+     * @brief Set function chains. At most one QUERY_SCAN chain is allowed.
+     * @param [in] function_chains the function chains.
+     */
+    void
+    SetFunctionChains(std::vector<FunctionChain>&& function_chains);
+
+    /**
+     * @brief Set function chains. At most one QUERY_SCAN chain is allowed.
+     * @param [in] function_chains the function chains.
+     */
+    QueryRequest&
+    WithFunctionChains(std::vector<FunctionChain>&& function_chains);
+
+    /**
+     * @brief Add a function chain. At most one QUERY_SCAN chain is allowed.
+     * @param [in] function_chain the function chain.
+     */
+    QueryRequest&
+    AddFunctionChain(const FunctionChain& function_chain);
+
  private:
     IDArray ids_;
     std::string filter_;
     std::unordered_map<std::string, nlohmann::json> filter_templates_;
     std::vector<OrderByField> order_by_fields_;
+    std::vector<FunctionChain> function_chains_;
 };
 
 }  // namespace milvus

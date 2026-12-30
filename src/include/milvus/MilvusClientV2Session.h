@@ -21,6 +21,7 @@
 #include "Status.h"
 #include "milvus/Export.h"
 #include "request/dql/GetRequest.h"
+#include "request/dql/GrepRequest.h"
 #include "request/dql/HybridSearchRequest.h"
 #include "request/dql/QueryIteratorRequest.h"
 #include "request/dql/QueryRequest.h"
@@ -97,6 +98,18 @@ class MILVUS_SDK_API MilvusClientV2Session {
      */
     virtual Status
     Query(const QueryRequest& request, QueryResponse& response) = 0;
+
+    /**
+     * @brief Match a VarChar/Text field using a QueryScan grep chain on the target cluster.
+     *
+     * See MilvusClientV2::Grep().
+     *
+     * @param [in] request grep request parameters.
+     * @param [out] response query results returned by the server.
+     * @return Status operation result.
+     */
+    virtual Status
+    Grep(const GrepRequest& request, QueryResponse& response) = 0;
 
     /**
      * @brief Query entities by primary key on the target cluster.

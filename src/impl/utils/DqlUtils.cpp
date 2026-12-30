@@ -89,6 +89,30 @@ ValidateFunctionChains(const std::vector<FunctionChain>& function_chains) {
             return {StatusCode::INVALID_ARGUMENT, "UNSPECIFIED function chain stage is not supported"};
         }
         for (const auto& op : chain.Ops()) {
+            if (op.Op() == "grep" && chain.Stage() != FunctionChainStage::QUERY_SCAN) {
+                return {StatusCode::INVALID_ARGUMENT, "grep op is only supported in a QUERY_SCAN function chain"};
+            }
+        }
+        if (!chain.OutputColumns().empty()) {
+            if (chain.Stage() != FunctionChainStage::QUERY_SCAN || chain.Name().empty()) {
+                return {StatusCode::INVALID_ARGUMENT,
+                        "Function chain output_columns require a named QUERY_SCAN chain"};
+            }
+            std::set<std::string> output_column_names;
+            for (const auto& output_column : chain.OutputColumns()) {
+                if (output_column == "_original_idx") {
+                    return {StatusCode::INVALID_ARGUMENT,
+                            "Function chain output_columns contains reserved name: _original_idx"};
+                }
+                if (!output_column_names.insert(output_column).second) {
+                    return {StatusCode::INVALID_ARGUMENT, "Function chain output_columns must be unique"};
+                }
+            }
+        }
+        // pymilvus only requires at least one op for QUERY chains and hybrid
+        // sub-search chains; top-level Search/HybridSearch accept a stage-only
+        // chain, so the at-least-one-op check lives on the query path.
+        for (const auto& op : chain.Ops()) {
             if (op.Op().empty()) {
                 return {StatusCode::INVALID_ARGUMENT, "Function chain op name cannot be empty"};
             }

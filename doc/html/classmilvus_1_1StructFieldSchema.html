@@ -140,6 +140,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab929b3867cdf808c5636dad0047c9e36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#ab929b3867cdf808c5636dad0047c9e36">WithNullable</a> (bool nullable)</td></tr>
 <tr class="memdesc:ab929b3867cdf808c5636dad0047c9e36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set nullable for the struct field.  <a href="classmilvus_1_1StructFieldSchema.html#ab929b3867cdf808c5636dad0047c9e36">More...</a><br /></td></tr>
 <tr class="separator:ab929b3867cdf808c5636dad0047c9e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bd28951e20e1128910b17a92e675dfc"><td class="memItemLeft" align="right" valign="top">const std::map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a1bd28951e20e1128910b17a92e675dfc">TypeParams</a> () const</td></tr>
+<tr class="memdesc:a1bd28951e20e1128910b17a92e675dfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra key-value pair setting for this struct field.  <a href="classmilvus_1_1StructFieldSchema.html#a1bd28951e20e1128910b17a92e675dfc">More...</a><br /></td></tr>
+<tr class="separator:a1bd28951e20e1128910b17a92e675dfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0f9d020466cefde3ceda6b674034239"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#ad0f9d020466cefde3ceda6b674034239">SetTypeParams</a> (const std::map&lt; std::string, std::string &gt; &amp;params)</td></tr>
+<tr class="memdesc:ad0f9d020466cefde3ceda6b674034239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set extra key-value pair setting for this struct field.  <a href="classmilvus_1_1StructFieldSchema.html#ad0f9d020466cefde3ceda6b674034239">More...</a><br /></td></tr>
+<tr class="separator:ad0f9d020466cefde3ceda6b674034239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa341a5550139a8c92f38693b3578cc9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#afa341a5550139a8c92f38693b3578cc9">SetTypeParams</a> (std::map&lt; std::string, std::string &gt; &amp;&amp;params)</td></tr>
+<tr class="memdesc:afa341a5550139a8c92f38693b3578cc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set extra key-value pair setting for this struct field.  <a href="classmilvus_1_1StructFieldSchema.html#afa341a5550139a8c92f38693b3578cc9">More...</a><br /></td></tr>
+<tr class="separator:afa341a5550139a8c92f38693b3578cc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd27df0ca21c97e0dd955ac99026a09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a9cd27df0ca21c97e0dd955ac99026a09">AddTypeParam</a> (const std::string &amp;key, const std::string &amp;val)</td></tr>
+<tr class="memdesc:a9cd27df0ca21c97e0dd955ac99026a09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an extra key-value pair setting for this struct field.  <a href="classmilvus_1_1StructFieldSchema.html#a9cd27df0ca21c97e0dd955ac99026a09">More...</a><br /></td></tr>
+<tr class="separator:a9cd27df0ca21c97e0dd955ac99026a09"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e269b14d29a9902f908bc0d374c68ef"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classmilvus_1_1FieldSchema.html">FieldSchema</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a7e269b14d29a9902f908bc0d374c68ef">Fields</a> () const</td></tr>
 <tr class="memdesc:a7e269b14d29a9902f908bc0d374c68ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get sub fields of the struct field.  <a href="classmilvus_1_1StructFieldSchema.html#a7e269b14d29a9902f908bc0d374c68ef">More...</a><br /></td></tr>
 <tr class="separator:a7e269b14d29a9902f908bc0d374c68ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -149,12 +161,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a58fc1288c6a1df9203a981d53dc48de7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a58fc1288c6a1df9203a981d53dc48de7">AddField</a> (<a class="el" href="classmilvus_1_1FieldSchema.html">FieldSchema</a> &amp;&amp;field_schema)</td></tr>
 <tr class="memdesc:a58fc1288c6a1df9203a981d53dc48de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a sub field for the struct field.  <a href="classmilvus_1_1StructFieldSchema.html#a58fc1288c6a1df9203a981d53dc48de7">More...</a><br /></td></tr>
 <tr class="separator:a58fc1288c6a1df9203a981d53dc48de7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a445264fbbc0c3a020dcb5151d8a77507"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a445264fbbc0c3a020dcb5151d8a77507">ExternalField</a> () const</td></tr>
+<tr class="memdesc:a445264fbbc0c3a020dcb5151d8a77507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get external field mapping name.  <a href="classmilvus_1_1StructFieldSchema.html#a445264fbbc0c3a020dcb5151d8a77507">More...</a><br /></td></tr>
+<tr class="separator:a445264fbbc0c3a020dcb5151d8a77507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3655981ee742c4e8e5373ad39cf698d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a3655981ee742c4e8e5373ad39cf698d8">SetExternalField</a> (std::string external_field)</td></tr>
+<tr class="memdesc:a3655981ee742c4e8e5373ad39cf698d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set external field mapping name.  <a href="classmilvus_1_1StructFieldSchema.html#a3655981ee742c4e8e5373ad39cf698d8">More...</a><br /></td></tr>
+<tr class="separator:a3655981ee742c4e8e5373ad39cf698d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6155cc06ef9cef199e72003eaf87d337"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1StructFieldSchema.html#a6155cc06ef9cef199e72003eaf87d337">WithExternalField</a> (std::string external_field)</td></tr>
+<tr class="memdesc:a6155cc06ef9cef199e72003eaf87d337"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set external field mapping name.  <a href="classmilvus_1_1StructFieldSchema.html#a6155cc06ef9cef199e72003eaf87d337">More...</a><br /></td></tr>
+<tr class="separator:a6155cc06ef9cef199e72003eaf87d337"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Struct field (array of structs) schema used by <a class="el" href="classmilvus_1_1CollectionSchema.html" title="Collection schema for MilvusClient::CreateCollection().">CollectionSchema</a>. </p>
 <p>A StructArray field stores an array of structured objects; its subfields are declared via <a class="el" href="classmilvus_1_1StructFieldSchema.html#a7ab31b6261f38df536c1d552d3eb36eb" title="Add a sub field for the struct field.">AddField()</a> and its capacity is bounded by MaxCapacity. </p>
 
-<p class="definition">Definition at line <a class="el" href="StructFieldSchema_8h_source.html#l00032">32</a> of file <a class="el" href="StructFieldSchema_8h_source.html">StructFieldSchema.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="StructFieldSchema_8h_source.html#l00033">33</a> of file <a class="el" href="StructFieldSchema_8h_source.html">StructFieldSchema.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a507d6e6a50952c7b4b34f7440c2efed0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a507d6e6a50952c7b4b34f7440c2efed0">&#9670;&nbsp;</a></span>StructFieldSchema()</h2>
@@ -254,6 +275,43 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a9cd27df0ca21c97e0dd955ac99026a09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd27df0ca21c97e0dd955ac99026a09">&#9670;&nbsp;</a></span>AddTypeParam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a>&amp; milvus::StructFieldSchema::AddTypeParam </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>val</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add an extra key-value pair setting for this struct field. </p>
+<p>Note: if the key already exists, the new value is ignored. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">key</td><td>the key. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>the val. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a1f5ae364e0a445898b392b3d1856c74f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f5ae364e0a445898b392b3d1856c74f">&#9670;&nbsp;</a></span>Description()</h2>
 
@@ -271,6 +329,26 @@ Public Member Functions</h2></td></tr>
 
 <p>Description of this field, can be empty. </p>
 <dl class="section return"><dt>Returns</dt><dd>the description. </dd></dl>
+
+</div>
+</div>
+<a id="a445264fbbc0c3a020dcb5151d8a77507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a445264fbbc0c3a020dcb5151d8a77507">&#9670;&nbsp;</a></span>ExternalField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; milvus::StructFieldSchema::ExternalField </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get external field mapping name. </p>
+<dl class="section return"><dt>Returns</dt><dd>the external field. </dd></dl>
 
 </div>
 </div>
@@ -380,6 +458,32 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a3655981ee742c4e8e5373ad39cf698d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3655981ee742c4e8e5373ad39cf698d8">&#9670;&nbsp;</a></span>SetExternalField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::StructFieldSchema::SetExternalField </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>external_field</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set external field mapping name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">external_field</td><td>the external field. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ab6d3a74a81d83b068d693304c9fd460f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab6d3a74a81d83b068d693304c9fd460f">&#9670;&nbsp;</a></span>SetMaxCapacity()</h2>
 
@@ -458,6 +562,78 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ad0f9d020466cefde3ceda6b674034239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f9d020466cefde3ceda6b674034239">&#9670;&nbsp;</a></span>SetTypeParams() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::StructFieldSchema::SetTypeParams </td>
+          <td>(</td>
+          <td class="paramtype">const std::map&lt; std::string, std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>params</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set extra key-value pair setting for this struct field. </p>
+<p>Note: this is a merge operation, existing keys are kept and not overwritten. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">params</td><td>the params. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afa341a5550139a8c92f38693b3578cc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa341a5550139a8c92f38693b3578cc9">&#9670;&nbsp;</a></span>SetTypeParams() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::StructFieldSchema::SetTypeParams </td>
+          <td>(</td>
+          <td class="paramtype">std::map&lt; std::string, std::string &gt; &amp;&amp;&#160;</td>
+          <td class="paramname"><em>params</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set extra key-value pair setting for this struct field. </p>
+<p>Note: this is a merge operation, existing keys are kept and not overwritten. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">params</td><td>the params. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1bd28951e20e1128910b17a92e675dfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bd28951e20e1128910b17a92e675dfc">&#9670;&nbsp;</a></span>TypeParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::map&lt;std::string, std::string&gt;&amp; milvus::StructFieldSchema::TypeParams </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extra key-value pair setting for this struct field. </p>
+<dl class="section return"><dt>Returns</dt><dd>the type params. </dd></dl>
+
+</div>
+</div>
 <a id="afcc86d9c5aa6b7ab955ec59fe2400bd3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afcc86d9c5aa6b7ab955ec59fe2400bd3">&#9670;&nbsp;</a></span>WithDescription()</h2>
 
@@ -478,6 +654,32 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">description</td><td>the description. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6155cc06ef9cef199e72003eaf87d337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6155cc06ef9cef199e72003eaf87d337">&#9670;&nbsp;</a></span>WithExternalField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1StructFieldSchema.html">StructFieldSchema</a>&amp; milvus::StructFieldSchema::WithExternalField </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>external_field</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set external field mapping name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">external_field</td><td>the external field. </td></tr>
   </table>
   </dd>
 </dl>

@@ -118,35 +118,47 @@ $(document).ready(function(){initNavTree('FieldPartialUpdateOp_8h_source.html','
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        ARRAY_APPEND,</div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;        ARRAY_REMOVE,</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    };</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
-<div class="line"><a name="l00066"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a3366d5573488aa511383613c9a1a5e24">   66</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a3366d5573488aa511383613c9a1a5e24">FieldPartialUpdateOp</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>(std::string field_name, <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type = OpType::REPLACE);</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160; </div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00074"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a293a5280cc0a9a97fb3f52efdbdbb5b2">   74</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a293a5280cc0a9a97fb3f52efdbdbb5b2">FieldName</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a84b5dcce6f30e9be5097de8f3139a5ff">   82</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a84b5dcce6f30e9be5097de8f3139a5ff">SetFieldName</a>(std::string field_name);</div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp;</div>
-<div class="line"><a name="l00090"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a73ffbf5ab50a0db4d83bb8c5261f1b9e">   90</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a73ffbf5ab50a0db4d83bb8c5261f1b9e">WithFieldName</a>(std::string field_name);</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a></div>
-<div class="line"><a name="l00097"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#afbb334df578284d9ae758b8d173364a4">   97</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#afbb334df578284d9ae758b8d173364a4">GetOpType</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160; </div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00105"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#aa99220b09a27353e866abe44382799ae">  105</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#aa99220b09a27353e866abe44382799ae">SetOpType</a>(<a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type);</div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160; </div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp;</div>
-<div class="line"><a name="l00113"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">  113</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">WithOpType</a>(<a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type);</div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160; </div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    std::string field_name_;</div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type_{OpType::REPLACE};</div>
-<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;};</div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160; </div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;}  <span class="comment">// namespace milvus</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;        PATH_REPLACE,</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    };</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
+<div class="line"><a name="l00075"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a3366d5573488aa511383613c9a1a5e24">   75</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a3366d5573488aa511383613c9a1a5e24">FieldPartialUpdateOp</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>(std::string field_name, <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type = OpType::REPLACE);</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00083"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a293a5280cc0a9a97fb3f52efdbdbb5b2">   83</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a293a5280cc0a9a97fb3f52efdbdbb5b2">FieldName</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160; </div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00091"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a84b5dcce6f30e9be5097de8f3139a5ff">   91</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a84b5dcce6f30e9be5097de8f3139a5ff">SetFieldName</a>(std::string field_name);</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160; </div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp;</div>
+<div class="line"><a name="l00099"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a73ffbf5ab50a0db4d83bb8c5261f1b9e">   99</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a73ffbf5ab50a0db4d83bb8c5261f1b9e">WithFieldName</a>(std::string field_name);</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160; </div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a></div>
+<div class="line"><a name="l00106"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#afbb334df578284d9ae758b8d173364a4">  106</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#afbb334df578284d9ae758b8d173364a4">GetOpType</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160; </div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#aa99220b09a27353e866abe44382799ae">  114</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#aa99220b09a27353e866abe44382799ae">SetOpType</a>(<a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type);</div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; </div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp;</div>
+<div class="line"><a name="l00122"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">  122</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">WithOpType</a>(<a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type);</div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160; </div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00129"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#aff1a86bb67d9df6200aac7d541d64172">  129</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#aff1a86bb67d9df6200aac7d541d64172">Path</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160; </div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00137"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#aaff267384d4116cc4ad924dcc45dcc1e">  137</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#aaff267384d4116cc4ad924dcc45dcc1e">SetPath</a>(std::string path);</div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160; </div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp;</div>
+<div class="line"><a name="l00145"></a><span class="lineno"><a class="line" href="classmilvus_1_1FieldPartialUpdateOp.html#ad6897e1305da09de4b273d698f4ee43c">  145</a></span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#ad6897e1305da09de4b273d698f4ee43c">WithPath</a>(std::string path);</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160; </div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160; <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    std::string field_name_;</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;    <a class="code" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type_{OpType::REPLACE};</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    std::string path_;</div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;};</div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160; </div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;}  <span class="comment">// namespace milvus</span></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html">milvus::FieldPartialUpdateOp</a></div><div class="ttdoc">Describes how a field value is applied during a partial upsert.</div><div class="ttdef"><b>Definition:</b> <a href="FieldPartialUpdateOp_8h_source.html#l00031">FieldPartialUpdateOp.h:31</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_a293a5280cc0a9a97fb3f52efdbdbb5b2"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#a293a5280cc0a9a97fb3f52efdbdbb5b2">milvus::FieldPartialUpdateOp::FieldName</a></div><div class="ttdeci">const std::string &amp; FieldName() const</div><div class="ttdoc">Get the field name being updated.</div></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_a3366d5573488aa511383613c9a1a5e24"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#a3366d5573488aa511383613c9a1a5e24">milvus::FieldPartialUpdateOp::FieldPartialUpdateOp</a></div><div class="ttdeci">FieldPartialUpdateOp()=default</div><div class="ttdoc">Constructor.</div></div>
@@ -155,8 +167,11 @@ $(document).ready(function(){initNavTree('FieldPartialUpdateOp_8h_source.html','
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_a73ffbf5ab50a0db4d83bb8c5261f1b9e"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#a73ffbf5ab50a0db4d83bb8c5261f1b9e">milvus::FieldPartialUpdateOp::WithFieldName</a></div><div class="ttdeci">FieldPartialUpdateOp &amp; WithFieldName(std::string field_name)</div><div class="ttdoc">Set the field name being updated.</div></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_a84b5dcce6f30e9be5097de8f3139a5ff"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#a84b5dcce6f30e9be5097de8f3139a5ff">milvus::FieldPartialUpdateOp::SetFieldName</a></div><div class="ttdeci">void SetFieldName(std::string field_name)</div><div class="ttdoc">Set the field name being updated.</div></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_aa99220b09a27353e866abe44382799ae"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#aa99220b09a27353e866abe44382799ae">milvus::FieldPartialUpdateOp::SetOpType</a></div><div class="ttdeci">void SetOpType(OpType op_type)</div><div class="ttdoc">Set the partial-update operation type.</div></div>
+<div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_aaff267384d4116cc4ad924dcc45dcc1e"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#aaff267384d4116cc4ad924dcc45dcc1e">milvus::FieldPartialUpdateOp::SetPath</a></div><div class="ttdeci">void SetPath(std::string path)</div><div class="ttdoc">Set the path of a PATH_REPLACE operation.</div></div>
+<div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_ad6897e1305da09de4b273d698f4ee43c"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#ad6897e1305da09de4b273d698f4ee43c">milvus::FieldPartialUpdateOp::WithPath</a></div><div class="ttdeci">FieldPartialUpdateOp &amp; WithPath(std::string path)</div><div class="ttdoc">Set the path of a PATH_REPLACE operation.</div></div>
 <div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_afbb334df578284d9ae758b8d173364a4"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#afbb334df578284d9ae758b8d173364a4">milvus::FieldPartialUpdateOp::GetOpType</a></div><div class="ttdeci">OpType GetOpType() const</div><div class="ttdoc">Get the partial-update operation type.</div></div>
-<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00025">BulkImport.h:25</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1FieldPartialUpdateOp_html_aff1a86bb67d9df6200aac7d541d64172"><div class="ttname"><a href="classmilvus_1_1FieldPartialUpdateOp.html#aff1a86bb67d9df6200aac7d541d64172">milvus::FieldPartialUpdateOp::Path</a></div><div class="ttdeci">const std::string &amp; Path() const</div><div class="ttdoc">Get the path of a PATH_REPLACE operation.</div></div>
+<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00038">BulkImport.h:38</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

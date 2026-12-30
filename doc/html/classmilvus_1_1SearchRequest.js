@@ -29,7 +29,9 @@ var classmilvus_1_1SearchRequest =
     [ "SetRoundDecimal", "classmilvus_1_1SearchRequest.html#a104612705bf65a49de22d6df0ac9fa12", null ],
     [ "SetSearchAggregation", "classmilvus_1_1SearchRequest.html#a0788c1697cdb7384d4b9303ceeebbb21", null ],
     [ "SetStrictGroupSize", "classmilvus_1_1SearchRequest.html#a1dd2d7da9bee8f0a2976abc6c1c5cb82", null ],
+    [ "SetTimeFields", "classmilvus_1_1SearchRequest.html#a82ffd24191ed54e5efe4134d5e123ebb", null ],
     [ "StrictGroupSize", "classmilvus_1_1SearchRequest.html#a66b5460acbefdc1aa8e33af4a57a6c41", null ],
+    [ "TimeFields", "classmilvus_1_1SearchRequest.html#a225808c73de2dea74c07a16441d0a216", null ],
     [ "Validate", "classmilvus_1_1SearchRequest.html#ae0cf73fbac31082a29e285d2f29ab309", null ],
     [ "WithAnnsField", "classmilvus_1_1SearchRequest.html#a70bd4a0cde84a7fa4448a9b579d67008", null ],
     [ "WithExtraParams", "classmilvus_1_1SearchRequest.html#a02ba11d91ad22861e983cf9a2f1b8662", null ],
@@ -52,5 +54,6 @@ var classmilvus_1_1SearchRequest =
     [ "WithRoundDecimal", "classmilvus_1_1SearchRequest.html#abfb8ca720717d765bb7056b80ce464e9", null ],
     [ "WithSearchAggregation", "classmilvus_1_1SearchRequest.html#a3659ad8ad6405de9a45aabf8bbff41a1", null ],
     [ "WithStrictGroupSize", "classmilvus_1_1SearchRequest.html#ae5529a23c03cae17d89fbfe6b2c9f767", null ],
+    [ "WithTimeFields", "classmilvus_1_1SearchRequest.html#a4a192fa8182939e30d68c8c0c22ae63c", null ],
     [ "WithTimezone", "classmilvus_1_1SearchRequest.html#a6c34b9248a3f5bab3331cfd203bddc16", null ]
 ];

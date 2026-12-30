@@ -132,6 +132,9 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a931f620b689f89e6556a88a4ddb35356"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1Status.html#a931f620b689f89e6556a88a4ddb35356">OK</a> ()</td></tr>
 <tr class="memdesc:a931f620b689f89e6556a88a4ddb35356"><td class="mdescLeft">&#160;</td><td class="mdescRight">A success status.  <a href="classmilvus_1_1Status.html#a931f620b689f89e6556a88a4ddb35356">More...</a><br /></td></tr>
 <tr class="separator:a931f620b689f89e6556a88a4ddb35356"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e2ee39c059a79d7a90b523feda5ddcd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1Status.html#a0e2ee39c059a79d7a90b523feda5ddcd">Wrap</a> (const <a class="el" href="classmilvus_1_1Status.html">Status</a> &amp;status, const std::string &amp;prefix)</td></tr>
+<tr class="memdesc:a0e2ee39c059a79d7a90b523feda5ddcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrap a <a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> with extra context while preserving all error details.  <a href="classmilvus_1_1Status.html#a0e2ee39c059a79d7a90b523feda5ddcd">More...</a><br /></td></tr>
+<tr class="separator:a0e2ee39c059a79d7a90b523feda5ddcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> code and message returned by SDK interface. </p>
@@ -379,6 +382,53 @@ Static Public Member Functions</h2></td></tr>
 
 <p>The server-side error code of milvus v2.4 and later versions. </p>
 <dl class="section return"><dt>Returns</dt><dd>the server code. </dd></dl>
+
+</div>
+</div>
+<a id="a0e2ee39c059a79d7a90b523feda5ddcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e2ee39c059a79d7a90b523feda5ddcd">&#9670;&nbsp;</a></span>Wrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::Status::Wrap </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1Status.html">Status</a> &amp;&#160;</td>
+          <td class="paramname"><em>status</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>prefix</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wrap a <a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> with extra context while preserving all error details. </p>
+<p>The message becomes "prefix + original message"; the code and the rpc/server/legacy server error codes are copied unchanged. A non-OK <a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> therefore keeps its actionable server-side error code after being wrapped.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">status</td><td>the original status. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prefix</td><td>context text prepended to the original message. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>an OK status unchanged, or a wrapped non-OK status carrying the original code, error codes, and a prefixed message. </dd></dl>
 
 </div>
 </div>

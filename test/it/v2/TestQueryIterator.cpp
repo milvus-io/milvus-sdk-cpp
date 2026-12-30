@@ -720,3 +720,26 @@ TEST_F(UnconnectMilvusMockedTest, V2QueryIteratorTimeFields) {
     ASSERT_EQ(results.GetRowCount(), 1);
     EXPECT_EQ(data_calls, 1);
 }
+
+// QueryIteratorRequest inherits FunctionChains from QueryRequest, but the iterator
+// path neither converts nor rejects them; reject them explicitly so a chain set on a
+// QueryIteratorRequest is never silently dropped.
+TEST_F(UnconnectMilvusMockedTest, V2QueryIteratorRejectsFunctionChains) {
+    auto client = CreateV2Client(service_, server_.ListenPort());
+    const std::string collection_name = "query_iterator_function_chains";
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep");
+    chain.Grep("text", "-i -e 'milvus'", "matches");
+
+    milvus::QueryIteratorRequest request;
+    request.SetCollectionName(collection_name);
+    request.SetBatchSize(100);
+    request.SetFilter("id >= 0");
+    request.AddOutputField("id");
+    request.WithFunctionChains({chain});
+    milvus::QueryIteratorPtr iterator;
+    auto status = client->QueryIterator(request, iterator);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("does not support function chains"), std::string::npos);
+}

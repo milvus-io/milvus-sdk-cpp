@@ -1190,6 +1190,30 @@ TEST_F(SearchRequestTest, RlsContext) {
     EXPECT_FALSE(req.SkipRLS());
 }
 
+TEST_F(SearchRequestTest, StageOnlyFunctionChainPassesValidate) {
+    // pymilvus search_function_chains_schema accepts a stage-only chain; the
+    // at-least-one-op rule applies to QUERY chains and hybrid sub-search chains only.
+    milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK, "chain");
+
+    milvus::SearchRequest req;
+    req.WithIDs({1, 2}).WithFunctionChains({chain});
+
+    auto status = req.Validate();
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+}
+
+TEST_F(HybridSearchRequestTest, StageOnlyFunctionChainPassesValidate) {
+    // pymilvus hybrid_function_chains_schema accepts a stage-only chain; the
+    // at-least-one-op rule applies to QUERY chains and hybrid sub-search chains only.
+    milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK, "chain");
+
+    milvus::HybridSearchRequest req;
+    req.WithCollectionName("coll").WithLimit(10).WithFunctionChains({chain});
+
+    auto status = req.Validate();
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+}
+
 TEST_F(HybridSearchRequestTest, RlsContext) {
     milvus::HybridSearchRequest req;
 
@@ -1240,4 +1264,148 @@ TEST_F(GetRequestTest, FluentAddExtraParamRejectsAmbiguousKeys) {
     milvus::GetRequest req;
     req.AddExtraParam("cluster_id", "cluster-a");
     EXPECT_TRUE(req.ExtraParams().empty());
+}
+
+class GrepRequestTest : public ::testing::Test {};
+
+TEST_F(GrepRequestTest, GettersAndSetters) {
+    milvus::GrepRequest req;
+    EXPECT_TRUE(req.CollectionName().empty());
+    EXPECT_TRUE(req.TextField().empty());
+    EXPECT_TRUE(req.Args().empty());
+    EXPECT_EQ(req.Limit(), 100);
+    EXPECT_EQ(req.Offset(), 0);
+    EXPECT_EQ(req.MatchField(), "matches");
+    EXPECT_EQ(req.GetConsistencyLevel(), milvus::ConsistencyLevel::NONE);
+
+    req.WithCollectionName("books")
+        .WithTextField("body")
+        .WithArgs("-i -e 'milvus'")
+        .WithFilter("id >= 3")
+        .WithOutputFields({"id", "body"})
+        .WithLimit(20)
+        .WithOffset(5)
+        .WithMatchField("matches")
+        .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG);
+
+    EXPECT_EQ(req.CollectionName(), "books");
+    EXPECT_EQ(req.TextField(), "body");
+    EXPECT_EQ(req.Args(), "-i -e 'milvus'");
+    EXPECT_EQ(req.Filter(), "id >= 3");
+    EXPECT_EQ(req.Limit(), 20);
+    EXPECT_EQ(req.Offset(), 5);
+    EXPECT_EQ(req.MatchField(), "matches");
+    EXPECT_EQ(req.GetConsistencyLevel(), milvus::ConsistencyLevel::STRONG);
+}
+
+TEST_F(GrepRequestTest, ToQueryRequestForwardsAllFields) {
+    milvus::GrepRequest req;
+    req.WithDatabaseName("my_db")
+        .WithCollectionName("books")
+        .WithPartitionNames({"p1", "p2"})
+        .WithTextField("body")
+        .WithArgs("-i -e 'milvus'")
+        .WithFilter("id >= 3")
+        .WithFilterTemplates({{"age", 3}})
+        .WithOutputFields({"id", "body"})
+        .WithLimit(20)
+        .WithOffset(5)
+        .WithIgnoreGrowing(true)
+        .WithTimezone("UTC")
+        .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG)
+        .WithMatchField("matches")
+        .WithRLSPrincipal("alice")
+        .WithSkipRLS(true);
+
+    auto query = req.ToQueryRequest();
+    EXPECT_EQ(query.DatabaseName(), "my_db");
+    EXPECT_EQ(query.CollectionName(), "books");
+    EXPECT_EQ(query.PartitionNames(), (std::set<std::string>{"p1", "p2"}));
+    EXPECT_EQ(query.Filter(), "id >= 3");
+    ASSERT_EQ(query.FilterTemplates().size(), 1u);
+    EXPECT_EQ(query.FilterTemplates().at("age"), 3);
+    EXPECT_EQ(query.OutputFields(), (std::set<std::string>{"id", "body"}));
+    EXPECT_EQ(query.Limit(), 20);
+    EXPECT_EQ(query.Offset(), 5);
+    EXPECT_TRUE(query.IgnoreGrowing());
+    EXPECT_EQ(query.Timezone(), "UTC");
+    EXPECT_EQ(query.GetConsistencyLevel(), milvus::ConsistencyLevel::STRONG);
+    EXPECT_EQ(query.RLSPrincipal(), "alice");
+    EXPECT_TRUE(query.SkipRLS());
+
+    ASSERT_EQ(query.FunctionChains().size(), 1u);
+    const auto& chain = query.FunctionChains()[0];
+    EXPECT_EQ(chain.Stage(), milvus::FunctionChainStage::QUERY_SCAN);
+    EXPECT_EQ(chain.Name(), "grep");
+    ASSERT_EQ(chain.Ops().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Op(), "grep");
+    ASSERT_EQ(chain.Ops()[0].Inputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Inputs()[0], "body");
+    ASSERT_EQ(chain.Ops()[0].Outputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Outputs()[0], "matches");
+    EXPECT_EQ(chain.OutputColumns().size(), 1u);
+    EXPECT_EQ(chain.OutputColumns()[0], "matches");
+}
+
+TEST_F(GrepRequestTest, ToQueryRequestBuildsQueryScanChain) {
+    milvus::GrepRequest req;
+    req.WithCollectionName("books")
+        .WithTextField("body")
+        .WithArgs("-i -e 'milvus'")
+        .WithOutputFields({"id", "body"})
+        .WithLimit(10);
+
+    auto query = req.ToQueryRequest();
+    EXPECT_EQ(query.CollectionName(), "books");
+    ASSERT_EQ(query.FunctionChains().size(), 1u);
+    const auto& chain = query.FunctionChains()[0];
+    EXPECT_EQ(chain.Stage(), milvus::FunctionChainStage::QUERY_SCAN);
+    EXPECT_EQ(chain.Name(), "grep");
+    ASSERT_EQ(chain.Ops().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Op(), "grep");
+    ASSERT_EQ(chain.Ops()[0].Inputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Inputs()[0], "body");
+    ASSERT_EQ(chain.Ops()[0].Outputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Outputs()[0], "matches");
+    EXPECT_EQ(chain.OutputColumns().size(), 1u);
+    EXPECT_EQ(chain.OutputColumns()[0], "matches");
+    EXPECT_EQ(query.Limit(), 10);
+}
+
+TEST_F(GrepRequestTest, ValidateRejectsEmptyRequiredFields) {
+    milvus::GrepRequest req;
+    auto status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+
+    req.WithCollectionName("books");
+    status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+
+    req.WithTextField("body");
+    status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+
+    req.WithArgs("-i -e 'x'");
+    status = req.Validate();
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(GrepRequestTest, ValidateRejectsBlankAndReservedFields) {
+    milvus::GrepRequest req;
+    req.WithCollectionName("books").WithArgs("-i -e 'x'");
+
+    req.WithTextField("   ");
+    auto status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_NE(status.Message().find("text_field cannot be empty"), std::string::npos);
+
+    req.WithTextField("body").WithMatchField("   ");
+    status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_NE(status.Message().find("match_field cannot be empty"), std::string::npos);
+
+    req.WithMatchField("_original_idx");
+    status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_NE(status.Message().find("reserved name: _original_idx"), std::string::npos);
 }

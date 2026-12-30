@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['indexstatecode_3388',['IndexStateCode',['../namespacemilvus.html#a41d88e00964bea51a391cff73f2cb256',1,'milvus']]],
-  ['indextype_3389',['IndexType',['../namespacemilvus.html#a6c4ec790e4c2dcd6630b99e90ee1f753',1,'milvus']]]
+  ['grpccompression_3990',['GrpcCompression',['../namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066',1,'milvus']]]
 ];

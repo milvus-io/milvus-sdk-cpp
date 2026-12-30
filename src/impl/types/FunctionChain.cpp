@@ -194,6 +194,17 @@ FunctionChain::Limit(int64_t limit, int64_t offset) {
 }
 
 FunctionChain&
+FunctionChain::Grep(const std::string& input, const std::string& arguments, const std::string& output) {
+    FunctionChainOp op("grep");
+    op.AddInput(input).AddOutput(output).AddParam("arguments", arguments);
+    ops_.push_back(std::move(op));
+    if (!output.empty()) {
+        AddOutputColumn(output);
+    }
+    return *this;
+}
+
+FunctionChain&
 FunctionChain::AddOp(const FunctionChainOp& op) {
     ops_.push_back(op);
     return *this;
@@ -212,6 +223,23 @@ FunctionChain::Name() const {
 const std::vector<FunctionChainOp>&
 FunctionChain::Ops() const {
     return ops_;
+}
+
+FunctionChain&
+FunctionChain::AddOutputColumn(const std::string& output) {
+    output_columns_.push_back(output);
+    return *this;
+}
+
+FunctionChain&
+FunctionChain::WithOutputColumns(std::vector<std::string> outputs) {
+    output_columns_ = std::move(outputs);
+    return *this;
+}
+
+const std::vector<std::string>&
+FunctionChain::OutputColumns() const {
+    return output_columns_;
 }
 
 }  // namespace milvus

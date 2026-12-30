@@ -2464,39 +2464,68 @@ MilvusClientV2Impl::Query(const QueryRequest& request, QueryResponse& response) 
 
 Status
 MilvusClientV2Impl::query(const std::string& endpoint, const std::string& database_name, const QueryRequest& request,
-                          QueryResponse& response, const std::string& cluster_id, bool record_telemetry) {
+                          QueryResponse& response, const std::string& cluster_id, bool record_telemetry,
+                          const std::string& operation) {
     auto pre = [this, &endpoint, &database_name, &request, &cluster_id](proto::milvus::QueryRequest& rpc_request) {
         const auto id_count = request.IDs().GetRowCount();
         if (!request.Filter().empty() && id_count != 0) {
             return Status{StatusCode::INVALID_ARGUMENT, "Filter and IDs cannot be set at the same time"};
         }
 
+        Status status;
         if (id_count == 0) {
-            return ConvertQueryRequest<QueryRequest>(request, database_name, rpc_request, cluster_id, endpoint);
-        }
+            status = ConvertQueryRequest<QueryRequest>(request, database_name, rpc_request, cluster_id, endpoint);
+        } else {
+            CollectionDescPtr collection_desc;
+            status = getCollectionDesc(endpoint, database_name, request.CollectionName(), false, collection_desc);
+            if (!status.IsOk()) {
+                return status;
+            }
+            if (collection_desc == nullptr) {
+                return Status{StatusCode::UNKNOWN_ERROR, "Unable to get collection schema"};
+            }
 
-        CollectionDescPtr collection_desc;
-        auto status = getCollectionDesc(endpoint, database_name, request.CollectionName(), false, collection_desc);
+            nlohmann::json ids;
+            if (request.IDs().IsIntegerID()) {
+                ids = request.IDs().IntIDArray();
+            } else {
+                ids = request.IDs().StrIDArray();
+            }
+
+            static const std::string ids_key = "pks_to_query";
+            auto actual_request = request;
+            actual_request.SetFilter(collection_desc->Schema().PrimaryFieldName() + " in {" + ids_key + "}");
+            actual_request.SetFilterTemplates({});
+            actual_request.AddFilterTemplate(ids_key, ids);
+            status =
+                ConvertQueryRequest<QueryRequest>(actual_request, database_name, rpc_request, cluster_id, endpoint);
+        }
         if (!status.IsOk()) {
             return status;
         }
-        if (collection_desc == nullptr) {
-            return Status{StatusCode::UNKNOWN_ERROR, "Unable to get collection schema"};
+        status = ValidateFunctionChains(request.FunctionChains());
+        if (!status.IsOk()) {
+            return status;
         }
-
-        nlohmann::json ids;
-        if (request.IDs().IsIntegerID()) {
-            ids = request.IDs().IntIDArray();
-        } else {
-            ids = request.IDs().StrIDArray();
+        int query_scan_chain_count = 0;
+        for (const auto& function_chain : request.FunctionChains()) {
+            if (function_chain.Stage() == FunctionChainStage::QUERY_SCAN) {
+                ++query_scan_chain_count;
+            } else {
+                return Status{StatusCode::INVALID_ARGUMENT, "Only QUERY_SCAN function chains are supported in query"};
+            }
+            if (function_chain.Ops().empty()) {
+                return Status{StatusCode::INVALID_ARGUMENT, "Function chain must contain at least one op"};
+            }
+            status = ConvertFunctionChain(function_chain, *rpc_request.add_function_chains());
+            if (!status.IsOk()) {
+                return status;
+            }
         }
-
-        static const std::string ids_key = "pks_to_query";
-        auto actual_request = request;
-        actual_request.SetFilter(collection_desc->Schema().PrimaryFieldName() + " in {" + ids_key + "}");
-        actual_request.SetFilterTemplates({});
-        actual_request.AddFilterTemplate(ids_key, ids);
-        return ConvertQueryRequest<QueryRequest>(actual_request, database_name, rpc_request, cluster_id, endpoint);
+        if (query_scan_chain_count > 1) {
+            return Status{StatusCode::INVALID_ARGUMENT, "At most one QUERY_SCAN function chain is allowed in query"};
+        }
+        return Status::OK();
     };
 
     auto post = [&response](const proto::milvus::QueryResults& rpc_response) {
@@ -2512,7 +2541,24 @@ MilvusClientV2Impl::query(const std::string& endpoint, const std::string& databa
         return connection_.Invoke<proto::milvus::QueryRequest, proto::milvus::QueryResults>(
             pre, &MilvusConnection::Query, post);
     };
-    return record_telemetry ? InvokeWithTelemetry(connection_, "Query", request.CollectionName(), invoke) : invoke();
+    return record_telemetry ? InvokeWithTelemetry(connection_, operation, request.CollectionName(), invoke) : invoke();
+}
+
+Status
+MilvusClientV2Impl::Grep(const GrepRequest& request, QueryResponse& response) {
+    return grep(request, response, "");
+}
+
+Status
+MilvusClientV2Impl::grep(const GrepRequest& request, QueryResponse& response, const std::string& cluster_id) {
+    auto status = request.Validate();
+    if (!status.IsOk()) {
+        return status;
+    }
+    const auto endpoint = connection_.CurrentEndpoint();
+    const auto database_name = connection_.CurrentDbName(request.DatabaseName());
+    auto query_request = request.ToQueryRequest();
+    return query(endpoint, database_name, query_request, response, cluster_id, true, "Grep");
 }
 
 Status
@@ -2595,6 +2641,9 @@ MilvusClientV2Impl::queryIterator(QueryIteratorRequest& request, QueryIteratorPt
     const auto database_name = connection_.CurrentDbName(request.DatabaseName());
     if (request.IDs().GetRowCount() != 0) {
         return {StatusCode::INVALID_ARGUMENT, "Query iterator does not support IDs"};
+    }
+    if (!request.FunctionChains().empty()) {
+        return {StatusCode::INVALID_ARGUMENT, "Query iterator does not support function chains"};
     }
     auto status = iteratorPrepare(endpoint, database_name, request);
     if (!status.IsOk()) {

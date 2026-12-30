@@ -1031,6 +1031,10 @@ ConvertFunctionChain(const FunctionChain& function_chain, proto::schema::Functio
     proto_chain.set_name(function_chain.Name());
     proto_chain.set_stage(static_cast<proto::schema::FunctionChainStage>(static_cast<int>(function_chain.Stage())));
 
+    for (const auto& output : function_chain.OutputColumns()) {
+        proto_chain.add_output_columns(output);
+    }
+
     for (const auto& op : function_chain.Ops()) {
         auto proto_op = proto_chain.add_ops();
         proto_op->set_op(op.Op());

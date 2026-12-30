@@ -107,45 +107,51 @@ $(document).ready(function(){initNavTree('GetRequest_8h_source.html',''); initRe
 <div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
 <div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160; </div>
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;../../types/IDArray.h&quot;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &quot;./DQLRequestBase.h&quot;</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160; </div>
-<div class="line"><a name="l00037"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html">   37</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a> : <span class="keyword">public</span> <a class="code" href="classmilvus_1_1DQLRequestBase.html">DQLRequestBase</a>&lt;GetRequest&gt; {</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00042"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a0ff0b5af1f77ecb4e7b2dc2885010318">   42</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a0ff0b5af1f77ecb4e7b2dc2885010318">GetRequest</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keyword">const</span> <a class="code" href="classmilvus_1_1IDArray.html">IDArray</a>&amp;</div>
-<div class="line"><a name="l00049"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a39523456c8473c6dec0e70eb674f45b5">   49</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a39523456c8473c6dec0e70eb674f45b5">IDs</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#acbf4cda9d2ca29a76a9d52a7165d20a2">   57</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#acbf4cda9d2ca29a76a9d52a7165d20a2">SetIDs</a>(std::vector&lt;int64_t&gt;&amp;&amp; id_array);</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a5fa71e82a01521f253a9b7112c9b377e">   65</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a5fa71e82a01521f253a9b7112c9b377e">SetIDs</a>(std::vector&lt;std::string&gt;&amp;&amp; id_array);</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a>&amp;</div>
-<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a4af5f19c9566935a5520fce439dc8f1b">   73</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a4af5f19c9566935a5520fce439dc8f1b">WithIDs</a>(std::vector&lt;int64_t&gt;&amp;&amp; id_array);</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160; </div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a>&amp;</div>
-<div class="line"><a name="l00081"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a4da1f80ebe84b3644252f3075a2e85ad">   81</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a4da1f80ebe84b3644252f3075a2e85ad">WithIDs</a>(std::vector&lt;std::string&gt;&amp;&amp; id_array);</div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <a class="code" href="classmilvus_1_1IDArray.html">IDArray</a> ids_;</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;};</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;}  <span class="comment">// namespace milvus</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &quot;../../types/SearchRequestBase.h&quot;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &quot;./DQLRequestBase.h&quot;</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160; </div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
+<div class="line"><a name="l00038"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html">   38</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a> : <span class="keyword">public</span> <a class="code" href="classmilvus_1_1DQLRequestBase.html">DQLRequestBase</a>&lt;GetRequest&gt;, <span class="keyword">public</span> <a class="code" href="classmilvus_1_1ExtraParamsRequestBase.html">ExtraParamsRequestBase</a> {</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00043"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a0ff0b5af1f77ecb4e7b2dc2885010318">   43</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a0ff0b5af1f77ecb4e7b2dc2885010318">GetRequest</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keyword">const</span> <a class="code" href="classmilvus_1_1IDArray.html">IDArray</a>&amp;</div>
+<div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a39523456c8473c6dec0e70eb674f45b5">   50</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a39523456c8473c6dec0e70eb674f45b5">IDs</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#acbf4cda9d2ca29a76a9d52a7165d20a2">   58</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#acbf4cda9d2ca29a76a9d52a7165d20a2">SetIDs</a>(std::vector&lt;int64_t&gt;&amp;&amp; id_array);</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00066"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a5fa71e82a01521f253a9b7112c9b377e">   66</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a5fa71e82a01521f253a9b7112c9b377e">SetIDs</a>(std::vector&lt;std::string&gt;&amp;&amp; id_array);</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a>&amp;</div>
+<div class="line"><a name="l00074"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a4af5f19c9566935a5520fce439dc8f1b">   74</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a4af5f19c9566935a5520fce439dc8f1b">WithIDs</a>(std::vector&lt;int64_t&gt;&amp;&amp; id_array);</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a>&amp;</div>
+<div class="line"><a name="l00082"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#a4da1f80ebe84b3644252f3075a2e85ad">   82</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#a4da1f80ebe84b3644252f3075a2e85ad">WithIDs</a>(std::vector&lt;std::string&gt;&amp;&amp; id_array);</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html">GetRequest</a>&amp;</div>
+<div class="line"><a name="l00090"></a><span class="lineno"><a class="line" href="classmilvus_1_1GetRequest.html#aba24d72468dbd502379c8470f19cf229">   90</a></span>&#160;    <a class="code" href="classmilvus_1_1GetRequest.html#aba24d72468dbd502379c8470f19cf229">AddExtraParam</a>(<span class="keyword">const</span> std::string&amp; key, <span class="keyword">const</span> std::string&amp; value);</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160; <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <a class="code" href="classmilvus_1_1IDArray.html">IDArray</a> ids_;</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;};</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160; </div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;}  <span class="comment">// namespace milvus</span></div>
 <div class="ttc" id="aclassmilvus_1_1DQLRequestBase_html"><div class="ttname"><a href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a></div><div class="ttdoc">Base class for DQL requests.</div><div class="ttdef"><b>Definition:</b> <a href="DQLRequestBase_8h_source.html#l00030">DQLRequestBase.h:30</a></div></div>
-<div class="ttc" id="aclassmilvus_1_1GetRequest_html"><div class="ttname"><a href="classmilvus_1_1GetRequest.html">milvus::GetRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Get()</div><div class="ttdef"><b>Definition:</b> <a href="GetRequest_8h_source.html#l00037">GetRequest.h:37</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1ExtraParamsRequestBase_html"><div class="ttname"><a href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></div><div class="ttdoc">Base class holding the extra-parameters key/value map shared by DQL requests.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00041">SearchRequestBase.h:41</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1GetRequest_html"><div class="ttname"><a href="classmilvus_1_1GetRequest.html">milvus::GetRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Get()</div><div class="ttdef"><b>Definition:</b> <a href="GetRequest_8h_source.html#l00038">GetRequest.h:38</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_a0ff0b5af1f77ecb4e7b2dc2885010318"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#a0ff0b5af1f77ecb4e7b2dc2885010318">milvus::GetRequest::GetRequest</a></div><div class="ttdeci">GetRequest()=default</div><div class="ttdoc">Constructor.</div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_a39523456c8473c6dec0e70eb674f45b5"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#a39523456c8473c6dec0e70eb674f45b5">milvus::GetRequest::IDs</a></div><div class="ttdeci">const IDArray &amp; IDs() const</div><div class="ttdoc">Get id array.</div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_a4af5f19c9566935a5520fce439dc8f1b"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#a4af5f19c9566935a5520fce439dc8f1b">milvus::GetRequest::WithIDs</a></div><div class="ttdeci">GetRequest &amp; WithIDs(std::vector&lt; int64_t &gt; &amp;&amp;id_array)</div><div class="ttdoc">Set id array.</div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_a4da1f80ebe84b3644252f3075a2e85ad"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#a4da1f80ebe84b3644252f3075a2e85ad">milvus::GetRequest::WithIDs</a></div><div class="ttdeci">GetRequest &amp; WithIDs(std::vector&lt; std::string &gt; &amp;&amp;id_array)</div><div class="ttdoc">Set id array.</div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_a5fa71e82a01521f253a9b7112c9b377e"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#a5fa71e82a01521f253a9b7112c9b377e">milvus::GetRequest::SetIDs</a></div><div class="ttdeci">void SetIDs(std::vector&lt; std::string &gt; &amp;&amp;id_array)</div><div class="ttdoc">Set id array.</div></div>
+<div class="ttc" id="aclassmilvus_1_1GetRequest_html_aba24d72468dbd502379c8470f19cf229"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#aba24d72468dbd502379c8470f19cf229">milvus::GetRequest::AddExtraParam</a></div><div class="ttdeci">GetRequest &amp; AddExtraParam(const std::string &amp;key, const std::string &amp;value)</div><div class="ttdoc">Add an extra parameter, takes effect for the underlying query, e.g.</div></div>
 <div class="ttc" id="aclassmilvus_1_1GetRequest_html_acbf4cda9d2ca29a76a9d52a7165d20a2"><div class="ttname"><a href="classmilvus_1_1GetRequest.html#acbf4cda9d2ca29a76a9d52a7165d20a2">milvus::GetRequest::SetIDs</a></div><div class="ttdeci">void SetIDs(std::vector&lt; int64_t &gt; &amp;&amp;id_array)</div><div class="ttdoc">Set id array.</div></div>
 <div class="ttc" id="aclassmilvus_1_1IDArray_html"><div class="ttname"><a href="classmilvus_1_1IDArray.html">milvus::IDArray</a></div><div class="ttdoc">ID array, each ID could be int64 type or string type.</div><div class="ttdef"><b>Definition:</b> <a href="IDArray_8h_source.html#l00031">IDArray.h:31</a></div></div>
-<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00025">BulkImport.h:25</a></div></div>
+<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00038">BulkImport.h:38</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

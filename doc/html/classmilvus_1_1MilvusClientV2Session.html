@@ -112,6 +112,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a27c2107168c64c0bd2ae0261f2625866"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2Session.html#a27c2107168c64c0bd2ae0261f2625866">Query</a> (const <a class="el" href="classmilvus_1_1QueryRequest.html">QueryRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;response)=0</td></tr>
 <tr class="memdesc:a27c2107168c64c0bd2ae0261f2625866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query entities on the target cluster with an expression filter.  <a href="classmilvus_1_1MilvusClientV2Session.html#a27c2107168c64c0bd2ae0261f2625866">More...</a><br /></td></tr>
 <tr class="separator:a27c2107168c64c0bd2ae0261f2625866"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7329246e9db9229e6d5e1af5d84c52e8"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2Session.html#a7329246e9db9229e6d5e1af5d84c52e8">Grep</a> (const <a class="el" href="classmilvus_1_1GrepRequest.html">GrepRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:a7329246e9db9229e6d5e1af5d84c52e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match a VarChar/Text field using a QueryScan grep chain on the target cluster.  <a href="classmilvus_1_1MilvusClientV2Session.html#a7329246e9db9229e6d5e1af5d84c52e8">More...</a><br /></td></tr>
+<tr class="separator:a7329246e9db9229e6d5e1af5d84c52e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7d858b956e72925b08ef9a928f60a64"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2Session.html#ae7d858b956e72925b08ef9a928f60a64">Get</a> (const <a class="el" href="classmilvus_1_1GetRequest.html">GetRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">GetResponse</a> &amp;response)=0</td></tr>
 <tr class="memdesc:ae7d858b956e72925b08ef9a928f60a64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query entities by primary key on the target cluster.  <a href="classmilvus_1_1MilvusClientV2Session.html#ae7d858b956e72925b08ef9a928f60a64">More...</a><br /></td></tr>
 <tr class="separator:ae7d858b956e72925b08ef9a928f60a64"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -135,13 +138,13 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
 <div class="line">    session-&gt;Search(request, response);</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassmilvus_1_1DQLRequestBase_html_a8a8b48090a78688159b46e49e902a626"><div class="ttname"><a href="classmilvus_1_1DQLRequestBase.html#a8a8b48090a78688159b46e49e902a626">milvus::DQLRequestBase::WithCollectionName</a></div><div class="ttdeci">T &amp; WithCollectionName(const std::string &amp;collection_name)</div><div class="ttdoc">Set name of the collection.</div><div class="ttdef"><b>Definition:</b> <a href="DQLRequestBase_8h_source.html#l00089">DQLRequestBase.h:89</a></div></div>
-<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00475">SearchRequestBase.h:475</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00491">SearchRequestBase.h:491</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html">milvus::SearchRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequest_8h_source.html#l00047">SearchRequest.h:48</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html_a3ff85bbfd7e2470aa9df758e31ee161b"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html#a3ff85bbfd7e2470aa9df758e31ee161b">milvus::SearchRequest::WithLimit</a></div><div class="ttdeci">SearchRequest &amp; WithLimit(int64_t limit)</div><div class="ttdoc">Set search limit(topk).</div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchResponse_html"><div class="ttname"><a href="classmilvus_1_1SearchResponse.html">milvus::SearchResponse</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchResponse_8h_source.html#l00030">SearchResponse.h:30</a></div></div>
 </div><!-- fragment --> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MilvusClientV2Session_8h_source.html#l00050">50</a> of file <a class="el" href="MilvusClientV2Session_8h_source.html">MilvusClientV2Session.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MilvusClientV2Session_8h_source.html#l00051">51</a> of file <a class="el" href="MilvusClientV2Session_8h_source.html">MilvusClientV2Session.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="acdaaafa29e798efd1f5ff9523fbd520d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acdaaafa29e798efd1f5ff9523fbd520d">&#9670;&nbsp;</a></span>ClusterID()</h2>
@@ -210,6 +213,53 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>get request parameters. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>get results returned by the server. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation result. </dd></dl>
+
+</div>
+</div>
+<a id="a7329246e9db9229e6d5e1af5d84c52e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7329246e9db9229e6d5e1af5d84c52e8">&#9670;&nbsp;</a></span>Grep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2Session::Grep </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1GrepRequest.html">GrepRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Match a VarChar/Text field using a QueryScan grep chain on the target cluster. </p>
+<p>See <a class="el" href="classmilvus_1_1MilvusClientV2.html#ad389f8f0f73105bdce2e04fd8f7cb525" title="Match a VarChar/Text field using a QueryScan grep chain.">MilvusClientV2::Grep()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>grep request parameters. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>query results returned by the server. </td></tr>
   </table>
   </dd>
 </dl>
