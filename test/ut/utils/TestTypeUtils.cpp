@@ -39,6 +39,21 @@ TEST_F(TypeUtilsTest, FieldPartialUpdateOpTypeCast) {
     EXPECT_EQ(static_cast<int>(milvus::FieldPartialUpdateOpTypeCast(static_cast<OpType>(99))), 99);
 }
 
+TEST_F(TypeUtilsTest, WriteConditionCast) {
+    using Op = milvus::WriteCondition::Op;
+    using ProtoOp = milvus::proto::milvus::WriteCondition;
+    using Missing = milvus::WriteCondition::MissingRowPolicy;
+
+    EXPECT_EQ(milvus::WriteConditionOpCast(Op::GT), ProtoOp::GT);
+    EXPECT_EQ(milvus::WriteConditionOpCast(Op::GTE), ProtoOp::GTE);
+    EXPECT_EQ(static_cast<int>(milvus::WriteConditionOpCast(static_cast<Op>(99))), 99);
+
+    EXPECT_EQ(milvus::WriteConditionMissingRowPolicyCast(Missing::INSERT_IF_MISSING), ProtoOp::INSERT_IF_MISSING);
+    EXPECT_EQ(milvus::WriteConditionMissingRowPolicyCast(Missing::SKIP_IF_MISSING), ProtoOp::SKIP_IF_MISSING);
+    EXPECT_EQ(milvus::WriteConditionMissingRowPolicyCast(Missing::ERROR_IF_MISSING), ProtoOp::ERROR_IF_MISSING);
+    EXPECT_EQ(static_cast<int>(milvus::WriteConditionMissingRowPolicyCast(static_cast<Missing>(99))), 99);
+}
+
 TEST_F(TypeUtilsTest, BoolFieldCompare) {
     const std::string field_name = "foo";
     milvus::BoolFieldData bool_field{field_name, std::vector<bool>{false, true}};

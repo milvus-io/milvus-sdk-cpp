@@ -496,6 +496,127 @@ TEST_F(MilvusServerTestDml, Upsert) {
     EXPECT_EQ(upsert_resp.Results().UpsertCount(), 1);
 }
 
+// The write_condition (version comparison) semantics are server-side: the server
+// commits only rows whose stored version satisfies the comparison, and returns
+// succ_index aligned with the written rows. This exercises the real-server
+// contract that unit/mocked tests cannot validate.
+TEST_F(MilvusServerTestDml, ConditionalUpsertWriteCondition) {
+    const auto name = milvus::test::RanName("DmlWriteCond_");
+    validation_collection_names.emplace_back(name);
+
+    auto schema = std::make_shared<milvus::CollectionSchema>(name);
+    schema->SetEnableDynamicField(false);
+    schema->AddField(milvus::FieldSchema("id", milvus::DataType::INT64, "id", true, false));
+    schema->AddField(milvus::FieldSchema("version", milvus::DataType::INT64, "version column").WithNullable(true));
+    schema->AddField(milvus::FieldSchema("vector", milvus::DataType::FLOAT_VECTOR).WithDimension(2));
+
+    auto status = client_->CreateCollection(
+        milvus::CreateCollectionRequest().WithCollectionName(name).WithCollectionSchema(schema));
+    milvus::test::ExpectStatusOK(status);
+
+    status = client_->CreateIndex(milvus::CreateIndexRequest().WithCollectionName(name).AddIndexParam(
+        milvus::IndexParam("vector", "", milvus::IndexType::FLAT, milvus::MetricType::L2)));
+    milvus::test::ExpectStatusOK(status);
+
+    status = client_->LoadCollection(milvus::LoadCollectionRequest().WithCollectionName(name));
+    milvus::test::ExpectStatusOK(status);
+
+    // seed the row at version 1
+    milvus::EntityRows seed{
+        nlohmann::json{{"id", 1}, {"version", 1}, {"vector", {0.1f, 0.2f}}},
+    };
+    milvus::InsertResponse insert_resp;
+    status = client_->Insert(milvus::InsertRequest().WithCollectionName(name).WithRowsData(std::move(seed)), insert_resp);
+    milvus::test::ExpectStatusOK(status);
+
+    // a newer write (version 5 >= stored 1) must commit
+    milvus::WriteCondition condition("version", milvus::WriteCondition::Op::GTE);
+    milvus::EntityRows newer{
+        nlohmann::json{{"id", 1}, {"version", 5}, {"vector", {0.5f, 0.6f}}},
+    };
+    milvus::UpsertResponse upsert_resp;
+    status = client_->Upsert(milvus::UpsertRequest()
+                                 .WithCollectionName(name)
+                                 .WithRowsData(std::move(newer))
+                                 .WithWriteCondition(condition),
+                             upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(upsert_resp.Results().UpsertCount(), 1);
+    EXPECT_EQ(upsert_resp.Results().SuccIndex(), (std::vector<uint32_t>{0}));
+    ASSERT_TRUE(upsert_resp.Results().IdArray().IsIntegerID());
+    EXPECT_EQ(upsert_resp.Results().IdArray().IntIDArray(), (std::vector<int64_t>{1}));
+
+    // a stale write (version 3 < stored 5) must be skipped by the condition
+    milvus::EntityRows stale{
+        nlohmann::json{{"id", 1}, {"version", 3}, {"vector", {0.3f, 0.4f}}},
+    };
+    status = client_->Upsert(milvus::UpsertRequest()
+                                 .WithCollectionName(name)
+                                 .WithRowsData(std::move(stale))
+                                 .WithWriteCondition(condition),
+                             upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+    // the stale write is skipped, so nothing is committed for it
+    EXPECT_EQ(upsert_resp.Results().UpsertCount(), 0);
+    EXPECT_TRUE(upsert_resp.Results().SuccIndex().empty());
+
+    // the version-guarded row must retain the highest committed version (5)
+    milvus::QueryResponse query_resp;
+    status = client_->Query(milvus::QueryRequest()
+                                .WithCollectionName(name)
+                                .WithFilter("id == 1")
+                                .AddOutputField("id")
+                                .AddOutputField("version")
+                                .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG),
+                            query_resp);
+    milvus::test::ExpectStatusOK(status);
+    ASSERT_EQ(query_resp.Results().GetRowCount(), 1);
+    milvus::EntityRow row;
+    status = query_resp.Results().OutputRow(0, row);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(row["id"], 1);
+    EXPECT_EQ(row["version"], 5);
+
+    // equality boundary: GT skips an incoming version equal to the stored version (5)
+    milvus::WriteCondition gt_condition("version", milvus::WriteCondition::Op::GT);
+    milvus::EntityRows equal_gt{
+        nlohmann::json{{"id", 1}, {"version", 5}, {"vector", {0.6f, 0.7f}}},
+    };
+    status = client_->Upsert(milvus::UpsertRequest()
+                                 .WithCollectionName(name)
+                                 .WithRowsData(std::move(equal_gt))
+                                 .WithWriteCondition(gt_condition),
+                             upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(upsert_resp.Results().UpsertCount(), 0);
+
+    // equality boundary: GTE commits an incoming version equal to the stored version (5)
+    milvus::EntityRows equal_gte{
+        nlohmann::json{{"id", 1}, {"version", 5}, {"vector", {0.6f, 0.7f}}},
+    };
+    status = client_->Upsert(milvus::UpsertRequest()
+                                 .WithCollectionName(name)
+                                 .WithRowsData(std::move(equal_gte))
+                                 .WithWriteCondition(condition),
+                             upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(upsert_resp.Results().UpsertCount(), 1);
+
+    // on_missing=skip: a missing row becomes a successful no-op
+    milvus::WriteCondition skip_condition("version", milvus::WriteCondition::Op::GTE);
+    skip_condition.WithOnMissing(milvus::WriteCondition::MissingRowPolicy::SKIP_IF_MISSING);
+    milvus::EntityRows missing_skip{
+        nlohmann::json{{"id", 99}, {"version", 1}, {"vector", {0.9f, 0.8f}}},
+    };
+    status = client_->Upsert(milvus::UpsertRequest()
+                                 .WithCollectionName(name)
+                                 .WithRowsData(std::move(missing_skip))
+                                 .WithWriteCondition(skip_condition),
+                             upsert_resp);
+    milvus::test::ExpectStatusOK(status);
+    EXPECT_EQ(upsert_resp.Results().UpsertCount(), 0);
+}
+
 TEST_F(MilvusServerTestDml, ListPersistentSegments) {
     milvus::EntityRows rows_data;
     rows_data.push_back(nlohmann::json{

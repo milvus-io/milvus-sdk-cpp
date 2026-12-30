@@ -174,6 +174,32 @@ FieldPartialUpdateOpTypeCast(FieldPartialUpdateOp::OpType type) {
     }
 }
 
+proto::milvus::WriteCondition::Op
+WriteConditionOpCast(WriteCondition::Op op) {
+    switch (op) {
+        case WriteCondition::Op::GT:
+            return proto::milvus::WriteCondition::GT;
+        case WriteCondition::Op::GTE:
+            return proto::milvus::WriteCondition::GTE;
+        default:
+            return static_cast<proto::milvus::WriteCondition::Op>(static_cast<int>(op));
+    }
+}
+
+proto::milvus::WriteCondition::MissingRowPolicy
+WriteConditionMissingRowPolicyCast(WriteCondition::MissingRowPolicy on_missing) {
+    switch (on_missing) {
+        case WriteCondition::MissingRowPolicy::INSERT_IF_MISSING:
+            return proto::milvus::WriteCondition::INSERT_IF_MISSING;
+        case WriteCondition::MissingRowPolicy::SKIP_IF_MISSING:
+            return proto::milvus::WriteCondition::SKIP_IF_MISSING;
+        case WriteCondition::MissingRowPolicy::ERROR_IF_MISSING:
+            return proto::milvus::WriteCondition::ERROR_IF_MISSING;
+        default:
+            return static_cast<proto::milvus::WriteCondition::MissingRowPolicy>(static_cast<int>(on_missing));
+    }
+}
+
 MetricType
 MetricTypeCast(const std::string& type) {
     if (type == "L2") {

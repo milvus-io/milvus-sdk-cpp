@@ -101,6 +101,25 @@ TEST_F(UpsertRequestTest, GettersAndSetters) {
     EXPECT_TRUE(req.PartialUpdate());
 }
 
+TEST_F(UpsertRequestTest, WriteCondition) {
+    milvus::UpsertRequest req;
+
+    // WriteCondition implies partial update
+    milvus::WriteCondition condition("version", milvus::WriteCondition::Op::GTE);
+    condition.WithOnMissing(milvus::WriteCondition::MissingRowPolicy::SKIP_IF_MISSING);
+    req.WithWriteCondition(condition);
+    EXPECT_TRUE(req.HasWriteCondition());
+    EXPECT_TRUE(req.PartialUpdate());
+    EXPECT_EQ(req.GetWriteCondition().Field(), "version");
+    EXPECT_EQ(req.GetWriteCondition().GetOp(), milvus::WriteCondition::Op::GTE);
+    EXPECT_EQ(req.GetWriteCondition().OnMissing(), milvus::WriteCondition::MissingRowPolicy::SKIP_IF_MISSING);
+
+    // Clear by default state in a fresh request
+    milvus::UpsertRequest req2;
+    EXPECT_FALSE(req2.HasWriteCondition());
+    EXPECT_FALSE(req2.PartialUpdate());
+}
+
 class DeleteRequestTest : public ::testing::Test {};
 
 TEST_F(DeleteRequestTest, GettersAndSetters) {

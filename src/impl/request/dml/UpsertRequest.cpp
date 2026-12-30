@@ -81,7 +81,7 @@ UpsertRequest::PartialUpdate() const {
             return true;
         }
     }
-    return partial_update_;
+    return partial_update_ || has_write_condition_;
 }
 
 void
@@ -115,6 +115,28 @@ UpsertRequest&
 UpsertRequest::AddFieldOp(FieldPartialUpdateOp field_op) {
     field_ops_.emplace_back(std::move(field_op));
     return *this;
+}
+
+const WriteCondition&
+UpsertRequest::GetWriteCondition() const {
+    return write_condition_;
+}
+
+void
+UpsertRequest::SetWriteCondition(const WriteCondition& write_condition) {
+    write_condition_ = write_condition;
+    has_write_condition_ = true;
+}
+
+UpsertRequest&
+UpsertRequest::WithWriteCondition(const WriteCondition& write_condition) {
+    SetWriteCondition(write_condition);
+    return *this;
+}
+
+bool
+UpsertRequest::HasWriteCondition() const {
+    return has_write_condition_;
 }
 
 }  // namespace milvus

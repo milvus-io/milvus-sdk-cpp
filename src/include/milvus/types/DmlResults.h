@@ -25,7 +25,7 @@
 namespace milvus {
 
 /**
- * @brief Result returned by MilvusClient::Insert() and MilvusClient::Delete().
+ * @brief Result returned by MilvusClient::Insert(), MilvusClient::Upsert() and MilvusClient::Delete().
  */
 class MILVUS_SDK_API DmlResults {
  public:
@@ -107,6 +107,20 @@ class MILVUS_SDK_API DmlResults {
     SetUpsertCount(uint64_t count);
 
     /**
+     * @brief The indexes of the request rows that were committed, in request order.
+     * @return the success indexes. Empty when the server does not report them.
+     */
+    const std::vector<uint32_t>&
+    SuccIndex() const;
+
+    /**
+     * @brief Set the indexes of the request rows that were committed.
+     * @param [in] succ_index the success indexes.
+     */
+    void
+    SetSuccIndex(std::vector<uint32_t> succ_index);
+
+    /**
      * @brief The operation cost in VCU reported by the server, -1 when unavailable.
      * @return the cost.
      */
@@ -126,6 +140,7 @@ class MILVUS_SDK_API DmlResults {
     uint64_t insert_cnt_{0};
     uint64_t delete_cnt_{0};
     uint64_t upsert_cnt_{0};
+    std::vector<uint32_t> succ_index_{};
     int64_t cost_{-1};
 };
 
