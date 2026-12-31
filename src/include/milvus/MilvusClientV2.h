@@ -71,6 +71,7 @@
 #include "request/dml/DeleteRequest.h"
 #include "request/dml/InsertRequest.h"
 #include "request/dml/UpsertRequest.h"
+#include "request/dql/ExecuteDqlRequest.h"
 #include "request/dql/GetRequest.h"
 #include "request/dql/GrepRequest.h"
 #include "request/dql/HybridSearchRequest.h"
@@ -161,6 +162,7 @@
 #include "response/database/DescribeDatabaseResponse.h"
 #include "response/database/ListDatabasesResponse.h"
 #include "response/dml/DmlResponse.h"
+#include "response/dql/ExecuteDqlResponse.h"
 #include "response/dql/QueryResponse.h"
 #include "response/dql/SearchResponse.h"
 #include "response/index/DescribeIndexResponse.h"
@@ -931,6 +933,19 @@ class MILVUS_SDK_API MilvusClientV2 {
      */
     virtual Status
     HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response) = 0;
+
+    /**
+     * @brief Execute an ordered batch of independent read-only search requests in a single RPC.
+     *
+     * Each item may target a different database and collection. The results are returned in
+     * the same order as the input requests.
+     *
+     * @param [in] request input parameters
+     * @param [out] response output results
+     * @return Status operation successfully or not
+     */
+    virtual Status
+    ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) = 0;
 
     /**
      * @brief Query with a set of criteria, and results in a list of records that match the query exactly.

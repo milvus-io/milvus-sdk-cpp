@@ -215,6 +215,9 @@ class MilvusMockedService : public ::milvus::proto::milvus::MilvusService::Servi
     MOCK_METHOD3(Query, ::grpc::Status(::grpc::ServerContext*, const ::milvus::proto::milvus::QueryRequest*,
                                        ::milvus::proto::milvus::QueryResults*));
 
+    MOCK_METHOD3(ExecuteDQL, ::grpc::Status(::grpc::ServerContext*, const ::milvus::proto::milvus::ExecuteDQLRequest*,
+                                            ::milvus::proto::milvus::ExecuteDQLResponse*));
+
     MOCK_METHOD3(RunAnalyzer, ::grpc::Status(::grpc::ServerContext*, const ::milvus::proto::milvus::RunAnalyzerRequest*,
                                              ::milvus::proto::milvus::RunAnalyzerResponse*));
 

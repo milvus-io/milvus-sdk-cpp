@@ -1446,8 +1446,9 @@ void
 ClientTelemetryManager::RecordOperation(const std::string& operation, const std::string& collection,
                                         std::chrono::steady_clock::time_point started, bool success,
                                         const std::string& error_message, const std::string& request_id) {
-    static const std::unordered_set<std::string> operations = {"Insert",       "Delete", "Upsert",     "Search",
-                                                               "HybridSearch", "Query",  "RunAnalyzer", "Grep"};
+    static const std::unordered_set<std::string> operations = {"Insert",       "Delete", "Upsert",      "Search",
+                                                               "HybridSearch", "Query",  "RunAnalyzer", "Grep",
+                                                               "ExecuteDql"};
     if (operations.count(operation) == 0) {
         return;
     }

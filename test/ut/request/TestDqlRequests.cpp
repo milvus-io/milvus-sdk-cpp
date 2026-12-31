@@ -1409,3 +1409,60 @@ TEST_F(GrepRequestTest, ValidateRejectsBlankAndReservedFields) {
     EXPECT_FALSE(status.IsOk());
     EXPECT_NE(status.Message().find("reserved name: _original_idx"), std::string::npos);
 }
+
+class ExecuteDqlRequestTest : public ::testing::Test {};
+
+TEST_F(ExecuteDqlRequestTest, GettersAndSetters) {
+    milvus::ExecuteDqlRequest req;
+    EXPECT_TRUE(req.Requests().empty());
+    EXPECT_EQ(req.MaxConcurrency(), 0);
+    EXPECT_FALSE(req.HasTimeoutMs());
+    EXPECT_EQ(req.TimeoutMs(), 0);
+
+    milvus::SearchRequest search;
+    search.WithCollectionName("foo").WithLimit(1).WithFilter("id > 0");
+    req.WithMaxConcurrency(4).WithTimeoutMs(2000).AddRequest(search);
+
+    EXPECT_EQ(req.MaxConcurrency(), 4);
+    EXPECT_TRUE(req.HasTimeoutMs());
+    EXPECT_EQ(req.TimeoutMs(), 2000);
+    ASSERT_EQ(req.Requests().size(), 1u);
+    EXPECT_EQ(req.Requests()[0].CollectionName(), "foo");
+
+    milvus::ExecuteDqlRequest req2;
+    req2.WithRequests({search, search});
+    ASSERT_EQ(req2.Requests().size(), 2u);
+}
+
+TEST_F(ExecuteDqlRequestTest, ValidateRejectsEmptyBatch) {
+    milvus::ExecuteDqlRequest req;
+    auto status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+}
+
+TEST_F(ExecuteDqlRequestTest, ValidateRejectsNegativeTimeout) {
+    milvus::ExecuteDqlRequest req;
+    req.WithTimeoutMs(-1);
+    auto status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+}
+
+TEST_F(ExecuteDqlRequestTest, ValidatePrefixesItemIndexOnFailure) {
+    milvus::SearchRequest valid;
+    valid.WithCollectionName("foo").WithAnnsField("anns_dummy").WithFilter("id > 0").WithLimit(1);
+    valid.AddFloatVector(std::vector<float>{0.1f, 0.2f, 0.3f, 0.4f});
+
+    milvus::SearchRequest invalid;
+    invalid.WithCollectionName("foo");  // no target vector assigned
+
+    milvus::ExecuteDqlRequest req;
+    req.AddRequest(valid);
+    req.AddRequest(invalid);
+
+    auto status = req.Validate();
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("item 1:"), std::string::npos);
+}

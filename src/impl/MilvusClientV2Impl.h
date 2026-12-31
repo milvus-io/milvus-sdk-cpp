@@ -237,6 +237,9 @@ class MilvusClientV2Impl : public MilvusClientV2, public std::enable_shared_from
     HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response) final;
 
     Status
+    ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) final;
+
+    Status
     Query(const QueryRequest& request, QueryResponse& response) final;
 
     Status
@@ -483,6 +486,9 @@ class MilvusClientV2Impl : public MilvusClientV2, public std::enable_shared_from
 
     Status
     hybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response, const std::string& cluster_id);
+
+    Status
+    executeDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response, const std::string& cluster_id);
 
     Status
     query(const std::string& endpoint, const std::string& database_name, const QueryRequest& request,

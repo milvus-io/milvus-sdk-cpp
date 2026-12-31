@@ -47,6 +47,7 @@ Recommended examples for MilvusClientV2:
 - `./cmake_build/examples/v2/sdk_default_value_v2`: example to show the usage of default value.
 - `./cmake_build/examples/v2/sdk_dml_v2`: example to show the usage of dml interfaces, including insert, upsert, partial update, conditional upsert with a version column via UpsertRequest::WithWriteCondition(), query and delete.
 - `./cmake_build/examples/v2/sdk_dynamic_field_v2`: example to show the usage of dynamic fields.
+- `./cmake_build/examples/v2/sdk_execute_dql_v2`: example to show the usage of ExecuteDql() batch search in a single RPC.
 - `./cmake_build/examples/v2/sdk_external_table_v2`: example to show the usage of external collection refresh interfaces.
 - `./cmake_build/examples/v2/sdk_filter_template_v2`: example to show the usage of filter template.
 - `./cmake_build/examples/v2/sdk_function_chain_v2`: example to show the usage of function chain for search.

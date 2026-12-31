@@ -310,6 +310,10 @@ class MilvusConnection {
           const GrpcContextOptions& options);
 
     Status
+    ExecuteDQL(const proto::milvus::ExecuteDQLRequest& request, proto::milvus::ExecuteDQLResponse& response,
+               const GrpcContextOptions& options);
+
+    Status
     RunAnalyzer(const proto::milvus::RunAnalyzerRequest& request, proto::milvus::RunAnalyzerResponse& response,
                 const GrpcContextOptions& options);
 

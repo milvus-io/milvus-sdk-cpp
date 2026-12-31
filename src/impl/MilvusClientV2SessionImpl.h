@@ -43,6 +43,9 @@ class MilvusClientV2SessionImpl final : public MilvusClientV2Session {
     HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response) final;
 
     Status
+    ExecuteDql(const ExecuteDqlRequest& request, ExecuteDqlResponse& response) final;
+
+    Status
     Query(const QueryRequest& request, QueryResponse& response) final;
 
     Status

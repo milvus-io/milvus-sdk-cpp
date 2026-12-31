@@ -80,3 +80,32 @@ TEST_F(SearchResponseTest, SetterAndGetter) {
     ASSERT_EQ(resp.AggregationBuckets().at(0).size(), 1);
     EXPECT_EQ(resp.AggregationBuckets().at(0).at(0).count, 7);
 }
+
+class ExecuteDqlResponseTest : public ::testing::Test {};
+
+TEST_F(ExecuteDqlResponseTest, DqlResultSetterAndGetter) {
+    milvus::DqlResult item;
+    EXPECT_FALSE(item.Ok());
+    EXPECT_FALSE(item.HasSearch());
+    EXPECT_FALSE(item.HasAggregationBuckets());
+
+    milvus::SearchResults results;
+    item.SetSearch(std::move(results));
+    EXPECT_TRUE(item.HasSearch());
+    EXPECT_TRUE(item.Ok());
+
+    milvus::AggregationBucket bucket;
+    bucket.count = 3;
+    bucket.key.push_back({1, "tag", "a"});
+    milvus::AggregationBuckets aggregation_buckets{{bucket}};
+    item.SetAggregationBuckets(std::move(aggregation_buckets));
+    EXPECT_TRUE(item.HasAggregationBuckets());
+    ASSERT_EQ(item.AggregationBuckets().size(), 1);
+    ASSERT_EQ(item.AggregationBuckets().at(0).size(), 1);
+    EXPECT_EQ(item.AggregationBuckets().at(0).at(0).count, 3);
+
+    milvus::Status failed{milvus::StatusCode::SERVER_FAILED, "boom", 0, 1100, 1100};
+    item.SetStatus(failed);
+    EXPECT_FALSE(item.Ok());
+    EXPECT_EQ(item.GetStatus().ServerCode(), 1100);
+}
