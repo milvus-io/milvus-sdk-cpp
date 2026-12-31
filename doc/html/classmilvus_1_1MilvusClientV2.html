@@ -302,6 +302,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af7a057a1394d76c0478e524a6d166a2c"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#af7a057a1394d76c0478e524a6d166a2c">Query</a> (const <a class="el" href="classmilvus_1_1QueryRequest.html">QueryRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;response)=0</td></tr>
 <tr class="memdesc:af7a057a1394d76c0478e524a6d166a2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query with a set of criteria, and results in a list of records that match the query exactly.  <a href="classmilvus_1_1MilvusClientV2.html#af7a057a1394d76c0478e524a6d166a2c">More...</a><br /></td></tr>
 <tr class="separator:af7a057a1394d76c0478e524a6d166a2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad389f8f0f73105bdce2e04fd8f7cb525"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ad389f8f0f73105bdce2e04fd8f7cb525">Grep</a> (const <a class="el" href="classmilvus_1_1GrepRequest.html">GrepRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:ad389f8f0f73105bdce2e04fd8f7cb525"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match a VarChar/Text field using a QueryScan grep chain.  <a href="classmilvus_1_1MilvusClientV2.html#ad389f8f0f73105bdce2e04fd8f7cb525">More...</a><br /></td></tr>
+<tr class="separator:ad389f8f0f73105bdce2e04fd8f7cb525"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8582f62e66bad191c1a29803f38c5c05"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a8582f62e66bad191c1a29803f38c5c05">Get</a> (const <a class="el" href="classmilvus_1_1GetRequest.html">GetRequest</a> &amp;request, <a class="el" href="classmilvus_1_1QueryResponse.html">GetResponse</a> &amp;response)=0</td></tr>
 <tr class="memdesc:a8582f62e66bad191c1a29803f38c5c05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query with primary keys, and results in a list of records.  <a href="classmilvus_1_1MilvusClientV2.html#a8582f62e66bad191c1a29803f38c5c05">More...</a><br /></td></tr>
 <tr class="separator:a8582f62e66bad191c1a29803f38c5c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -356,6 +359,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6da972ed183e20df0be8608755b97e54"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a6da972ed183e20df0be8608755b97e54">GetCompactionPlans</a> (const <a class="el" href="classmilvus_1_1GetCompactionRequest.html">GetCompactionPlansRequest</a> &amp;request, <a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html">GetCompactionPlansResponse</a> &amp;response)=0</td></tr>
 <tr class="memdesc:a6da972ed183e20df0be8608755b97e54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get plans of a compaction action.  <a href="classmilvus_1_1MilvusClientV2.html#a6da972ed183e20df0be8608755b97e54">More...</a><br /></td></tr>
 <tr class="separator:a6da972ed183e20df0be8608755b97e54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b8224fc6472ebb03f22f4550d79858a"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a7b8224fc6472ebb03f22f4550d79858a">ListCompactionTasks</a> (const <a class="el" href="classmilvus_1_1ListCompactionTasksRequest.html">ListCompactionTasksRequest</a> &amp;request, <a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html">GetCompactionPlansResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:a7b8224fc6472ebb03f22f4550d79858a"><td class="mdescLeft">&#160;</td><td class="mdescRight">List all compaction tasks still retained for a collection.  <a href="classmilvus_1_1MilvusClientV2.html#a7b8224fc6472ebb03f22f4550d79858a">More...</a><br /></td></tr>
+<tr class="separator:a7b8224fc6472ebb03f22f4550d79858a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae618aaccbc5fadb38c8537df67009cb0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ae618aaccbc5fadb38c8537df67009cb0">ListRunningRequests</a> (const <a class="el" href="classmilvus_1_1ListRunningRequestsRequest.html">ListRunningRequestsRequest</a> &amp;request, <a class="el" href="classmilvus_1_1ListRunningRequestsResponse.html">ListRunningRequestsResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:ae618aaccbc5fadb38c8537df67009cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">List the Search, HybridSearch and Query requests running on every proxy.  <a href="classmilvus_1_1MilvusClientV2.html#ae618aaccbc5fadb38c8537df67009cb0">More...</a><br /></td></tr>
+<tr class="separator:ae618aaccbc5fadb38c8537df67009cb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70941c3c14156669ea40902513f40b32"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a70941c3c14156669ea40902513f40b32">CancelRequests</a> (const <a class="el" href="classmilvus_1_1CancelRequestsRequest.html">CancelRequestsRequest</a> &amp;request, <a class="el" href="classmilvus_1_1CancelRequestsResponse.html">CancelRequestsResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:a70941c3c14156669ea40902513f40b32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel running requests by the ids returned by <a class="el" href="classmilvus_1_1MilvusClientV2.html#ae618aaccbc5fadb38c8537df67009cb0" title="List the Search, HybridSearch and Query requests running on every proxy.">ListRunningRequests()</a>.  <a href="classmilvus_1_1MilvusClientV2.html#a70941c3c14156669ea40902513f40b32">More...</a><br /></td></tr>
+<tr class="separator:a70941c3c14156669ea40902513f40b32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4e1c3fb3131484a903bcdb0cefd3db6"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ad4e1c3fb3131484a903bcdb0cefd3db6">CreateSnapshot</a> (const <a class="el" href="classmilvus_1_1CreateSnapshotRequest.html">CreateSnapshotRequest</a> &amp;request)=0</td></tr>
 <tr class="memdesc:ad4e1c3fb3131484a903bcdb0cefd3db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a snapshot for a collection.  <a href="classmilvus_1_1MilvusClientV2.html#ad4e1c3fb3131484a903bcdb0cefd3db6">More...</a><br /></td></tr>
 <tr class="separator:ad4e1c3fb3131484a903bcdb0cefd3db6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -482,6 +494,30 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac79f95063afdb52f053cc8bbee736fff"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ac79f95063afdb52f053cc8bbee736fff">RemovePrivilegesFromGroup</a> (const <a class="el" href="classmilvus_1_1PrivilegesOfGroupRequest.html">RemovePrivilegesFromGroupRequest</a> &amp;request)=0</td></tr>
 <tr class="memdesc:ac79f95063afdb52f053cc8bbee736fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove privileges from a privilege group.  <a href="classmilvus_1_1MilvusClientV2.html#ac79f95063afdb52f053cc8bbee736fff">More...</a><br /></td></tr>
 <tr class="separator:ac79f95063afdb52f053cc8bbee736fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8fee362c64db4fd50528c8b35609d43"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#af8fee362c64db4fd50528c8b35609d43">CreateRowPolicy</a> (const <a class="el" href="classmilvus_1_1RowPolicyRequest.html">CreateRowPolicyRequest</a> &amp;request)=0</td></tr>
+<tr class="memdesc:af8fee362c64db4fd50528c8b35609d43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a row policy for a collection.  <a href="classmilvus_1_1MilvusClientV2.html#af8fee362c64db4fd50528c8b35609d43">More...</a><br /></td></tr>
+<tr class="separator:af8fee362c64db4fd50528c8b35609d43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4f298d0465c3906ee704964c7736b6d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ac4f298d0465c3906ee704964c7736b6d">UpdateRowPolicy</a> (const <a class="el" href="classmilvus_1_1RowPolicyRequest.html">UpdateRowPolicyRequest</a> &amp;request)=0</td></tr>
+<tr class="memdesc:ac4f298d0465c3906ee704964c7736b6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the named row policy definition, preserving its server-side identity.  <a href="classmilvus_1_1MilvusClientV2.html#ac4f298d0465c3906ee704964c7736b6d">More...</a><br /></td></tr>
+<tr class="separator:ac4f298d0465c3906ee704964c7736b6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37f9a9b3469d428fa88fc555d4b6566b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a37f9a9b3469d428fa88fc555d4b6566b">DropRowPolicy</a> (const <a class="el" href="classmilvus_1_1DropRowPolicyRequest.html">DropRowPolicyRequest</a> &amp;request)=0</td></tr>
+<tr class="memdesc:a37f9a9b3469d428fa88fc555d4b6566b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a row policy by name.  <a href="classmilvus_1_1MilvusClientV2.html#a37f9a9b3469d428fa88fc555d4b6566b">More...</a><br /></td></tr>
+<tr class="separator:a37f9a9b3469d428fa88fc555d4b6566b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a370bfad5ef5d960d848a48ac44cb394f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a370bfad5ef5d960d848a48ac44cb394f">ListRowPolicies</a> (const <a class="el" href="classmilvus_1_1ListRowPoliciesRequest.html">ListRowPoliciesRequest</a> &amp;request, <a class="el" href="classmilvus_1_1ListRowPoliciesResponse.html">ListRowPoliciesResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:a370bfad5ef5d960d848a48ac44cb394f"><td class="mdescLeft">&#160;</td><td class="mdescRight">List the row policies of a collection.  <a href="classmilvus_1_1MilvusClientV2.html#a370bfad5ef5d960d848a48ac44cb394f">More...</a><br /></td></tr>
+<tr class="separator:a370bfad5ef5d960d848a48ac44cb394f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad267b0cbc808b813a562785c666aaaf9"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ad267b0cbc808b813a562785c666aaaf9">SetRLSPrincipalTags</a> (const <a class="el" href="classmilvus_1_1SetRLSPrincipalTagsRequest.html">SetRLSPrincipalTagsRequest</a> &amp;request)=0</td></tr>
+<tr class="memdesc:ad267b0cbc808b813a562785c666aaaf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Incrementally upsert a non-empty mapping of principal tags for one collection.  <a href="classmilvus_1_1MilvusClientV2.html#ad267b0cbc808b813a562785c666aaaf9">More...</a><br /></td></tr>
+<tr class="separator:ad267b0cbc808b813a562785c666aaaf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac02c492e8d2872a5b852b8bde465e38e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ac02c492e8d2872a5b852b8bde465e38e">GetRLSPrincipalTags</a> (const <a class="el" href="classmilvus_1_1GetRLSPrincipalTagsRequest.html">GetRLSPrincipalTagsRequest</a> &amp;request, <a class="el" href="classmilvus_1_1GetRLSPrincipalTagsResponse.html">GetRLSPrincipalTagsResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:ac02c492e8d2872a5b852b8bde465e38e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the stored tags of one principal for a collection.  <a href="classmilvus_1_1MilvusClientV2.html#ac02c492e8d2872a5b852b8bde465e38e">More...</a><br /></td></tr>
+<tr class="separator:ac02c492e8d2872a5b852b8bde465e38e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a030ce0244efbdee03b2b5b5498230c28"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#a030ce0244efbdee03b2b5b5498230c28">ListRLSPrincipals</a> (const <a class="el" href="classmilvus_1_1ListRLSPrincipalsRequest.html">ListRLSPrincipalsRequest</a> &amp;request, <a class="el" href="classmilvus_1_1ListRLSPrincipalsResponse.html">ListRLSPrincipalsResponse</a> &amp;response)=0</td></tr>
+<tr class="memdesc:a030ce0244efbdee03b2b5b5498230c28"><td class="mdescLeft">&#160;</td><td class="mdescRight">List principal names that have stored tags in the collection.  <a href="classmilvus_1_1MilvusClientV2.html#a030ce0244efbdee03b2b5b5498230c28">More...</a><br /></td></tr>
+<tr class="separator:a030ce0244efbdee03b2b5b5498230c28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9254d5eef951e94f5abe0ba2076a034"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ae9254d5eef951e94f5abe0ba2076a034">DeleteRLSPrincipalTags</a> (const <a class="el" href="classmilvus_1_1DeleteRLSPrincipalTagsRequest.html">DeleteRLSPrincipalTagsRequest</a> &amp;request)=0</td></tr>
+<tr class="memdesc:ae9254d5eef951e94f5abe0ba2076a034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete selected tag keys of a principal, or all tags when no tag key is given.  <a href="classmilvus_1_1MilvusClientV2.html#ae9254d5eef951e94f5abe0ba2076a034">More...</a><br /></td></tr>
+<tr class="separator:ae9254d5eef951e94f5abe0ba2076a034"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5a13282622d67755bb3e1d828aa9f54"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1MilvusClientV2.html#ab5a13282622d67755bb3e1d828aa9f54">Session</a> (const std::string &amp;cluster_id, MilvusClientV2SessionPtr &amp;session)=0</td></tr>
 <tr class="memdesc:ab5a13282622d67755bb3e1d828aa9f54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a cluster-scoped session exposing DQL interfaces only.  <a href="classmilvus_1_1MilvusClientV2.html#ab5a13282622d67755bb3e1d828aa9f54">More...</a><br /></td></tr>
 <tr class="separator:ab5a13282622d67755bb3e1d828aa9f54"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -529,7 +565,7 @@ Static Public Member Functions</h2></td></tr>
 <div class="line">search.<a class="code" href="classmilvus_1_1DQLRequestBase.html#a8a8b48090a78688159b46e49e902a626">WithCollectionName</a>(<span class="stringliteral">&quot;demo&quot;</span>).<a class="code" href="classmilvus_1_1SearchRequest.html#a3ff85bbfd7e2470aa9df758e31ee161b">WithLimit</a>(3).<a class="code" href="classmilvus_1_1DQLRequestBase.html#a3ba13f2b21094a990eebd48c7ced1c6e">WithOutputFields</a>({<span class="stringliteral">&quot;id&quot;</span>});</div>
 <div class="line">search.<a class="code" href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">AddFloatVector</a>(std::vector&lt;float&gt;{0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f});</div>
 <div class="line"><span class="keyword">auto</span> status = client-&gt;Search(search, search_resp);</div>
-<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00037">ConnectParam.h:37</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00040">ConnectParam.h:40</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1CreateSimpleCollectionRequest_html"><div class="ttname"><a href="classmilvus_1_1CreateSimpleCollectionRequest.html">milvus::CreateSimpleCollectionRequest</a></div><div class="ttdoc">Used by MilvusClientV2::CreateCollection() to create a simple collection.</div><div class="ttdef"><b>Definition:</b> <a href="CreateSimpleCollectionRequest_8h_source.html#l00042">CreateSimpleCollectionRequest.h:42</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1DMLRequestBase_html_ad3dd990e5bf7233ce3d98ece23d31471"><div class="ttname"><a href="classmilvus_1_1DMLRequestBase.html#ad3dd990e5bf7233ce3d98ece23d31471">milvus::DMLRequestBase::WithCollectionName</a></div><div class="ttdeci">T &amp; WithCollectionName(const std::string &amp;collection_name)</div><div class="ttdoc">Set name of the collection.</div><div class="ttdef"><b>Definition:</b> <a href="DMLRequestBase_8h_source.html#l00086">DMLRequestBase.h:86</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1DQLRequestBase_html_a3ba13f2b21094a990eebd48c7ced1c6e"><div class="ttname"><a href="classmilvus_1_1DQLRequestBase.html#a3ba13f2b21094a990eebd48c7ced1c6e">milvus::DQLRequestBase::WithOutputFields</a></div><div class="ttdeci">T &amp; WithOutputFields(std::set&lt; std::string &gt; &amp;&amp;output_field_names)</div><div class="ttdoc">Set the output field names.</div><div class="ttdef"><b>Definition:</b> <a href="DQLRequestBase_8h_source.html#l00157">DQLRequestBase.h:157</a></div></div>
@@ -538,13 +574,13 @@ Static Public Member Functions</h2></td></tr>
 <div class="ttc" id="aclassmilvus_1_1InsertRequest_html"><div class="ttname"><a href="classmilvus_1_1InsertRequest.html">milvus::InsertRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Insert()</div><div class="ttdef"><b>Definition:</b> <a href="InsertRequest_8h_source.html#l00042">InsertRequest.h:42</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1InsertRequest_html_a621f31648114d13b1ffc3609b5187638"><div class="ttname"><a href="classmilvus_1_1InsertRequest.html#a621f31648114d13b1ffc3609b5187638">milvus::InsertRequest::AddRowData</a></div><div class="ttdeci">InsertRequest &amp; AddRowData(EntityRow &amp;&amp;row_data)</div><div class="ttdoc">Add an entity row with the fluent interface.</div></div>
 <div class="ttc" id="aclassmilvus_1_1MilvusClientV2_html_aba4ca1ff90eaddf9ee5b98336dd5b2fa"><div class="ttname"><a href="classmilvus_1_1MilvusClientV2.html#aba4ca1ff90eaddf9ee5b98336dd5b2fa">milvus::MilvusClientV2::Create</a></div><div class="ttdeci">static std::shared_ptr&lt; MilvusClientV2 &gt; Create()</div><div class="ttdoc">Create a MilvusClientV2 instance.</div></div>
-<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00475">SearchRequestBase.h:475</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00491">SearchRequestBase.h:491</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html">milvus::SearchRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequest_8h_source.html#l00047">SearchRequest.h:48</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html_a3ff85bbfd7e2470aa9df758e31ee161b"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html#a3ff85bbfd7e2470aa9df758e31ee161b">milvus::SearchRequest::WithLimit</a></div><div class="ttdeci">SearchRequest &amp; WithLimit(int64_t limit)</div><div class="ttdoc">Set search limit(topk).</div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchResponse_html"><div class="ttname"><a href="classmilvus_1_1SearchResponse.html">milvus::SearchResponse</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchResponse_8h_source.html#l00030">SearchResponse.h:30</a></div></div>
 </div><!-- fragment --> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MilvusClientV2_8h_source.html#l00239">239</a> of file <a class="el" href="MilvusClientV2_8h_source.html">MilvusClientV2.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MilvusClientV2_8h_source.html#l00263">263</a> of file <a class="el" href="MilvusClientV2_8h_source.html">MilvusClientV2.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ac5d8736fbad0a361fe4f6630c3395cda"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac5d8736fbad0a361fe4f6630c3395cda">&#9670;&nbsp;</a></span>AddCollectionField()</h2>
@@ -606,7 +642,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Add a function to an existing collection. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000008">Deprecated:</a></b></dt><dd>Use <a class="el" href="classmilvus_1_1MilvusClientV2.html#a8cb214ab330489e86671bae59082a1f4" title="Add a BM25 sparse-vector or MinHash binary-vector function-backed field to an existing collection.">AddFunctionField()</a> to add the function together with a new output field and bound index.</dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000013">Deprecated:</a></b></dt><dd>Use <a class="el" href="classmilvus_1_1MilvusClientV2.html#a8cb214ab330489e86671bae59082a1f4" title="Add a BM25 sparse-vector or MinHash binary-vector function-backed field to an existing collection.">AddFunctionField()</a> to add the function together with a new output field and bound index.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -1042,6 +1078,53 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Describe multiple collections. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="a70941c3c14156669ea40902513f40b32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70941c3c14156669ea40902513f40b32">&#9670;&nbsp;</a></span>CancelRequests()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::CancelRequests </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1CancelRequestsRequest.html">CancelRequestsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1CancelRequestsResponse.html">CancelRequestsResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel running requests by the ids returned by <a class="el" href="classmilvus_1_1MilvusClientV2.html#ae618aaccbc5fadb38c8537df67009cb0" title="List the Search, HybridSearch and Query requests running on every proxy.">ListRunningRequests()</a>. </p>
+<p>An empty request id list is rejected with an invalid-argument status. Every requested id is in exactly one of Canceled(), NotFound() and Undetermined() in the response.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -1535,6 +1618,42 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="af8fee362c64db4fd50528c8b35609d43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8fee362c64db4fd50528c8b35609d43">&#9670;&nbsp;</a></span>CreateRowPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::CreateRowPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1RowPolicyRequest.html">CreateRowPolicyRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create a row policy for a collection. </p>
+<p>Creating an existing policy name is an error.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
 <a id="ad4e1c3fb3131484a903bcdb0cefd3db6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad4e1c3fb3131484a903bcdb0cefd3db6">&#9670;&nbsp;</a></span>CreateSnapshot()</h2>
 
@@ -1681,6 +1800,41 @@ Static Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="ae9254d5eef951e94f5abe0ba2076a034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9254d5eef951e94f5abe0ba2076a034">&#9670;&nbsp;</a></span>DeleteRLSPrincipalTags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::DeleteRLSPrincipalTags </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1DeleteRLSPrincipalTagsRequest.html">DeleteRLSPrincipalTagsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delete selected tag keys of a principal, or all tags when no tag key is given. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
   </table>
   </dd>
 </dl>
@@ -2300,7 +2454,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Drop a function of an existing collection. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000009">Deprecated:</a></b></dt><dd>Use <a class="el" href="classmilvus_1_1MilvusClientV2.html#afd74e4f91324b2c6e3b71e7c21d23e15" title="Drop a function from an existing collection together with its generated output fields.">DropFunctionField()</a> to drop the function together with its output field and bound index.</dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000014">Deprecated:</a></b></dt><dd>Use <a class="el" href="classmilvus_1_1MilvusClientV2.html#afd74e4f91324b2c6e3b71e7c21d23e15" title="Drop a function from an existing collection together with its generated output fields.">DropFunctionField()</a> to drop the function together with its output field and bound index.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -2652,6 +2806,42 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Drop a role. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="a37f9a9b3469d428fa88fc555d4b6566b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37f9a9b3469d428fa88fc555d4b6566b">&#9670;&nbsp;</a></span>DropRowPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::DropRowPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1DropRowPolicyRequest.html">DropRowPolicyRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Drop a row policy by name. </p>
+<p>Dropping a missing policy succeeds.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -3369,6 +3559,52 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ac02c492e8d2872a5b852b8bde465e38e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac02c492e8d2872a5b852b8bde465e38e">&#9670;&nbsp;</a></span>GetRLSPrincipalTags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::GetRLSPrincipalTags </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1GetRLSPrincipalTagsRequest.html">GetRLSPrincipalTagsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1GetRLSPrincipalTagsResponse.html">GetRLSPrincipalTagsResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the stored tags of one principal for a collection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
 <a id="ade1acd706d8c1e6b7c8f5fb2c46ac569"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ade1acd706d8c1e6b7c8f5fb2c46ac569">&#9670;&nbsp;</a></span>GetSDKVersion()</h2>
 
@@ -3512,7 +3748,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Get the telemetry manager for diagnostics and custom command handlers. </p>
 <dl class="section return"><dt>Returns</dt><dd>the telemetry manager. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MilvusClientV2_8h_source.html#l01542">1542</a> of file <a class="el" href="MilvusClientV2_8h_source.html">MilvusClientV2.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MilvusClientV2_8h_source.html#l01695">1695</a> of file <a class="el" href="MilvusClientV2_8h_source.html">MilvusClientV2.h</a>.</p>
 
 </div>
 </div>
@@ -3616,6 +3852,53 @@ Static Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="ad389f8f0f73105bdce2e04fd8f7cb525"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad389f8f0f73105bdce2e04fd8f7cb525">&#9670;&nbsp;</a></span>Grep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::Grep </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1GrepRequest.html">GrepRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1QueryResponse.html">QueryResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Match a VarChar/Text field using a QueryScan grep chain. </p>
+<p>Greps the target text field with rg-style arguments through ordinary query semantics. Each returned row carries a column named by <a class="el" href="classmilvus_1_1GrepRequest.html#a0eaab14e92d7de8c4573ccb09c91f3aa" title="Get the result column carrying matching-line details.">GrepRequest::MatchField()</a> with the matching-line details (content, line_number, line_start_offset, starts, ends). Requires a server supporting QueryScan; older servers may ignore the chain.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
   </table>
   </dd>
 </dl>
@@ -3889,6 +4172,52 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>List all collections brief information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="a7b8224fc6472ebb03f22f4550d79858a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8224fc6472ebb03f22f4550d79858a">&#9670;&nbsp;</a></span>ListCompactionTasks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::ListCompactionTasks </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1ListCompactionTasksRequest.html">ListCompactionTasksRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html">GetCompactionPlansResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List all compaction tasks still retained for a collection. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -4360,6 +4689,52 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a030ce0244efbdee03b2b5b5498230c28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a030ce0244efbdee03b2b5b5498230c28">&#9670;&nbsp;</a></span>ListRLSPrincipals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::ListRLSPrincipals </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1ListRLSPrincipalsRequest.html">ListRLSPrincipalsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1ListRLSPrincipalsResponse.html">ListRLSPrincipalsResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List principal names that have stored tags in the collection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
 <a id="a6c65e9e7f5c1422c203a2d3b5cbf6993"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6c65e9e7f5c1422c203a2d3b5cbf6993">&#9670;&nbsp;</a></span>ListRoles()</h2>
 
@@ -4395,6 +4770,99 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>List roles. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="a370bfad5ef5d960d848a48ac44cb394f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a370bfad5ef5d960d848a48ac44cb394f">&#9670;&nbsp;</a></span>ListRowPolicies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::ListRowPolicies </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1ListRowPoliciesRequest.html">ListRowPoliciesRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1ListRowPoliciesResponse.html">ListRowPoliciesResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List the row policies of a collection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>output results </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="ae618aaccbc5fadb38c8537df67009cb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae618aaccbc5fadb38c8537df67009cb0">&#9670;&nbsp;</a></span>ListRunningRequests()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::ListRunningRequests </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1ListRunningRequestsRequest.html">ListRunningRequestsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1ListRunningRequestsResponse.html">ListRunningRequestsResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List the Search, HybridSearch and Query requests running on every proxy. </p>
+<p>The filters are combined with AND; an unset filter does not constrain the result. The call succeeds as long as at least one proxy answered; check response.NodeResults() to tell a complete answer from a partial one.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
@@ -5392,6 +5860,42 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ad267b0cbc808b813a562785c666aaaf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad267b0cbc808b813a562785c666aaaf9">&#9670;&nbsp;</a></span>SetRLSPrincipalTags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::SetRLSPrincipalTags </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1SetRLSPrincipalTagsRequest.html">SetRLSPrincipalTagsRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Incrementally upsert a non-empty mapping of principal tags for one collection. </p>
+<p>Keys omitted from this call retain their values.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
 <a id="a4bbd2a8e81b11bca1c9d3b96dd092f32"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4bbd2a8e81b11bca1c9d3b96dd092f32">&#9670;&nbsp;</a></span>SetRpcDeadlineMs()</h2>
 
@@ -5667,6 +6171,41 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Update resource groups. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmilvus_1_1Status.html" title="Status code and message returned by SDK interface.">Status</a> operation successfully or not </dd></dl>
+
+</div>
+</div>
+<a id="ac4f298d0465c3906ee704964c7736b6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4f298d0465c3906ee704964c7736b6d">&#9670;&nbsp;</a></span>UpdateRowPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::MilvusClientV2::UpdateRowPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1RowPolicyRequest.html">UpdateRowPolicyRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace the named row policy definition, preserving its server-side identity. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>input parameters </td></tr>

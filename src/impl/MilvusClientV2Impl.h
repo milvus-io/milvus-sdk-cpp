@@ -240,6 +240,9 @@ class MilvusClientV2Impl : public MilvusClientV2, public std::enable_shared_from
     Query(const QueryRequest& request, QueryResponse& response) final;
 
     Status
+    Grep(const GrepRequest& request, QueryResponse& response) final;
+
+    Status
     Get(const GetRequest& request, GetResponse& response) final;
 
     Status
@@ -483,7 +486,11 @@ class MilvusClientV2Impl : public MilvusClientV2, public std::enable_shared_from
 
     Status
     query(const std::string& endpoint, const std::string& database_name, const QueryRequest& request,
-          QueryResponse& response, const std::string& cluster_id, bool record_telemetry = true);
+          QueryResponse& response, const std::string& cluster_id, bool record_telemetry = true,
+          const std::string& operation = "Query");
+
+    Status
+    grep(const GrepRequest& request, QueryResponse& response, const std::string& cluster_id);
 
     Status
     get(const GetRequest& request, GetResponse& response, const std::string& cluster_id);

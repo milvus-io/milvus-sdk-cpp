@@ -56,21 +56,24 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"AddCollectionFieldRequest_8h_source.html",
-"UserRequest_8h_source.html",
-"classmilvus_1_1CollectionRequestBase.html#a0a40567253a89d3fd5a2c7a286244fce",
-"classmilvus_1_1CreateSimpleCollectionRequest.html#ad05674f422093edabc8054935054dcd3",
-"classmilvus_1_1DropDatabaseRequest.html",
-"classmilvus_1_1FunctionChain.html#a034a4469ecc6102b61cb6b2a7e846187",
-"classmilvus_1_1HybridSearchRequest.html#af62bf6ee22a44dc319d17604e0510e70",
-"classmilvus_1_1LoadCollectionRequest.html#a738f1bd048da0be2f03e5f4b834b13d7",
-"classmilvus_1_1MilvusClientV2.html#ac0eef39ebea2120ba6a2e5217768d9e9",
-"classmilvus_1_1QueryArguments.html#ae3bfbe404442bb731f87bc9b4d465f9a",
-"classmilvus_1_1RestoreSnapshotRequest.html#a18e52ed80381f8996eb9ba2672a87e82",
-"classmilvus_1_1SearchRequestBase.html#a790d2b392b48af5227cfbc8ca849fad7",
-"classmilvus_1_1UpsertRequest.html#a066e527b278db0dd49c28d06e4d5d7f7",
-"namespacemilvus.html#a5a479f9ef88fc251375bcaaded526668",
-"structmilvus_1_1NodeInfo.html#acb9daf2d5301f3bc6b32c1283dff23c5"
+"",
+"RowPolicyAction_8h_source.html",
+"classmilvus_1_1BinaryVecFieldData.html#a96fa92e12cc510ab8f627682a192f103",
+"classmilvus_1_1CompactRequest.html#a3b39680115d78fc39a6aed5fe3d5ac23",
+"classmilvus_1_1CrossClusterTopology.html",
+"classmilvus_1_1DropDatabaseRequest.html#aa24f2402506a39293347aa01b9d22384",
+"classmilvus_1_1FlushRequest.html#ac96aa87c5c9fa9dcd28238035ea6cf05",
+"classmilvus_1_1GrepRequest.html#a8753865403071556ecf27cde8c014e58",
+"classmilvus_1_1ListCollectionsRequest.html#ac89786fe71258d833d38a7951c7a6d5e",
+"classmilvus_1_1MilvusClient.html#a54fcf962deef1aa39d4bbb3eeacec7a1",
+"classmilvus_1_1MilvusImportRequest.html#acf57d2554bb1de865083d9649493bd69",
+"classmilvus_1_1QueryRequest.html#a600fff47383e4c5715291c7460219798",
+"classmilvus_1_1RetryParam.html#a2b1d0c234916558bc4e0b31b131436f3",
+"classmilvus_1_1SearchArguments.html#abe65d4487c42bd1c9902db5616128ec6",
+"classmilvus_1_1Status.html#af59a4a5d84d08b6c0840b36909ccb0cc",
+"functions_u.html",
+"namespacemilvus.html#ab0e1a1ab912f583d635a2d4e17aa47a8",
+"structmilvus_1_1TelemetryOperationMetrics.html#a3bd1cac4d38185ea5ea759ed73a7bc42"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

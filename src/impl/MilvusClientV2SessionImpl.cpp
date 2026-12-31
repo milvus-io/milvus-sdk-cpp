@@ -69,6 +69,13 @@ MilvusClientV2SessionImpl::Query(const QueryRequest& request, QueryResponse& res
 }
 
 Status
+MilvusClientV2SessionImpl::Grep(const GrepRequest& request, QueryResponse& response) {
+    std::shared_ptr<MilvusClientV2Impl> parent;
+    auto status = getParent(parent);
+    return status.IsOk() ? parent->grep(request, response, cluster_id_) : status;
+}
+
+Status
 MilvusClientV2SessionImpl::Get(const GetRequest& request, GetResponse& response) {
     std::shared_ptr<MilvusClientV2Impl> parent;
     auto status = getParent(parent);

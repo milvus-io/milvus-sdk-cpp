@@ -95,6 +95,8 @@ $(document).ready(function(){initNavTree('classmilvus_1_1QueryArguments.html',''
 
 <p><code>#include &lt;<a class="el" href="QueryArguments_8h_source.html">QueryArguments.h</a>&gt;</code></p>
 
+<p>Inherits <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a>.</p>
+
 <p>Inherited by <a class="el" href="classmilvus_1_1QueryIteratorArguments.html">milvus::QueryIteratorArguments</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
@@ -153,12 +155,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3809e05f6e254861f47bfdf3c50aa420"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryArguments.html#a3809e05f6e254861f47bfdf3c50aa420">SetIgnoreGrowing</a> (bool ignore_growing)</td></tr>
 <tr class="memdesc:a3809e05f6e254861f47bfdf3c50aa420"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set ignore growing segments.  <a href="classmilvus_1_1QueryArguments.html#a3809e05f6e254861f47bfdf3c50aa420">More...</a><br /></td></tr>
 <tr class="separator:a3809e05f6e254861f47bfdf3c50aa420"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5a10d25099f150052e40d7b3939740c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryArguments.html#a5a10d25099f150052e40d7b3939740c1">AddExtraParam</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
-<tr class="memdesc:a5a10d25099f150052e40d7b3939740c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add extra param.  <a href="classmilvus_1_1QueryArguments.html#a5a10d25099f150052e40d7b3939740c1">More...</a><br /></td></tr>
-<tr class="separator:a5a10d25099f150052e40d7b3939740c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1bdada52d232796949391f060846c83"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryArguments.html#ae1bdada52d232796949391f060846c83">ExtraParams</a> () const</td></tr>
-<tr class="memdesc:ae1bdada52d232796949391f060846c83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get extra param.  <a href="classmilvus_1_1QueryArguments.html#ae1bdada52d232796949391f060846c83">More...</a><br /></td></tr>
-<tr class="separator:ae1bdada52d232796949391f060846c83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7170c51d69d154453feaa0c43054a381"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemilvus.html#a26e8c5ec421df0853e145d04d0fbb414">ConsistencyLevel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryArguments.html#a7170c51d69d154453feaa0c43054a381">GetConsistencyLevel</a> () const</td></tr>
 <tr class="memdesc:a7170c51d69d154453feaa0c43054a381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get consistency level.  <a href="classmilvus_1_1QueryArguments.html#a7170c51d69d154453feaa0c43054a381">More...</a><br /></td></tr>
 <tr class="separator:a7170c51d69d154453feaa0c43054a381"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,49 +179,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a027873a6b8008516c638838698dbb81d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryArguments.html#a027873a6b8008516c638838698dbb81d">SetGuaranteeTimestamp</a> (uint64_t timestamp)</td></tr>
 <tr class="memdesc:a027873a6b8008516c638838698dbb81d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instructs server to see insert/delete operations performed before a provided timestamp.  <a href="classmilvus_1_1QueryArguments.html#a027873a6b8008516c638838698dbb81d">More...</a><br /></td></tr>
 <tr class="separator:a027873a6b8008516c638838698dbb81d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a6f4ef80b2762e839a315051e0666ef6c">ExtraParams</a> () const</td></tr>
+<tr class="memdesc:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the extra parameters.  <a href="classmilvus_1_1ExtraParamsRequestBase.html#a6f4ef80b2762e839a315051e0666ef6c">More...</a><br /></td></tr>
+<tr class="separator:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a1f6689add07c3403855c5ae8c7956b05">AddExtraParam</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
+<tr class="memdesc:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an extra parameter.  <a href="classmilvus_1_1ExtraParamsRequestBase.html#a1f6689add07c3403855c5ae8c7956b05">More...</a><br /></td></tr>
+<tr class="separator:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="a382e74093e3376f2f45910f44d3d61bd"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a382e74093e3376f2f45910f44d3d61bd">ExtraParamsRequestBase</a> ()=default</td></tr>
+<tr class="memdesc:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
+<tr class="separator:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:aef505d250473d0878b918c3795b9ae48 inherit pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="aef505d250473d0878b918c3795b9ae48"></a>
+std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>extra_params_</b></td></tr>
+<tr class="separator:aef505d250473d0878b918c3795b9ae48 inherit pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Arguments for <a class="el" href="classmilvus_1_1MilvusClient.html#a2c27e3b681313329ccf491867d717182" title="Query with a set of criteria, and results in a list of records that match the query exactly.">MilvusClient::Query()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="QueryArguments_8h_source.html#l00034">34</a> of file <a class="el" href="QueryArguments_8h_source.html">QueryArguments.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QueryArguments_8h_source.html#l00035">35</a> of file <a class="el" href="QueryArguments_8h_source.html">QueryArguments.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a5a10d25099f150052e40d7b3939740c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a10d25099f150052e40d7b3939740c1">&#9670;&nbsp;</a></span>AddExtraParam()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::QueryArguments::AddExtraParam </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>key</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>value</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Add extra param. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">key</td><td>the key. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>the value. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="ae9e031c3205218b1ce407a386231b5a0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae9e031c3205218b1ce407a386231b5a0">&#9670;&nbsp;</a></span>AddFilterTemplate()</h2>
 
@@ -371,28 +349,8 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Get filter expression. </p>
-<p>Can be empty if <a class="el" href="classmilvus_1_1QueryArguments.html#ae3bfbe404442bb731f87bc9b4d465f9a" title="Get limit value.">Limit()</a> is zero, else must be non-empty. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000031">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryArguments.html#a27e6fa03bf0e3ae19933583821ed15f4" title="Get filter expression.">Filter()</a> </dd></dl>
+<p>Can be empty if <a class="el" href="classmilvus_1_1QueryArguments.html#ae3bfbe404442bb731f87bc9b4d465f9a" title="Get limit value.">Limit()</a> is zero, else must be non-empty. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000041">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryArguments.html#a27e6fa03bf0e3ae19933583821ed15f4" title="Get filter expression.">Filter()</a> </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the expression. </dd></dl>
-
-</div>
-</div>
-<a id="ae1bdada52d232796949391f060846c83"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1bdada52d232796949391f060846c83">&#9670;&nbsp;</a></span>ExtraParams()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const std::unordered_map&lt;std::string, std::string&gt;&amp; milvus::QueryArguments::ExtraParams </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Get extra param. </p>
-<dl class="section return"><dt>Returns</dt><dd>the extra params. </dd></dl>
 
 </div>
 </div>
@@ -472,7 +430,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Get guarantee timestamp. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000035">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel, this value is not used anymore. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000045">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel, this value is not used anymore. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the guarantee timestamp. </dd></dl>
 
 </div>
@@ -672,7 +630,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set filter expression. </p>
-<p>Can be empty if <a class="el" href="classmilvus_1_1QueryArguments.html#ae3bfbe404442bb731f87bc9b4d465f9a" title="Get limit value.">Limit()</a> is zero, else must be non-empty. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000032">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryArguments.html#a4c1df480d0da5d76954feaa43b33bee9" title="Set filter expression.">SetFilter()</a> </dd></dl>
+<p>Can be empty if <a class="el" href="classmilvus_1_1QueryArguments.html#ae3bfbe404442bb731f87bc9b4d465f9a" title="Get limit value.">Limit()</a> is zero, else must be non-empty. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000042">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryArguments.html#a4c1df480d0da5d76954feaa43b33bee9" title="Set filter expression.">SetFilter()</a> </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">expression</td><td>the expression. </td></tr>
@@ -727,7 +685,7 @@ Public Member Functions</h2></td></tr>
 <p>Instructs server to see insert/delete operations performed before a provided timestamp. </p>
 <p>If no such timestamp is specified, the server will wait for the latest operation to finish and query.</p>
 <p>Note: The timestamp is not an absolute timestamp, it is a hybrid value combined by UTC time and internal flags. We call it TSO, for more information please refer to: <a href="https://github.com/milvus-io/milvus/blob/master/docs/design_docs/milvus_hybrid_ts_en.md">https://github.com/milvus-io/milvus/blob/master/docs/design_docs/milvus_hybrid_ts_en.md</a>. You can get a TSO from insert/delete results. Use an operation's TSO to set this parameter, the server will execute query after this operation is finished.</p>
-<p>Default value is 1, server executes search immediately. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000036">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel </dd></dl>
+<p>Default value is 1, server executes search immediately. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000046">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">timestamp</td><td>the timestamp. </td></tr>
@@ -832,7 +790,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Specify an absolute timestamp in a query to get results based on a data view at a specified point in time. </p>
-<p>Default value is 0, server executes query on a full data view. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000034">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel. </dd></dl>
+<p>Default value is 0, server executes query on a full data view. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000044">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">timestamp</td><td>the timestamp. </td></tr>
@@ -858,7 +816,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Get travel timestamp. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000033">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000043">Deprecated:</a></b></dt><dd>Deprecated in 2.4, replaced by ConsistencyLevel. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>the travel timestamp. </dd></dl>
 
 </div>

@@ -104,50 +104,65 @@ $(document).ready(function(){initNavTree('QueryIteratorRequest_8h_source.html','
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160; </div>
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160; </div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &quot;../../types/IteratorArguments.h&quot;</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &quot;./QueryRequest.h&quot;</span></div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
-<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html">   40</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a> : <span class="keyword">public</span> <a class="code" href="classmilvus_1_1IteratorArguments.html">IteratorArguments</a>, <span class="keyword">public</span> <a class="code" href="classmilvus_1_1QueryRequest.html">QueryRequest</a> {</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#abf7cc50d88320d35d3e6545c7dbfa2ad">   45</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#abf7cc50d88320d35d3e6545c7dbfa2ad">QueryIteratorRequest</a>();</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    SetIDs(std::vector&lt;int64_t&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    SetIDs(std::vector&lt;std::string&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160; </div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    WithIDs(std::vector&lt;int64_t&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    WithIDs(std::vector&lt;std::string&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="keywordtype">bool</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#a123c9b2d91e66d5ed45f80ba1842e8b4">   64</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#a123c9b2d91e66d5ed45f80ba1842e8b4">ReduceStopForBest</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#a2bd5a9704d25d47966458ff7e8d4c302">   71</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#a2bd5a9704d25d47966458ff7e8d4c302">SetReduceStopForBest</a>(<span class="keywordtype">bool</span> reduce_stop_for_best);</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
-<div class="line"><a name="l00078"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#ab9f393c8b2a793cf6751a512b356c89e">   78</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#ab9f393c8b2a793cf6751a512b356c89e">WithReduceStopForBest</a>(<span class="keywordtype">bool</span> reduce_stop_for_best);</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keywordtype">bool</span> reduce_stop_for_best_{<span class="keyword">true</span>};</div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;};</div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;}  <span class="comment">// namespace milvus</span></div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &quot;../../types/Iterator.h&quot;</span></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &quot;../../types/IteratorArguments.h&quot;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &quot;./QueryRequest.h&quot;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160; </div>
+<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html">   41</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a> : <span class="keyword">public</span> <a class="code" href="classmilvus_1_1IteratorArguments.html">IteratorArguments</a>, <span class="keyword">public</span> <a class="code" href="classmilvus_1_1QueryRequest.html">QueryRequest</a> {</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00046"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#abf7cc50d88320d35d3e6545c7dbfa2ad">   46</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#abf7cc50d88320d35d3e6545c7dbfa2ad">QueryIteratorRequest</a>();</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160; </div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    SetIDs(std::vector&lt;int64_t&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    SetIDs(std::vector&lt;std::string&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    WithIDs(std::vector&lt;int64_t&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    WithIDs(std::vector&lt;std::string&gt;&amp;&amp; id_array) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="keywordtype">bool</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#a123c9b2d91e66d5ed45f80ba1842e8b4">   65</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#a123c9b2d91e66d5ed45f80ba1842e8b4">ReduceStopForBest</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#a2bd5a9704d25d47966458ff7e8d4c302">   72</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#a2bd5a9704d25d47966458ff7e8d4c302">SetReduceStopForBest</a>(<span class="keywordtype">bool</span> reduce_stop_for_best);</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
+<div class="line"><a name="l00079"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#ab9f393c8b2a793cf6751a512b356c89e">   79</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#ab9f393c8b2a793cf6751a512b356c89e">WithReduceStopForBest</a>(<span class="keywordtype">bool</span> reduce_stop_for_best);</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="keyword">const</span> <a class="code" href="classmilvus_1_1QueryIteratorCursor.html">QueryIteratorCursor</a>*</div>
+<div class="line"><a name="l00086"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#af1339cb85da625496cfab9726f342dfb">   86</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#af1339cb85da625496cfab9726f342dfb">Cursor</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160; </div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00093"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#a77d968d09d1dd4be76d00cb69b90c197">   93</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#a77d968d09d1dd4be76d00cb69b90c197">SetCursor</a>(<span class="keyword">const</span> <a class="code" href="classmilvus_1_1QueryIteratorCursor.html">QueryIteratorCursor</a>&amp; cursor);</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160; </div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html">QueryIteratorRequest</a>&amp;</div>
+<div class="line"><a name="l00103"></a><span class="lineno"><a class="line" href="classmilvus_1_1QueryIteratorRequest.html#aeef4065b1571963fc01ec5d2f97c1a2e">  103</a></span>&#160;    <a class="code" href="classmilvus_1_1QueryIteratorRequest.html#aeef4065b1571963fc01ec5d2f97c1a2e">WithCursor</a>(<span class="keyword">const</span> <a class="code" href="classmilvus_1_1QueryIteratorCursor.html">QueryIteratorCursor</a>&amp; cursor);</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160; </div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160; <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="keywordtype">bool</span> reduce_stop_for_best_{<span class="keyword">true</span>};</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    std::shared_ptr&lt;QueryIteratorCursor&gt; cursor_;</div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;};</div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160; </div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;}  <span class="comment">// namespace milvus</span></div>
 <div class="ttc" id="aclassmilvus_1_1IteratorArguments_html"><div class="ttname"><a href="classmilvus_1_1IteratorArguments.html">milvus::IteratorArguments</a></div><div class="ttdoc">Base class arguments for MilvusClient::QueryIterator() and SearchIterator().</div><div class="ttdef"><b>Definition:</b> <a href="IteratorArguments_8h_source.html#l00033">IteratorArguments.h:33</a></div></div>
-<div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html">milvus::QueryIteratorRequest</a></div><div class="ttdoc">Used by MilvusClientV2::QueryIterator()</div><div class="ttdef"><b>Definition:</b> <a href="QueryIteratorRequest_8h_source.html#l00040">QueryIteratorRequest.h:40</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryIteratorCursor_html"><div class="ttname"><a href="classmilvus_1_1QueryIteratorCursor.html">milvus::QueryIteratorCursor</a></div><div class="ttdoc">A serializable snapshot of a QueryIterator position, used to resume pagination.</div><div class="ttdef"><b>Definition:</b> <a href="Iterator_8h_source.html#l00040">Iterator.h:40</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html">milvus::QueryIteratorRequest</a></div><div class="ttdoc">Used by MilvusClientV2::QueryIterator()</div><div class="ttdef"><b>Definition:</b> <a href="QueryIteratorRequest_8h_source.html#l00041">QueryIteratorRequest.h:41</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_a123c9b2d91e66d5ed45f80ba1842e8b4"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#a123c9b2d91e66d5ed45f80ba1842e8b4">milvus::QueryIteratorRequest::ReduceStopForBest</a></div><div class="ttdeci">bool ReduceStopForBest() const</div><div class="ttdoc">Get the flag of internal retrieve strategy.</div></div>
 <div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_a2bd5a9704d25d47966458ff7e8d4c302"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#a2bd5a9704d25d47966458ff7e8d4c302">milvus::QueryIteratorRequest::SetReduceStopForBest</a></div><div class="ttdeci">void SetReduceStopForBest(bool reduce_stop_for_best)</div><div class="ttdoc">Set the flag of internal retrieve strategy.</div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_a77d968d09d1dd4be76d00cb69b90c197"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#a77d968d09d1dd4be76d00cb69b90c197">milvus::QueryIteratorRequest::SetCursor</a></div><div class="ttdeci">void SetCursor(const QueryIteratorCursor &amp;cursor)</div><div class="ttdoc">Set a previously captured cursor to resume pagination from its position.</div></div>
 <div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_ab9f393c8b2a793cf6751a512b356c89e"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#ab9f393c8b2a793cf6751a512b356c89e">milvus::QueryIteratorRequest::WithReduceStopForBest</a></div><div class="ttdeci">QueryIteratorRequest &amp; WithReduceStopForBest(bool reduce_stop_for_best)</div><div class="ttdoc">Set the flag of internal retrieve strategy.</div></div>
 <div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_abf7cc50d88320d35d3e6545c7dbfa2ad"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#abf7cc50d88320d35d3e6545c7dbfa2ad">milvus::QueryIteratorRequest::QueryIteratorRequest</a></div><div class="ttdeci">QueryIteratorRequest()</div><div class="ttdoc">Constructor.</div></div>
-<div class="ttc" id="aclassmilvus_1_1QueryRequest_html"><div class="ttname"><a href="classmilvus_1_1QueryRequest.html">milvus::QueryRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Query()</div><div class="ttdef"><b>Definition:</b> <a href="QueryRequest_8h_source.html#l00045">QueryRequest.h:45</a></div></div>
-<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00025">BulkImport.h:25</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_aeef4065b1571963fc01ec5d2f97c1a2e"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#aeef4065b1571963fc01ec5d2f97c1a2e">milvus::QueryIteratorRequest::WithCursor</a></div><div class="ttdeci">QueryIteratorRequest &amp; WithCursor(const QueryIteratorCursor &amp;cursor)</div><div class="ttdoc">Set a previously captured cursor to resume pagination from its position.</div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryIteratorRequest_html_af1339cb85da625496cfab9726f342dfb"><div class="ttname"><a href="classmilvus_1_1QueryIteratorRequest.html#af1339cb85da625496cfab9726f342dfb">milvus::QueryIteratorRequest::Cursor</a></div><div class="ttdeci">const QueryIteratorCursor * Cursor() const</div><div class="ttdoc">Get a previously captured cursor used to resume pagination from its position.</div></div>
+<div class="ttc" id="aclassmilvus_1_1QueryRequest_html"><div class="ttname"><a href="classmilvus_1_1QueryRequest.html">milvus::QueryRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Query()</div><div class="ttdef"><b>Definition:</b> <a href="QueryRequest_8h_source.html#l00047">QueryRequest.h:47</a></div></div>
+<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00038">BulkImport.h:38</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

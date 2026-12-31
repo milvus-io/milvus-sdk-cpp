@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['optype_3392',['OpType',['../classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733',1,'milvus::FieldPartialUpdateOp']]]
+  ['metrictype_3994',['MetricType',['../namespacemilvus.html#a188c0c4910c0aaa1d67c0f089b55c00e',1,'milvus']]]
 ];

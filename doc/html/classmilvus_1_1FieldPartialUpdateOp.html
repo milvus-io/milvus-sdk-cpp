@@ -101,6 +101,7 @@ Public Types</h2></td></tr>
 <tr class="memitem:a349bbcb6324232d2340c6829a1929733"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> { <a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733a560a2dd6f6744646473b3b19e1fe96d7">REPLACE</a>
 , <a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733a3917806c29e2be4e53e9ee78171bc471">ARRAY_APPEND</a>
 , <a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733ac4cce67a88411b932a8f9fc0e5d37170">ARRAY_REMOVE</a>
+, <a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733a6744d778ec2a709af80a1a026cce8477">PATH_REPLACE</a>
  }</td></tr>
 <tr class="memdesc:a349bbcb6324232d2340c6829a1929733"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operation applied to the matching field during a partial upsert.  <a href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">More...</a><br /></td></tr>
 <tr class="separator:a349bbcb6324232d2340c6829a1929733"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -132,6 +133,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a37ec3d6ecaad9326beb97075f16d39f2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">WithOpType</a> (<a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#a349bbcb6324232d2340c6829a1929733">OpType</a> op_type)</td></tr>
 <tr class="memdesc:a37ec3d6ecaad9326beb97075f16d39f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the partial-update operation type.  <a href="classmilvus_1_1FieldPartialUpdateOp.html#a37ec3d6ecaad9326beb97075f16d39f2">More...</a><br /></td></tr>
 <tr class="separator:a37ec3d6ecaad9326beb97075f16d39f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff1a86bb67d9df6200aac7d541d64172"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#aff1a86bb67d9df6200aac7d541d64172">Path</a> () const</td></tr>
+<tr class="memdesc:aff1a86bb67d9df6200aac7d541d64172"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the path of a PATH_REPLACE operation.  <a href="classmilvus_1_1FieldPartialUpdateOp.html#aff1a86bb67d9df6200aac7d541d64172">More...</a><br /></td></tr>
+<tr class="separator:aff1a86bb67d9df6200aac7d541d64172"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaff267384d4116cc4ad924dcc45dcc1e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#aaff267384d4116cc4ad924dcc45dcc1e">SetPath</a> (std::string path)</td></tr>
+<tr class="memdesc:aaff267384d4116cc4ad924dcc45dcc1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the path of a PATH_REPLACE operation.  <a href="classmilvus_1_1FieldPartialUpdateOp.html#aaff267384d4116cc4ad924dcc45dcc1e">More...</a><br /></td></tr>
+<tr class="separator:aaff267384d4116cc4ad924dcc45dcc1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6897e1305da09de4b273d698f4ee43c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html#ad6897e1305da09de4b273d698f4ee43c">WithPath</a> (std::string path)</td></tr>
+<tr class="memdesc:ad6897e1305da09de4b273d698f4ee43c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the path of a PATH_REPLACE operation.  <a href="classmilvus_1_1FieldPartialUpdateOp.html#ad6897e1305da09de4b273d698f4ee43c">More...</a><br /></td></tr>
+<tr class="separator:ad6897e1305da09de4b273d698f4ee43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Describes how a field value is applied during a partial upsert. </p>
@@ -170,6 +180,9 @@ Public Member Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a349bbcb6324232d2340c6829a1929733ac4cce67a88411b932a8f9fc0e5d37170"></a>ARRAY_REMOVE&#160;</td><td class="fielddoc"><p>Remove every occurrence of each supplied element from an existing array field. </p>
 <p>This operation is supported only for array fields. It has no effect when the existing array is empty or no supplied element matches. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a349bbcb6324232d2340c6829a1929733a6744d778ec2a709af80a1a026cce8477"></a>PATH_REPLACE&#160;</td><td class="fielddoc"><p>Replace an existing value selected by a path relative to the parent field. </p>
+<p>Supported for struct fields. Use <code>[index]</code> to replace one complete element or <code>[index][child]</code> to replace one struct child. Each operand row contains one struct element; a child path sends only the selected child and every operand must explicitly include its key. </p>
 </td></tr>
 </table>
 
@@ -215,6 +228,26 @@ Public Member Functions</h2></td></tr>
 
 <p>Get the partial-update operation type. </p>
 <dl class="section return"><dt>Returns</dt><dd>the operation type. </dd></dl>
+
+</div>
+</div>
+<a id="aff1a86bb67d9df6200aac7d541d64172"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff1a86bb67d9df6200aac7d541d64172">&#9670;&nbsp;</a></span>Path()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; milvus::FieldPartialUpdateOp::Path </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the path of a PATH_REPLACE operation. </p>
+<dl class="section return"><dt>Returns</dt><dd>the path. </dd></dl>
 
 </div>
 </div>
@@ -270,6 +303,32 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aaff267384d4116cc4ad924dcc45dcc1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaff267384d4116cc4ad924dcc45dcc1e">&#9670;&nbsp;</a></span>SetPath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::FieldPartialUpdateOp::SetPath </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the path of a PATH_REPLACE operation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a73ffbf5ab50a0db4d83bb8c5261f1b9e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a73ffbf5ab50a0db4d83bb8c5261f1b9e">&#9670;&nbsp;</a></span>WithFieldName()</h2>
 
@@ -316,6 +375,32 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">op_type</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad6897e1305da09de4b273d698f4ee43c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6897e1305da09de4b273d698f4ee43c">&#9670;&nbsp;</a></span>WithPath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1FieldPartialUpdateOp.html">FieldPartialUpdateOp</a>&amp; milvus::FieldPartialUpdateOp::WithPath </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the path of a PATH_REPLACE operation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path</td><td></td></tr>
   </table>
   </dd>
 </dl>

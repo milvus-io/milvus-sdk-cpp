@@ -222,4 +222,26 @@ QueryRequest::AddOrderByField(OrderByField order_by_field) {
     return *this;
 }
 
+const std::vector<FunctionChain>&
+QueryRequest::FunctionChains() const {
+    return function_chains_;
+}
+
+void
+QueryRequest::SetFunctionChains(std::vector<FunctionChain>&& function_chains) {
+    function_chains_ = std::move(function_chains);
+}
+
+QueryRequest&
+QueryRequest::WithFunctionChains(std::vector<FunctionChain>&& function_chains) {
+    SetFunctionChains(std::move(function_chains));
+    return *this;
+}
+
+QueryRequest&
+QueryRequest::AddFunctionChain(const FunctionChain& function_chain) {
+    function_chains_.push_back(function_chain);
+    return *this;
+}
+
 }  // namespace milvus

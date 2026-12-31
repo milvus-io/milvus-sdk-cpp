@@ -2,6 +2,8 @@ var classmilvus_1_1ResourceGroupConfig =
 [
     [ "ResourceGroupConfig", "classmilvus_1_1ResourceGroupConfig.html#a17cbacbcbf3185d4f7c747d18d021a71", null ],
     [ "AddNodeFilter", "classmilvus_1_1ResourceGroupConfig.html#af470081bb6a0ed2f5e67d1bec7dd4b31", null ],
+    [ "AddTransferFromGroup", "classmilvus_1_1ResourceGroupConfig.html#ac01664ed131d3ba286ddb0b4a84967b3", null ],
+    [ "AddTransferToGroup", "classmilvus_1_1ResourceGroupConfig.html#a7fd92b645125974ce078cc2dea6ebf03", null ],
     [ "AddTrnasferFromGroup", "classmilvus_1_1ResourceGroupConfig.html#a53ad22f45e2fc10ee687f419a9f261ce", null ],
     [ "AddTrnasferToGroup", "classmilvus_1_1ResourceGroupConfig.html#a589ec76fb89ff89f80ea947ed435e803", null ],
     [ "Limits", "classmilvus_1_1ResourceGroupConfig.html#a5977a6af7c4c1358e390000d42900645", null ],

@@ -18,10 +18,39 @@ var hierarchy =
     [ "milvus::AlterRoleRequest", "classmilvus_1_1AlterRoleRequest.html", null ],
     [ "milvus::AnalyzerResult", "classmilvus_1_1AnalyzerResult.html", null ],
     [ "milvus::AnalyzerToken", "structmilvus_1_1AnalyzerToken.html", null ],
+    [ "milvus::BaseDescribeImportRequest< T >", "classmilvus_1_1BaseDescribeImportRequest.html", null ],
+    [ "milvus::BaseDescribeImportRequest< CloudDescribeImportRequest >", "classmilvus_1_1BaseDescribeImportRequest.html", [
+      [ "milvus::CloudDescribeImportRequest", "classmilvus_1_1CloudDescribeImportRequest.html", null ]
+    ] ],
+    [ "milvus::BaseDescribeImportRequest< MilvusDescribeImportRequest >", "classmilvus_1_1BaseDescribeImportRequest.html", [
+      [ "milvus::MilvusDescribeImportRequest", "classmilvus_1_1MilvusDescribeImportRequest.html", null ]
+    ] ],
+    [ "milvus::BaseImportRequest< T >", "classmilvus_1_1BaseImportRequest.html", null ],
+    [ "milvus::BaseImportRequest< CloudImportRequest >", "classmilvus_1_1BaseImportRequest.html", [
+      [ "milvus::CloudImportRequest", "classmilvus_1_1CloudImportRequest.html", null ]
+    ] ],
+    [ "milvus::BaseImportRequest< MilvusImportRequest >", "classmilvus_1_1BaseImportRequest.html", [
+      [ "milvus::MilvusImportRequest", "classmilvus_1_1MilvusImportRequest.html", null ]
+    ] ],
+    [ "milvus::BaseImportRequest< VolumeImportRequest >", "classmilvus_1_1BaseImportRequest.html", [
+      [ "milvus::VolumeImportRequest", "classmilvus_1_1VolumeImportRequest.html", null ]
+    ] ],
+    [ "milvus::BaseListImportJobsRequest< T >", "classmilvus_1_1BaseListImportJobsRequest.html", null ],
+    [ "milvus::BaseListImportJobsRequest< CloudListImportJobsRequest >", "classmilvus_1_1BaseListImportJobsRequest.html", [
+      [ "milvus::CloudListImportJobsRequest", "classmilvus_1_1CloudListImportJobsRequest.html", null ]
+    ] ],
+    [ "milvus::BaseListImportJobsRequest< MilvusListImportJobsRequest >", "classmilvus_1_1BaseListImportJobsRequest.html", [
+      [ "milvus::MilvusListImportJobsRequest", "classmilvus_1_1MilvusListImportJobsRequest.html", null ]
+    ] ],
     [ "milvus::BatchDescribeCollectionsRequest", "classmilvus_1_1BatchDescribeCollectionsRequest.html", null ],
     [ "milvus::BatchDescribeCollectionsResponse", "classmilvus_1_1BatchDescribeCollectionsResponse.html", null ],
     [ "milvus::BloomFilterBuilder", "classmilvus_1_1BloomFilterBuilder.html", null ],
     [ "milvus::BulkImport", "classmilvus_1_1BulkImport.html", null ],
+    [ "milvus::BulkImportConfig", "classmilvus_1_1BulkImportConfig.html", null ],
+    [ "milvus::BulkImportResponse", "classmilvus_1_1BulkImportResponse.html", null ],
+    [ "milvus::CacheConfig", "classmilvus_1_1CacheConfig.html", null ],
+    [ "milvus::CancelRequestsRequest", "classmilvus_1_1CancelRequestsRequest.html", null ],
+    [ "milvus::CancelRequestsResponse", "classmilvus_1_1CancelRequestsResponse.html", null ],
     [ "milvus::CheckHealthRequest", "classmilvus_1_1CheckHealthRequest.html", null ],
     [ "milvus::CheckHealthResponse", "classmilvus_1_1CheckHealthResponse.html", null ],
     [ "milvus::ClientRequestContext", "classmilvus_1_1ClientRequestContext.html", null ],
@@ -136,6 +165,7 @@ var hierarchy =
     [ "milvus::DBRequestBase< DropDatabaseRequest >", "classmilvus_1_1DBRequestBase.html", [
       [ "milvus::DropDatabaseRequest", "classmilvus_1_1DropDatabaseRequest.html", null ]
     ] ],
+    [ "milvus::DeleteRLSPrincipalTagsRequest", "classmilvus_1_1DeleteRLSPrincipalTagsRequest.html", null ],
     [ "milvus::DescribeAliasRequest", "classmilvus_1_1DescribeAliasRequest.html", null ],
     [ "milvus::DescribeAliasResponse", "classmilvus_1_1DescribeAliasResponse.html", null ],
     [ "milvus::DescribeCollectionResponse", "classmilvus_1_1DescribeCollectionResponse.html", null ],
@@ -179,11 +209,33 @@ var hierarchy =
     ] ],
     [ "milvus::DropAliasRequest", "classmilvus_1_1DropAliasRequest.html", null ],
     [ "milvus::DropRoleRequest", "classmilvus_1_1DropRoleRequest.html", null ],
+    [ "milvus::DropRowPolicyRequest", "classmilvus_1_1DropRowPolicyRequest.html", null ],
     [ "milvus::DumpedMessage", "classmilvus_1_1DumpedMessage.html", null ],
     [ "milvus::DumpMessagesRequest", "classmilvus_1_1DumpMessagesRequest.html", null ],
     [ "milvus::EmbeddingList", "classmilvus_1_1EmbeddingList.html", null ],
     [ "std::enable_shared_from_this", null, [
       [ "milvus::OptimizeTask", "classmilvus_1_1OptimizeTask.html", null ]
+    ] ],
+    [ "milvus::ExtraParamsRequestBase", "classmilvus_1_1ExtraParamsRequestBase.html", [
+      [ "milvus::GetRequest", "classmilvus_1_1GetRequest.html", null ],
+      [ "milvus::HybridSearchArguments", "classmilvus_1_1HybridSearchArguments.html", null ],
+      [ "milvus::HybridSearchRequest", "classmilvus_1_1HybridSearchRequest.html", null ],
+      [ "milvus::QueryArguments", "classmilvus_1_1QueryArguments.html", [
+        [ "milvus::QueryIteratorArguments", "classmilvus_1_1QueryIteratorArguments.html", null ]
+      ] ],
+      [ "milvus::QueryRequest", "classmilvus_1_1QueryRequest.html", null ],
+      [ "milvus::SearchRequestBase", "classmilvus_1_1SearchRequestBase.html", [
+        [ "milvus::SearchRequestVectorAssigner< SubSearchRequest >", "classmilvus_1_1SearchRequestVectorAssigner.html", [
+          [ "milvus::SubSearchRequest", "classmilvus_1_1SubSearchRequest.html", null ]
+        ] ],
+        [ "milvus::SearchRequestVectorAssigner< SearchRequest >", "classmilvus_1_1SearchRequestVectorAssigner.html", [
+          [ "milvus::SearchRequest", "classmilvus_1_1SearchRequest.html", null ]
+        ] ],
+        [ "milvus::SearchArguments", "classmilvus_1_1SearchArguments.html", [
+          [ "milvus::SearchIteratorArguments", "classmilvus_1_1SearchIteratorArguments.html", null ]
+        ] ],
+        [ "milvus::SearchRequestVectorAssigner< T >", "classmilvus_1_1SearchRequestVectorAssigner.html", null ]
+      ] ]
     ] ],
     [ "milvus::Field", "classmilvus_1_1Field.html", [
       [ "milvus::FieldData< std::vector< T >, DataType::ARRAY >", "classmilvus_1_1FieldData.html", [
@@ -232,9 +284,12 @@ var hierarchy =
     [ "milvus::GetReplicateInfoResponse", "classmilvus_1_1GetReplicateInfoResponse.html", null ],
     [ "milvus::GetRestoreSnapshotStateRequest", "classmilvus_1_1GetRestoreSnapshotStateRequest.html", null ],
     [ "milvus::GetRestoreSnapshotStateResponse", "classmilvus_1_1GetRestoreSnapshotStateResponse.html", null ],
+    [ "milvus::GetRLSPrincipalTagsRequest", "classmilvus_1_1GetRLSPrincipalTagsRequest.html", null ],
+    [ "milvus::GetRLSPrincipalTagsResponse", "classmilvus_1_1GetRLSPrincipalTagsResponse.html", null ],
     [ "milvus::GetServerVersionRequest", "classmilvus_1_1GetServerVersionRequest.html", null ],
     [ "milvus::GetServerVersionResponse", "classmilvus_1_1GetServerVersionResponse.html", null ],
     [ "milvus::GrantItem", "structmilvus_1_1GrantItem.html", null ],
+    [ "milvus::GrepRequest", "classmilvus_1_1GrepRequest.html", null ],
     [ "milvus::HasCollectionResponse", "classmilvus_1_1HasCollectionResponse.html", null ],
     [ "milvus::HasPartitionResponse", "classmilvus_1_1HasPartitionResponse.html", null ],
     [ "milvus::Highlighter", "classmilvus_1_1Highlighter.html", [
@@ -243,7 +298,6 @@ var hierarchy =
     ] ],
     [ "milvus::LexicalHighlighter::HighlightQuery", "structmilvus_1_1LexicalHighlighter_1_1HighlightQuery.html", null ],
     [ "milvus::HighlightResult", "structmilvus_1_1HighlightResult.html", null ],
-    [ "milvus::HybridSearchArguments", "classmilvus_1_1HybridSearchArguments.html", null ],
     [ "milvus::IDArray", "classmilvus_1_1IDArray.html", null ],
     [ "milvus::IndexDesc", "classmilvus_1_1IndexDesc.html", null ],
     [ "milvus::IndexParam", "classmilvus_1_1IndexParam.html", null ],
@@ -279,6 +333,7 @@ var hierarchy =
     [ "milvus::ListAliasesResponse", "classmilvus_1_1ListAliasesResponse.html", null ],
     [ "milvus::ListCollectionsRequest", "classmilvus_1_1ListCollectionsRequest.html", null ],
     [ "milvus::ListCollectionsResponse", "classmilvus_1_1ListCollectionsResponse.html", null ],
+    [ "milvus::ListCompactionTasksRequest", "classmilvus_1_1ListCompactionTasksRequest.html", null ],
     [ "milvus::ListDatabasesRequest", "classmilvus_1_1ListDatabasesRequest.html", null ],
     [ "milvus::ListDatabasesResponse", "classmilvus_1_1ListDatabasesResponse.html", null ],
     [ "milvus::ListFileResourcesRequest", "classmilvus_1_1ListFileResourcesRequest.html", null ],
@@ -291,8 +346,14 @@ var hierarchy =
     [ "milvus::ListResourceGroupsRequest", "classmilvus_1_1ListResourceGroupsRequest.html", null ],
     [ "milvus::ListResourceGroupsResponse", "classmilvus_1_1ListResourceGroupsResponse.html", null ],
     [ "milvus::ListRestoreSnapshotJobsResponse", "classmilvus_1_1ListRestoreSnapshotJobsResponse.html", null ],
+    [ "milvus::ListRLSPrincipalsRequest", "classmilvus_1_1ListRLSPrincipalsRequest.html", null ],
+    [ "milvus::ListRLSPrincipalsResponse", "classmilvus_1_1ListRLSPrincipalsResponse.html", null ],
     [ "milvus::ListRolesRequest", "classmilvus_1_1ListRolesRequest.html", null ],
     [ "milvus::ListRolesResponse", "classmilvus_1_1ListRolesResponse.html", null ],
+    [ "milvus::ListRowPoliciesRequest", "classmilvus_1_1ListRowPoliciesRequest.html", null ],
+    [ "milvus::ListRowPoliciesResponse", "classmilvus_1_1ListRowPoliciesResponse.html", null ],
+    [ "milvus::ListRunningRequestsRequest", "classmilvus_1_1ListRunningRequestsRequest.html", null ],
+    [ "milvus::ListRunningRequestsResponse", "classmilvus_1_1ListRunningRequestsResponse.html", null ],
     [ "milvus::ListSegmentsRequest", "classmilvus_1_1ListSegmentsRequest.html", null ],
     [ "milvus::ListSegmentsResponse< T >", "classmilvus_1_1ListSegmentsResponse.html", null ],
     [ "milvus::ListSnapshotsResponse", "classmilvus_1_1ListSnapshotsResponse.html", null ],
@@ -330,9 +391,7 @@ var hierarchy =
     [ "milvus::PrivilegeV2Request", "classmilvus_1_1PrivilegeV2Request.html", null ],
     [ "milvus::Progress", "structmilvus_1_1Progress.html", null ],
     [ "milvus::ProgressMonitor", "classmilvus_1_1ProgressMonitor.html", null ],
-    [ "milvus::QueryArguments", "classmilvus_1_1QueryArguments.html", [
-      [ "milvus::QueryIteratorArguments", "classmilvus_1_1QueryIteratorArguments.html", null ]
-    ] ],
+    [ "milvus::QueryIteratorCursor", "classmilvus_1_1QueryIteratorCursor.html", null ],
     [ "milvus::QueryResponse", "classmilvus_1_1QueryResponse.html", null ],
     [ "milvus::QueryResults", "classmilvus_1_1QueryResults.html", null ],
     [ "milvus::RefreshExternalCollectionJobInfo", "classmilvus_1_1RefreshExternalCollectionJobInfo.html", null ],
@@ -353,27 +412,20 @@ var hierarchy =
     [ "milvus::RoaringBitmapStats", "structmilvus_1_1RoaringBitmapStats.html", null ],
     [ "milvus::RoleDesc", "classmilvus_1_1RoleDesc.html", null ],
     [ "milvus::RoleUserRequest", "classmilvus_1_1RoleUserRequest.html", null ],
+    [ "milvus::RowPolicy", "classmilvus_1_1RowPolicy.html", null ],
+    [ "milvus::RowPolicyRequest", "classmilvus_1_1RowPolicyRequest.html", null ],
     [ "milvus::RunAnalyzerArguments", "classmilvus_1_1RunAnalyzerArguments.html", null ],
     [ "milvus::RunAnalyzerResponse", "classmilvus_1_1RunAnalyzerResponse.html", null ],
+    [ "milvus::RunningRequestInfo", "classmilvus_1_1RunningRequestInfo.html", null ],
+    [ "milvus::RunningRequestNodeResult", "classmilvus_1_1RunningRequestNodeResult.html", null ],
     [ "milvus::ScopedClientRequestId", "classmilvus_1_1ScopedClientRequestId.html", null ],
     [ "milvus::SearchAggregation", "classmilvus_1_1SearchAggregation.html", null ],
-    [ "milvus::SearchRequestBase", "classmilvus_1_1SearchRequestBase.html", [
-      [ "milvus::SearchRequestVectorAssigner< SubSearchRequest >", "classmilvus_1_1SearchRequestVectorAssigner.html", [
-        [ "milvus::SubSearchRequest", "classmilvus_1_1SubSearchRequest.html", null ]
-      ] ],
-      [ "milvus::SearchRequestVectorAssigner< SearchRequest >", "classmilvus_1_1SearchRequestVectorAssigner.html", [
-        [ "milvus::SearchRequest", "classmilvus_1_1SearchRequest.html", null ]
-      ] ],
-      [ "milvus::SearchArguments", "classmilvus_1_1SearchArguments.html", [
-        [ "milvus::SearchIteratorArguments", "classmilvus_1_1SearchIteratorArguments.html", null ]
-      ] ],
-      [ "milvus::SearchRequestVectorAssigner< T >", "classmilvus_1_1SearchRequestVectorAssigner.html", null ]
-    ] ],
     [ "milvus::SearchResponse", "classmilvus_1_1SearchResponse.html", null ],
     [ "milvus::SearchResults", "classmilvus_1_1SearchResults.html", null ],
     [ "milvus::SegmentInfo", "classmilvus_1_1SegmentInfo.html", [
       [ "milvus::QuerySegmentInfo", "classmilvus_1_1QuerySegmentInfo.html", null ]
     ] ],
+    [ "milvus::SetRLSPrincipalTagsRequest", "classmilvus_1_1SetRLSPrincipalTagsRequest.html", null ],
     [ "milvus::ShardReplica", "classmilvus_1_1ShardReplica.html", null ],
     [ "milvus::SingleResult", "structmilvus_1_1SingleResult.html", null ],
     [ "milvus::SnapshotRequestBase< T >", "classmilvus_1_1SnapshotRequestBase.html", [

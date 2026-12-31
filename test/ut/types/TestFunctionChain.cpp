@@ -69,6 +69,31 @@ TEST_F(FunctionChainTest, MapSortLimitChain) {
     EXPECT_EQ(chain.Ops()[2].Params().at("limit").get<int64_t>(), 10);
 }
 
+TEST_F(FunctionChainTest, GrepHelperQueryScanStage) {
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("text", "-i -e 'timeout'", "matches");
+
+    EXPECT_EQ(chain.Stage(), milvus::FunctionChainStage::QUERY_SCAN);
+    ASSERT_EQ(chain.Ops().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Op(), "grep");
+    ASSERT_EQ(chain.Ops()[0].Inputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Inputs()[0], "text");
+    ASSERT_EQ(chain.Ops()[0].Outputs().size(), 1u);
+    EXPECT_EQ(chain.Ops()[0].Outputs()[0], "matches");
+    EXPECT_EQ(chain.Ops()[0].Params().at("arguments").get<std::string>(), "-i -e 'timeout'");
+}
+
+TEST_F(FunctionChainTest, QueryRequestFunctionChains) {
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("text", "-i -e 'timeout'");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFunctionChains({chain});
+
+    ASSERT_EQ(request.FunctionChains().size(), 1u);
+    EXPECT_EQ(request.FunctionChains()[0].Ops()[0].Op(), "grep");
+}
+
 TEST_F(FunctionChainTest, SearchRequestFunctionChains) {
     milvus::SearchRequest request;
     milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK);

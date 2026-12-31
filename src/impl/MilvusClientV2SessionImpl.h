@@ -46,6 +46,9 @@ class MilvusClientV2SessionImpl final : public MilvusClientV2Session {
     Query(const QueryRequest& request, QueryResponse& response) final;
 
     Status
+    Grep(const GrepRequest& request, QueryResponse& response) final;
+
+    Status
     Get(const GetRequest& request, GetResponse& response) final;
 
     Status

@@ -149,6 +149,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a044725c01c47f6181f78c9845e2c3b42"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a044725c01c47f6181f78c9845e2c3b42">WithConsistencyLevel</a> (<a class="el" href="namespacemilvus.html#a26e8c5ec421df0853e145d04d0fbb414">ConsistencyLevel</a> consistency_level)</td></tr>
 <tr class="memdesc:a044725c01c47f6181f78c9845e2c3b42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the consistency level.  <a href="classmilvus_1_1DQLRequestBase.html#a044725c01c47f6181f78c9845e2c3b42">More...</a><br /></td></tr>
 <tr class="separator:a044725c01c47f6181f78c9845e2c3b42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c966d6ab9e3f8fec3b5ac458725b988"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a8c966d6ab9e3f8fec3b5ac458725b988">RLSPrincipal</a> () const</td></tr>
+<tr class="memdesc:a8c966d6ab9e3f8fec3b5ac458725b988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a8c966d6ab9e3f8fec3b5ac458725b988">More...</a><br /></td></tr>
+<tr class="separator:a8c966d6ab9e3f8fec3b5ac458725b988"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c22d2af7b591b146dd5c3b0aa2085c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a9c22d2af7b591b146dd5c3b0aa2085c1">SetRLSPrincipal</a> (const std::string &amp;principal)</td></tr>
+<tr class="memdesc:a9c22d2af7b591b146dd5c3b0aa2085c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a9c22d2af7b591b146dd5c3b0aa2085c1">More...</a><br /></td></tr>
+<tr class="separator:a9c22d2af7b591b146dd5c3b0aa2085c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19120f1c904f82ec5576c47d0debbb92"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a19120f1c904f82ec5576c47d0debbb92">WithRLSPrincipal</a> (const std::string &amp;principal)</td></tr>
+<tr class="memdesc:a19120f1c904f82ec5576c47d0debbb92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a19120f1c904f82ec5576c47d0debbb92">More...</a><br /></td></tr>
+<tr class="separator:a19120f1c904f82ec5576c47d0debbb92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a4d733f6b0a28e272a088f17c5db234"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a5a4d733f6b0a28e272a088f17c5db234">SkipRLS</a> () const</td></tr>
+<tr class="memdesc:a5a4d733f6b0a28e272a088f17c5db234"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#a5a4d733f6b0a28e272a088f17c5db234">More...</a><br /></td></tr>
+<tr class="separator:a5a4d733f6b0a28e272a088f17c5db234"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affd6580000416b7ce2c6c17a63a56cf3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#affd6580000416b7ce2c6c17a63a56cf3">SetSkipRLS</a> (bool skip_rls)</td></tr>
+<tr class="memdesc:affd6580000416b7ce2c6c17a63a56cf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#affd6580000416b7ce2c6c17a63a56cf3">More...</a><br /></td></tr>
+<tr class="separator:affd6580000416b7ce2c6c17a63a56cf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a9951c6e426b5ad889473bc335b7d83"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a6a9951c6e426b5ad889473bc335b7d83">WithSkipRLS</a> (bool skip_rls)</td></tr>
+<tr class="memdesc:a6a9951c6e426b5ad889473bc335b7d83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#a6a9951c6e426b5ad889473bc335b7d83">More...</a><br /></td></tr>
+<tr class="separator:a6a9951c6e426b5ad889473bc335b7d83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -401,6 +419,38 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a8c966d6ab9e3f8fec3b5ac458725b988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c966d6ab9e3f8fec3b5ac458725b988">&#9670;&nbsp;</a></span>RLSPrincipal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::RLSPrincipal </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the application-level RLS principal name. </p>
+<dl class="section return"><dt>Returns</dt><dd>the principal name. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00206">206</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
 <a id="a5519f0d5403102c414236a25323adda7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5519f0d5403102c414236a25323adda7">&#9670;&nbsp;</a></span>SetCollectionName()</h2>
 
@@ -591,6 +641,114 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a9c22d2af7b591b146dd5c3b0aa2085c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c22d2af7b591b146dd5c3b0aa2085c1">&#9670;&nbsp;</a></span>SetRLSPrincipal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::SetRLSPrincipal </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>principal</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the application-level RLS principal name. </p>
+<p>On an RLS-enabled collection every row-bearing request must supply a non-blank principal or set SkipRLS(true). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">principal</td><td>the principal name. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00217">217</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
+<a id="affd6580000416b7ce2c6c17a63a56cf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affd6580000416b7ce2c6c17a63a56cf3">&#9670;&nbsp;</a></span>SetSkipRLS()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::SetSkipRLS </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>skip_rls</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the flag to bypass RLS enforcement for this request. </p>
+<p>Only allowed when the authenticated user holds the SkipRLS privilege on the collection; <code>rls.force=true</code> rejects it. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">skip_rls</td><td>the skip flag. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00247">247</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
+<a id="a5a4d733f6b0a28e272a088f17c5db234"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a4d733f6b0a28e272a088f17c5db234">&#9670;&nbsp;</a></span>SkipRLS()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::SkipRLS </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the flag to bypass RLS enforcement for this request. </p>
+<dl class="section return"><dt>Returns</dt><dd>the skip flag. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00236">236</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
 <a id="a8a8b48090a78688159b46e49e902a626"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8a8b48090a78688159b46e49e902a626">&#9670;&nbsp;</a></span>WithCollectionName()</h2>
 
@@ -778,6 +936,82 @@ template&lt;typename T &gt; </div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00119">119</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
+<a id="a19120f1c904f82ec5576c47d0debbb92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19120f1c904f82ec5576c47d0debbb92">&#9670;&nbsp;</a></span>WithRLSPrincipal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T&amp; <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::WithRLSPrincipal </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>principal</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the application-level RLS principal name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">principal</td><td>the principal name. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00226">226</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
+
+</div>
+</div>
+<a id="a6a9951c6e426b5ad889473bc335b7d83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a9951c6e426b5ad889473bc335b7d83">&#9670;&nbsp;</a></span>WithSkipRLS()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T&amp; <a class="el" href="classmilvus_1_1DQLRequestBase.html">milvus::DQLRequestBase</a>&lt; T &gt;::WithSkipRLS </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>skip_rls</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the flag to bypass RLS enforcement for this request. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">skip_rls</td><td>the skip flag. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="DQLRequestBase_8h_source.html#l00256">256</a> of file <a class="el" href="DQLRequestBase_8h_source.html">DQLRequestBase.h</a>.</p>
 
 </div>
 </div>

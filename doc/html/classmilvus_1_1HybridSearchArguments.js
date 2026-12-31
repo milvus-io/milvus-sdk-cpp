@@ -1,12 +1,10 @@
 var classmilvus_1_1HybridSearchArguments =
 [
-    [ "AddExtraParam", "classmilvus_1_1HybridSearchArguments.html#ab8fdb3dbef78a646cb2a14ba532cac5b", null ],
     [ "AddOutputField", "classmilvus_1_1HybridSearchArguments.html#aa19d22e010de1b48a4afca192055d2f4", null ],
     [ "AddPartitionName", "classmilvus_1_1HybridSearchArguments.html#a842f6235a51ee743985863325919f30b", null ],
     [ "AddSubRequest", "classmilvus_1_1HybridSearchArguments.html#a8fadee7a13d0619ce59f3d696adfe5ec", null ],
     [ "CollectionName", "classmilvus_1_1HybridSearchArguments.html#a6822fe513483a7f083a9ba173b229059", null ],
     [ "DatabaseName", "classmilvus_1_1HybridSearchArguments.html#afe14c8b22c4bc381c9fd64ab766f4f7d", null ],
-    [ "ExtraParams", "classmilvus_1_1HybridSearchArguments.html#a32e3f89a27bb35799fcaa620aaedc5b4", null ],
     [ "GetConsistencyLevel", "classmilvus_1_1HybridSearchArguments.html#afd5a716950475753cfcdf8576f7f9a15", null ],
     [ "GroupByField", "classmilvus_1_1HybridSearchArguments.html#af56cbf73569f7a0e540d686530b23074", null ],
     [ "GroupSize", "classmilvus_1_1HybridSearchArguments.html#a0e0684915b7fcecbaa746f5f9aef85fd", null ],

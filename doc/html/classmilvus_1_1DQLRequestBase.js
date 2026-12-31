@@ -8,14 +8,20 @@ var classmilvus_1_1DQLRequestBase =
     [ "GetConsistencyLevel", "classmilvus_1_1DQLRequestBase.html#a00c626eb5647a7bbc55847691c6daec4", null ],
     [ "OutputFields", "classmilvus_1_1DQLRequestBase.html#a764b99501c752d8072c5d2d60a00f492", null ],
     [ "PartitionNames", "classmilvus_1_1DQLRequestBase.html#ae9e351dc3f4e92631c24cafeec246e9b", null ],
+    [ "RLSPrincipal", "classmilvus_1_1DQLRequestBase.html#a8c966d6ab9e3f8fec3b5ac458725b988", null ],
     [ "SetCollectionName", "classmilvus_1_1DQLRequestBase.html#a5519f0d5403102c414236a25323adda7", null ],
     [ "SetConsistencyLevel", "classmilvus_1_1DQLRequestBase.html#afcf6451358cb69dccd2a37a4c6b70d27", null ],
     [ "SetDatabaseName", "classmilvus_1_1DQLRequestBase.html#afc81b1f601286204153c594eb6653d4e", null ],
     [ "SetOutputFields", "classmilvus_1_1DQLRequestBase.html#a05d11d18e66b9ecc9ca5a210f6ba7f67", null ],
     [ "SetPartitionNames", "classmilvus_1_1DQLRequestBase.html#a41234d26205ddb66c2f809f455f59897", null ],
+    [ "SetRLSPrincipal", "classmilvus_1_1DQLRequestBase.html#a9c22d2af7b591b146dd5c3b0aa2085c1", null ],
+    [ "SetSkipRLS", "classmilvus_1_1DQLRequestBase.html#affd6580000416b7ce2c6c17a63a56cf3", null ],
+    [ "SkipRLS", "classmilvus_1_1DQLRequestBase.html#a5a4d733f6b0a28e272a088f17c5db234", null ],
     [ "WithCollectionName", "classmilvus_1_1DQLRequestBase.html#a8a8b48090a78688159b46e49e902a626", null ],
     [ "WithConsistencyLevel", "classmilvus_1_1DQLRequestBase.html#a044725c01c47f6181f78c9845e2c3b42", null ],
     [ "WithDatabaseName", "classmilvus_1_1DQLRequestBase.html#a524b404e62b88b7fdd0bfff44fdf7761", null ],
     [ "WithOutputFields", "classmilvus_1_1DQLRequestBase.html#a3ba13f2b21094a990eebd48c7ced1c6e", null ],
-    [ "WithPartitionNames", "classmilvus_1_1DQLRequestBase.html#ac3f12ffbc918ddcef5bf7d7d71230868", null ]
+    [ "WithPartitionNames", "classmilvus_1_1DQLRequestBase.html#ac3f12ffbc918ddcef5bf7d7d71230868", null ],
+    [ "WithRLSPrincipal", "classmilvus_1_1DQLRequestBase.html#a19120f1c904f82ec5576c47d0debbb92", null ],
+    [ "WithSkipRLS", "classmilvus_1_1DQLRequestBase.html#a6a9951c6e426b5ad889473bc335b7d83", null ]
 ];

@@ -105,54 +105,171 @@ $(document).ready(function(){initNavTree('CompactionPlan_8h_source.html',''); in
 <div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160; </div>
 <div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160; </div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160; </div>
-<div class="line"><a name="l00029"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html">   29</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1CompactionPlan.html">CompactionPlan</a> {</div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160; <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a7b530d73a72251e01e7b1757c6c15532">   34</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a7b530d73a72251e01e7b1757c6c15532">CompactionPlan</a>();</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
-<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ab56141041265c330f352923081a4af35">   41</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ab56141041265c330f352923081a4af35">CompactionPlan</a>(<span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp; segments, int64_t dst_segment);</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a71d0a329ce6789c3d989439aad07625b">   48</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a71d0a329ce6789c3d989439aad07625b">CompactionPlan</a>(std::vector&lt;int64_t&gt;&amp;&amp; segments, int64_t dst_segment);</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp;</div>
-<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a5a2bf812c105790f53859d3cbe503f49">   55</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a5a2bf812c105790f53859d3cbe503f49">SourceSegments</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a2adb630c514a2d8262ef9f9333883bc0">   62</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a2adb630c514a2d8262ef9f9333883bc0">SetSourceSegments</a>(<span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp; segments);</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160; </div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a2929a97a02802fe807c9a99b5758c625">   69</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a2929a97a02802fe807c9a99b5758c625">SetSourceSegments</a>(std::vector&lt;int64_t&gt;&amp;&amp; segments);</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    int64_t</div>
-<div class="line"><a name="l00076"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a0765051a47792bb18045190d5751998a">   76</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a0765051a47792bb18045190d5751998a">DestinySegemnt</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#aa7e24bf3960613e661f0f281ba9ef298">   83</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#aa7e24bf3960613e661f0f281ba9ef298">SetDestinySegemnt</a>(int64_t <span class="keywordtype">id</span>);</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160; </div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160; <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    std::vector&lt;int64_t&gt; src_segments_;</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    int64_t dst_segment_ = 0;</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;};</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
-<div class="line"><a name="l00093"></a><span class="lineno"><a class="line" href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">   93</a></span>&#160;<span class="keyword">using</span> <a class="code" href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">CompactionPlans</a> = std::vector&lt;CompactionPlan&gt;;</div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160; </div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;}  <span class="comment">// namespace milvus</span></div>
-<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html">milvus::CompactionPlan</a></div><div class="ttdoc">Compaction plan information.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00029">CompactionPlan.h:29</a></div></div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="preprocessor">#include &quot;milvus/Export.h&quot;</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160; </div>
+<div class="line"><a name="l00030"></a><span class="lineno"><a class="line" href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">   30</a></span>&#160;<span class="keyword">enum class</span> <a class="code" href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">CompactionType</a> {</div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;    UNDEFINED = 0,</div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;    MERGE = 2,</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;    MIX = 3,</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;    SINGLE = 4,</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    MINOR = 5,</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    MAJOR = 6,</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    LEVEL0_DELETE = 7,</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    CLUSTERING = 8,</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    SORT = 9,</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    PARTITION_KEY_SORT = 10,</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    CLUSTERING_PARTITION_KEY_SORT = 11,</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    BUMP_SCHEMA_VERSION = 12,</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;};</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
+<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">   48</a></span>&#160;<span class="keyword">enum class</span> <a class="code" href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">CompactionTaskState</a> {</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    UNKNOWN = 0,</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    EXECUTING = 1,</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    PIPELINING = 2,</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    COMPLETED = 3,</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    FAILED = 4,</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    TIMEOUT = 5,</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    ANALYZING = 6,</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    INDEXING = 7,</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    CLEANED = 8,</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    META_SAVED = 9,</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    STATISTIC = 10,</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;};</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
+<div class="line"><a name="l00066"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html">   66</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1CompactionPlan.html">CompactionPlan</a> {</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00071"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a7b530d73a72251e01e7b1757c6c15532">   71</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a7b530d73a72251e01e7b1757c6c15532">CompactionPlan</a>();</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ab56141041265c330f352923081a4af35">   78</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ab56141041265c330f352923081a4af35">CompactionPlan</a>(<span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp; segments, int64_t dst_segment);</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
+<div class="line"><a name="l00085"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a71d0a329ce6789c3d989439aad07625b">   85</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a71d0a329ce6789c3d989439aad07625b">CompactionPlan</a>(std::vector&lt;int64_t&gt;&amp;&amp; segments, int64_t dst_segment);</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp;</div>
+<div class="line"><a name="l00092"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a5a2bf812c105790f53859d3cbe503f49">   92</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a5a2bf812c105790f53859d3cbe503f49">SourceSegments</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160; </div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a2adb630c514a2d8262ef9f9333883bc0">   99</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a2adb630c514a2d8262ef9f9333883bc0">SetSourceSegments</a>(<span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp; segments);</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160; </div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00106"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a2929a97a02802fe807c9a99b5758c625">  106</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a2929a97a02802fe807c9a99b5758c625">SetSourceSegments</a>(std::vector&lt;int64_t&gt;&amp;&amp; segments);</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160; </div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    int64_t</div>
+<div class="line"><a name="l00113"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a0765051a47792bb18045190d5751998a">  113</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a0765051a47792bb18045190d5751998a">DestinySegemnt</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160; </div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00120"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#aa7e24bf3960613e661f0f281ba9ef298">  120</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#aa7e24bf3960613e661f0f281ba9ef298">SetDestinySegemnt</a>(int64_t <span class="keywordtype">id</span>);</div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160; </div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    int64_t</div>
+<div class="line"><a name="l00127"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a4a28e3c50c87ff5e48719b90bb429ac1">  127</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a4a28e3c50c87ff5e48719b90bb429ac1">PlanId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160; </div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00134"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ace41b7c1f42c7fea114cfa2c9551606b">  134</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ace41b7c1f42c7fea114cfa2c9551606b">SetPlanId</a>(int64_t plan_id);</div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160; </div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    int64_t</div>
+<div class="line"><a name="l00141"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a99523e2226857924078d278c2114cff5">  141</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a99523e2226857924078d278c2114cff5">TriggerId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160; </div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00148"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a5547904a193e7f2ba110523f6a73c43d">  148</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a5547904a193e7f2ba110523f6a73c43d">SetTriggerId</a>(int64_t trigger_id);</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160; </div>
+<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;    int64_t</div>
+<div class="line"><a name="l00155"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ac4d511a042ee649a2613b1ab537d473e">  155</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ac4d511a042ee649a2613b1ab537d473e">CollectionId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160; </div>
+<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00162"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a8674d6c66d9ad9bd5fcac9cf60044546">  162</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a8674d6c66d9ad9bd5fcac9cf60044546">SetCollectionId</a>(int64_t collection_id);</div>
+<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160; </div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;    int64_t</div>
+<div class="line"><a name="l00169"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ae81239f06bf5e84391fa2e9f0154577f">  169</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ae81239f06bf5e84391fa2e9f0154577f">PartitionId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160; </div>
+<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00176"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a88bc42f71cc6aedb7fac0ce018b4f780">  176</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a88bc42f71cc6aedb7fac0ce018b4f780">SetPartitionId</a>(int64_t partition_id);</div>
+<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160; </div>
+<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00183"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a9cbb4240f0a0d5e1b2e80547715d436a">  183</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a9cbb4240f0a0d5e1b2e80547715d436a">Channel</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160; </div>
+<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00190"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ac83aefcf08e71b61da40f76d3b328a2b">  190</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ac83aefcf08e71b61da40f76d3b328a2b">SetChannel</a>(<span class="keyword">const</span> std::string&amp; channel);</div>
+<div class="line"><a name="l00191"></a><span class="lineno">  191</span>&#160; </div>
+<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160;    <a class="code" href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">CompactionType</a></div>
+<div class="line"><a name="l00197"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a77e9d688bdb6063cd3421e68fe24e358">  197</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a77e9d688bdb6063cd3421e68fe24e358">Type</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00198"></a><span class="lineno">  198</span>&#160; </div>
+<div class="line"><a name="l00203"></a><span class="lineno">  203</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00204"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#aba2bcde537dbb8fb17c77b9558aa1c53">  204</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#aba2bcde537dbb8fb17c77b9558aa1c53">SetType</a>(<a class="code" href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">CompactionType</a> type);</div>
+<div class="line"><a name="l00205"></a><span class="lineno">  205</span>&#160; </div>
+<div class="line"><a name="l00210"></a><span class="lineno">  210</span>&#160;    <a class="code" href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">CompactionTaskState</a></div>
+<div class="line"><a name="l00211"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#afb60bf90c603ed2bb945f5e536d02d14">  211</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#afb60bf90c603ed2bb945f5e536d02d14">State</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00212"></a><span class="lineno">  212</span>&#160; </div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00218"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#ab07536c2a94e2b2b7af3921755bf6a3e">  218</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#ab07536c2a94e2b2b7af3921755bf6a3e">SetState</a>(<a class="code" href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">CompactionTaskState</a> state);</div>
+<div class="line"><a name="l00219"></a><span class="lineno">  219</span>&#160; </div>
+<div class="line"><a name="l00224"></a><span class="lineno">  224</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00225"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a9945fe4952bfad07bcf49116cad3a823">  225</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a9945fe4952bfad07bcf49116cad3a823">FailureReason</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00226"></a><span class="lineno">  226</span>&#160; </div>
+<div class="line"><a name="l00231"></a><span class="lineno">  231</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00232"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a6142add287623b1ac083d057c7de9c8a">  232</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a6142add287623b1ac083d057c7de9c8a">SetFailureReason</a>(<span class="keyword">const</span> std::string&amp; failure_reason);</div>
+<div class="line"><a name="l00233"></a><span class="lineno">  233</span>&#160; </div>
+<div class="line"><a name="l00238"></a><span class="lineno">  238</span>&#160;    <span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp;</div>
+<div class="line"><a name="l00239"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a05fb69f165f77d76477cfc5125e77671">  239</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a05fb69f165f77d76477cfc5125e77671">Targets</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00240"></a><span class="lineno">  240</span>&#160; </div>
+<div class="line"><a name="l00245"></a><span class="lineno">  245</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00246"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a0fb190486a73d1ec6acd6f6e7be5036e">  246</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a0fb190486a73d1ec6acd6f6e7be5036e">SetTargets</a>(<span class="keyword">const</span> std::vector&lt;int64_t&gt;&amp; targets);</div>
+<div class="line"><a name="l00247"></a><span class="lineno">  247</span>&#160; </div>
+<div class="line"><a name="l00252"></a><span class="lineno">  252</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00253"></a><span class="lineno"><a class="line" href="classmilvus_1_1CompactionPlan.html#a97f80e99995313802d90a1c7fb110f8d">  253</a></span>&#160;    <a class="code" href="classmilvus_1_1CompactionPlan.html#a97f80e99995313802d90a1c7fb110f8d">SetTargets</a>(std::vector&lt;int64_t&gt;&amp;&amp; targets);</div>
+<div class="line"><a name="l00254"></a><span class="lineno">  254</span>&#160; </div>
+<div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160; <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00256"></a><span class="lineno">  256</span>&#160;    std::vector&lt;int64_t&gt; src_segments_;</div>
+<div class="line"><a name="l00257"></a><span class="lineno">  257</span>&#160;    int64_t dst_segment_ = 0;</div>
+<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    int64_t plan_id_ = 0;</div>
+<div class="line"><a name="l00259"></a><span class="lineno">  259</span>&#160;    int64_t trigger_id_ = 0;</div>
+<div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160;    int64_t collection_id_ = 0;</div>
+<div class="line"><a name="l00261"></a><span class="lineno">  261</span>&#160;    int64_t partition_id_ = 0;</div>
+<div class="line"><a name="l00262"></a><span class="lineno">  262</span>&#160;    std::string channel_;</div>
+<div class="line"><a name="l00263"></a><span class="lineno">  263</span>&#160;    <a class="code" href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">CompactionType</a> type_{CompactionType::UNDEFINED};</div>
+<div class="line"><a name="l00264"></a><span class="lineno">  264</span>&#160;    <a class="code" href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">CompactionTaskState</a> state_{CompactionTaskState::UNKNOWN};</div>
+<div class="line"><a name="l00265"></a><span class="lineno">  265</span>&#160;    std::string failure_reason_;</div>
+<div class="line"><a name="l00266"></a><span class="lineno">  266</span>&#160;    std::vector&lt;int64_t&gt; targets_;</div>
+<div class="line"><a name="l00267"></a><span class="lineno">  267</span>&#160;};</div>
+<div class="line"><a name="l00268"></a><span class="lineno">  268</span>&#160; </div>
+<div class="line"><a name="l00272"></a><span class="lineno"><a class="line" href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">  272</a></span>&#160;<span class="keyword">using</span> <a class="code" href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">CompactionPlans</a> = std::vector&lt;CompactionPlan&gt;;</div>
+<div class="line"><a name="l00273"></a><span class="lineno">  273</span>&#160; </div>
+<div class="line"><a name="l00274"></a><span class="lineno">  274</span>&#160;}  <span class="comment">// namespace milvus</span></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html">milvus::CompactionPlan</a></div><div class="ttdoc">Compaction plan information.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00066">CompactionPlan.h:66</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a05fb69f165f77d76477cfc5125e77671"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a05fb69f165f77d76477cfc5125e77671">milvus::CompactionPlan::Targets</a></div><div class="ttdeci">const std::vector&lt; int64_t &gt; &amp; Targets() const</div><div class="ttdoc">The complete output segment set.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a0765051a47792bb18045190d5751998a"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a0765051a47792bb18045190d5751998a">milvus::CompactionPlan::DestinySegemnt</a></div><div class="ttdeci">int64_t DestinySegemnt() const</div><div class="ttdoc">New generated segment id after merging.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a0fb190486a73d1ec6acd6f6e7be5036e"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a0fb190486a73d1ec6acd6f6e7be5036e">milvus::CompactionPlan::SetTargets</a></div><div class="ttdeci">void SetTargets(const std::vector&lt; int64_t &gt; &amp;targets)</div><div class="ttdoc">Set the complete output segment set.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a2929a97a02802fe807c9a99b5758c625"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a2929a97a02802fe807c9a99b5758c625">milvus::CompactionPlan::SetSourceSegments</a></div><div class="ttdeci">void SetSourceSegments(std::vector&lt; int64_t &gt; &amp;&amp;segments)</div><div class="ttdoc">Set segment id array to be merged.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a2adb630c514a2d8262ef9f9333883bc0"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a2adb630c514a2d8262ef9f9333883bc0">milvus::CompactionPlan::SetSourceSegments</a></div><div class="ttdeci">void SetSourceSegments(const std::vector&lt; int64_t &gt; &amp;segments)</div><div class="ttdoc">Set segment id array to be merged.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a4a28e3c50c87ff5e48719b90bb429ac1"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a4a28e3c50c87ff5e48719b90bb429ac1">milvus::CompactionPlan::PlanId</a></div><div class="ttdeci">int64_t PlanId() const</div><div class="ttdoc">The server-side compaction task identifier.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a5547904a193e7f2ba110523f6a73c43d"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a5547904a193e7f2ba110523f6a73c43d">milvus::CompactionPlan::SetTriggerId</a></div><div class="ttdeci">void SetTriggerId(int64_t trigger_id)</div><div class="ttdoc">Set the compaction trigger id.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a5a2bf812c105790f53859d3cbe503f49"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a5a2bf812c105790f53859d3cbe503f49">milvus::CompactionPlan::SourceSegments</a></div><div class="ttdeci">const std::vector&lt; int64_t &gt; &amp; SourceSegments() const</div><div class="ttdoc">Segment id array to be merged.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a6142add287623b1ac083d057c7de9c8a"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a6142add287623b1ac083d057c7de9c8a">milvus::CompactionPlan::SetFailureReason</a></div><div class="ttdeci">void SetFailureReason(const std::string &amp;failure_reason)</div><div class="ttdoc">Set the failure reason of this compaction task.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a71d0a329ce6789c3d989439aad07625b"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a71d0a329ce6789c3d989439aad07625b">milvus::CompactionPlan::CompactionPlan</a></div><div class="ttdeci">CompactionPlan(std::vector&lt; int64_t &gt; &amp;&amp;segments, int64_t dst_segment)</div><div class="ttdoc">Constructor.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a77e9d688bdb6063cd3421e68fe24e358"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a77e9d688bdb6063cd3421e68fe24e358">milvus::CompactionPlan::Type</a></div><div class="ttdeci">CompactionType Type() const</div><div class="ttdoc">The type of this compaction task.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a7b530d73a72251e01e7b1757c6c15532"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a7b530d73a72251e01e7b1757c6c15532">milvus::CompactionPlan::CompactionPlan</a></div><div class="ttdeci">CompactionPlan()</div><div class="ttdoc">Construct a new Compaction Plan object.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a8674d6c66d9ad9bd5fcac9cf60044546"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a8674d6c66d9ad9bd5fcac9cf60044546">milvus::CompactionPlan::SetCollectionId</a></div><div class="ttdeci">void SetCollectionId(int64_t collection_id)</div><div class="ttdoc">Set the collection id of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a88bc42f71cc6aedb7fac0ce018b4f780"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a88bc42f71cc6aedb7fac0ce018b4f780">milvus::CompactionPlan::SetPartitionId</a></div><div class="ttdeci">void SetPartitionId(int64_t partition_id)</div><div class="ttdoc">Set the partition id of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a97f80e99995313802d90a1c7fb110f8d"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a97f80e99995313802d90a1c7fb110f8d">milvus::CompactionPlan::SetTargets</a></div><div class="ttdeci">void SetTargets(std::vector&lt; int64_t &gt; &amp;&amp;targets)</div><div class="ttdoc">Set the complete output segment set.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a9945fe4952bfad07bcf49116cad3a823"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a9945fe4952bfad07bcf49116cad3a823">milvus::CompactionPlan::FailureReason</a></div><div class="ttdeci">const std::string &amp; FailureReason() const</div><div class="ttdoc">The failure reason of this compaction task, empty when it succeeded.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a99523e2226857924078d278c2114cff5"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a99523e2226857924078d278c2114cff5">milvus::CompactionPlan::TriggerId</a></div><div class="ttdeci">int64_t TriggerId() const</div><div class="ttdoc">The compaction trigger id.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_a9cbb4240f0a0d5e1b2e80547715d436a"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#a9cbb4240f0a0d5e1b2e80547715d436a">milvus::CompactionPlan::Channel</a></div><div class="ttdeci">const std::string &amp; Channel() const</div><div class="ttdoc">The channel of this compaction task.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_aa7e24bf3960613e661f0f281ba9ef298"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#aa7e24bf3960613e661f0f281ba9ef298">milvus::CompactionPlan::SetDestinySegemnt</a></div><div class="ttdeci">void SetDestinySegemnt(int64_t id)</div><div class="ttdoc">Set segment id.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ab07536c2a94e2b2b7af3921755bf6a3e"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ab07536c2a94e2b2b7af3921755bf6a3e">milvus::CompactionPlan::SetState</a></div><div class="ttdeci">void SetState(CompactionTaskState state)</div><div class="ttdoc">Set the state of this compaction task.</div></div>
 <div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ab56141041265c330f352923081a4af35"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ab56141041265c330f352923081a4af35">milvus::CompactionPlan::CompactionPlan</a></div><div class="ttdeci">CompactionPlan(const std::vector&lt; int64_t &gt; &amp;segments, int64_t dst_segment)</div><div class="ttdoc">Constructor.</div></div>
-<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00025">BulkImport.h:25</a></div></div>
-<div class="ttc" id="anamespacemilvus_html_ae8e1cc7774a3ff7a1c5d564c1937bec8"><div class="ttname"><a href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">milvus::CompactionPlans</a></div><div class="ttdeci">std::vector&lt; CompactionPlan &gt; CompactionPlans</div><div class="ttdoc">CompactionPlans objects array.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00093">CompactionPlan.h:93</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_aba2bcde537dbb8fb17c77b9558aa1c53"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#aba2bcde537dbb8fb17c77b9558aa1c53">milvus::CompactionPlan::SetType</a></div><div class="ttdeci">void SetType(CompactionType type)</div><div class="ttdoc">Set the type of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ac4d511a042ee649a2613b1ab537d473e"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ac4d511a042ee649a2613b1ab537d473e">milvus::CompactionPlan::CollectionId</a></div><div class="ttdeci">int64_t CollectionId() const</div><div class="ttdoc">The collection id of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ac83aefcf08e71b61da40f76d3b328a2b"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ac83aefcf08e71b61da40f76d3b328a2b">milvus::CompactionPlan::SetChannel</a></div><div class="ttdeci">void SetChannel(const std::string &amp;channel)</div><div class="ttdoc">Set the channel of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ace41b7c1f42c7fea114cfa2c9551606b"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ace41b7c1f42c7fea114cfa2c9551606b">milvus::CompactionPlan::SetPlanId</a></div><div class="ttdeci">void SetPlanId(int64_t plan_id)</div><div class="ttdoc">Set the server-side compaction task identifier.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_ae81239f06bf5e84391fa2e9f0154577f"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#ae81239f06bf5e84391fa2e9f0154577f">milvus::CompactionPlan::PartitionId</a></div><div class="ttdeci">int64_t PartitionId() const</div><div class="ttdoc">The partition id of this compaction task.</div></div>
+<div class="ttc" id="aclassmilvus_1_1CompactionPlan_html_afb60bf90c603ed2bb945f5e536d02d14"><div class="ttname"><a href="classmilvus_1_1CompactionPlan.html#afb60bf90c603ed2bb945f5e536d02d14">milvus::CompactionPlan::State</a></div><div class="ttdeci">CompactionTaskState State() const</div><div class="ttdoc">The state of this compaction task.</div></div>
+<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00038">BulkImport.h:38</a></div></div>
+<div class="ttc" id="anamespacemilvus_html_a48901f267e0454e01250b0b3630e9a57"><div class="ttname"><a href="namespacemilvus.html#a48901f267e0454e01250b0b3630e9a57">milvus::CompactionType</a></div><div class="ttdeci">CompactionType</div><div class="ttdoc">Type of one compaction task.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00030">CompactionPlan.h:30</a></div></div>
+<div class="ttc" id="anamespacemilvus_html_ae8e1cc7774a3ff7a1c5d564c1937bec8"><div class="ttname"><a href="namespacemilvus.html#ae8e1cc7774a3ff7a1c5d564c1937bec8">milvus::CompactionPlans</a></div><div class="ttdeci">std::vector&lt; CompactionPlan &gt; CompactionPlans</div><div class="ttdoc">CompactionPlans objects array.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00272">CompactionPlan.h:272</a></div></div>
+<div class="ttc" id="anamespacemilvus_html_af3366c335efdeb37a59a328811d0ca44"><div class="ttname"><a href="namespacemilvus.html#af3366c335efdeb37a59a328811d0ca44">milvus::CompactionTaskState</a></div><div class="ttdeci">CompactionTaskState</div><div class="ttdoc">State of one compaction task.</div><div class="ttdef"><b>Definition:</b> <a href="CompactionPlan_8h_source.html#l00048">CompactionPlan.h:48</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

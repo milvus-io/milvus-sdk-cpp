@@ -179,6 +179,17 @@ TEST_F(UnconnectMilvusMockedTest, V2SessionUnaryRoutingAndIsolation) {
     milvus::QueryResponse query_response;
     EXPECT_TRUE(session_b->Query(query_request, query_response).IsOk());
 
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const milvus::proto::milvus::QueryRequest* request,
+                     milvus::proto::milvus::QueryResults*) {
+            EXPECT_EQ(CountParam(request->query_params(), "cluster_id", "cluster-b"), 1);
+            return ::grpc::Status{};
+        });
+    milvus::GrepRequest grep_request;
+    grep_request.WithCollectionName("foo").WithTextField("body").WithArgs("-i -e 'milvus'");
+    milvus::QueryResponse grep_response;
+    EXPECT_TRUE(session_b->Grep(grep_request, grep_response).IsOk());
+
     EXPECT_CALL(service_, HybridSearch(_, _, _))
         .WillOnce([](::grpc::ServerContext*, const milvus::proto::milvus::HybridSearchRequest* request,
                      milvus::proto::milvus::SearchResults* response) {

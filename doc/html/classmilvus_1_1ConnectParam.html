@@ -188,6 +188,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a04d91264b508c84e38c650a159c8bc7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1ConnectParam.html">ConnectParam</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">WithKeepaliveWithoutCalls</a> (bool keepalive_without_calls)</td></tr>
 <tr class="memdesc:a04d91264b508c84e38c650a159c8bc7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set keepalive without calls or not.  <a href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">More...</a><br /></td></tr>
 <tr class="separator:a04d91264b508c84e38c650a159c8bc7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b682c4af0519ed2b818162f0ba166c0"><td class="memItemLeft" align="right" valign="top"><a id="a4b682c4af0519ed2b818162f0ba166c0"></a>
+<a class="el" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ConnectParam.html#a4b682c4af0519ed2b818162f0ba166c0">Compression</a> () const</td></tr>
+<tr class="memdesc:a4b682c4af0519ed2b818162f0ba166c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the outgoing gRPC message compression. Defaults to NONE. <br /></td></tr>
+<tr class="separator:a4b682c4af0519ed2b818162f0ba166c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a819dcdeafd741347ece2aed4b5fe3ae1"><td class="memItemLeft" align="right" valign="top"><a id="a819dcdeafd741347ece2aed4b5fe3ae1"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>SetCompression</b> (<a class="el" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a> compression)</td></tr>
+<tr class="separator:a819dcdeafd741347ece2aed4b5fe3ae1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48af64e5f57d1fff97ddca676de96b46"><td class="memItemLeft" align="right" valign="top"><a id="a48af64e5f57d1fff97ddca676de96b46"></a>
+<a class="el" href="classmilvus_1_1ConnectParam.html">ConnectParam</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ConnectParam.html#a48af64e5f57d1fff97ddca676de96b46">WithCompression</a> (<a class="el" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a> compression)</td></tr>
+<tr class="memdesc:a48af64e5f57d1fff97ddca676de96b46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select the outgoing gRPC message compression for this connection. <br /></td></tr>
+<tr class="separator:a48af64e5f57d1fff97ddca676de96b46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a493640d0514a2603e2911082e897d67a"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">RpcDeadlineMs</a> () const</td></tr>
 <tr class="memdesc:a493640d0514a2603e2911082e897d67a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get deadline value of rpc call in milliseconds.  <a href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">More...</a><br /></td></tr>
 <tr class="separator:a493640d0514a2603e2911082e897d67a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -264,12 +275,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 <div class="line">param.<a class="code" href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">SetToken</a>(<span class="stringliteral">&quot;root:Milvus&quot;</span>);</div>
 <div class="line"><span class="keyword">auto</span> client = <a class="code" href="classmilvus_1_1MilvusClientV2.html#aba4ca1ff90eaddf9ee5b98336dd5b2fa">milvus::MilvusClientV2::Create</a>();</div>
 <div class="line"><span class="keyword">auto</span> status = client-&gt;Connect(param);</div>
-<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00037">ConnectParam.h:37</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00040">ConnectParam.h:40</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_af2402342f29e1d63d073cc86415fd11a"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">milvus::ConnectParam::SetToken</a></div><div class="ttdeci">void SetToken(const std::string &amp;token)</div><div class="ttdoc">Set the token for connecting to Milvus.</div></div>
 <div class="ttc" id="aclassmilvus_1_1MilvusClientV2_html_aba4ca1ff90eaddf9ee5b98336dd5b2fa"><div class="ttname"><a href="classmilvus_1_1MilvusClientV2.html#aba4ca1ff90eaddf9ee5b98336dd5b2fa">milvus::MilvusClientV2::Create</a></div><div class="ttdeci">static std::shared_ptr&lt; MilvusClientV2 &gt; Create()</div><div class="ttdoc">Create a MilvusClientV2 instance.</div></div>
 </div><!-- fragment --> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ConnectParam_8h_source.html#l00037">37</a> of file <a class="el" href="ConnectParam_8h_source.html">ConnectParam.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ConnectParam_8h_source.html#l00040">40</a> of file <a class="el" href="ConnectParam_8h_source.html">ConnectParam.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aaa8a620ff94f773642810b15a024ef44"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa8a620ff94f773642810b15a024ef44">&#9670;&nbsp;</a></span>ConnectParam() <span class="overload">[1/5]</span></h2>
@@ -369,7 +380,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 </div><div class="memdoc">
 
 <p>Constructor. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000025">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000035">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">host</td><td>the host. </td></tr>
@@ -413,7 +424,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 </div><div class="memdoc">
 
 <p>Constructor. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000026">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000036">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">host</td><td>the host. </td></tr>
@@ -464,7 +475,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 </div><div class="memdoc">
 
 <p>Constructor. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000027">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000037">Deprecated:</a></b></dt><dd>host/port is replaced by uri </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">host</td><td>the host. </td></tr>

@@ -228,6 +228,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6c34b9248a3f5bab3331cfd203bddc16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequest.html#a6c34b9248a3f5bab3331cfd203bddc16">WithTimezone</a> (const std::string &amp;timezone)</td></tr>
 <tr class="memdesc:a6c34b9248a3f5bab3331cfd203bddc16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set timezone, takes effect for Timestamptz field.  <a href="classmilvus_1_1SearchRequest.html#a6c34b9248a3f5bab3331cfd203bddc16">More...</a><br /></td></tr>
 <tr class="separator:a6c34b9248a3f5bab3331cfd203bddc16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a225808c73de2dea74c07a16441d0a216"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequest.html#a225808c73de2dea74c07a16441d0a216">TimeFields</a> () const</td></tr>
+<tr class="memdesc:a225808c73de2dea74c07a16441d0a216"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the timestamp elements to extract from Timestamptz fields.  <a href="classmilvus_1_1SearchRequest.html#a225808c73de2dea74c07a16441d0a216">More...</a><br /></td></tr>
+<tr class="separator:a225808c73de2dea74c07a16441d0a216"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82ffd24191ed54e5efe4134d5e123ebb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequest.html#a82ffd24191ed54e5efe4134d5e123ebb">SetTimeFields</a> (const std::string &amp;time_fields)</td></tr>
+<tr class="memdesc:a82ffd24191ed54e5efe4134d5e123ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the timestamp elements to extract from Timestamptz fields.  <a href="classmilvus_1_1SearchRequest.html#a82ffd24191ed54e5efe4134d5e123ebb">More...</a><br /></td></tr>
+<tr class="separator:a82ffd24191ed54e5efe4134d5e123ebb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a192fa8182939e30d68c8c0c22ae63c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequest.html#a4a192fa8182939e30d68c8c0c22ae63c">WithTimeFields</a> (const std::string &amp;time_fields)</td></tr>
+<tr class="memdesc:a4a192fa8182939e30d68c8c0c22ae63c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the timestamp elements to extract from Timestamptz fields.  <a href="classmilvus_1_1SearchRequest.html#a4a192fa8182939e30d68c8c0c22ae63c">More...</a><br /></td></tr>
+<tr class="separator:a4a192fa8182939e30d68c8c0c22ae63c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:accf1a4c6a85f4e4e0ab6ad668ba9b33b"><td class="memItemLeft" align="right" valign="top">const HighlighterPtr &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequest.html#accf1a4c6a85f4e4e0ab6ad668ba9b33b">GetHighlighter</a> () const</td></tr>
 <tr class="memdesc:accf1a4c6a85f4e4e0ab6ad668ba9b33b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get highlighter.  <a href="classmilvus_1_1SearchRequest.html#accf1a4c6a85f4e4e0ab6ad668ba9b33b">More...</a><br /></td></tr>
 <tr class="separator:accf1a4c6a85f4e4e0ab6ad668ba9b33b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -313,6 +322,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a044725c01c47f6181f78c9845e2c3b42 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a044725c01c47f6181f78c9845e2c3b42">WithConsistencyLevel</a> (<a class="el" href="namespacemilvus.html#a26e8c5ec421df0853e145d04d0fbb414">ConsistencyLevel</a> consistency_level)</td></tr>
 <tr class="memdesc:a044725c01c47f6181f78c9845e2c3b42 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the consistency level.  <a href="classmilvus_1_1DQLRequestBase.html#a044725c01c47f6181f78c9845e2c3b42">More...</a><br /></td></tr>
 <tr class="separator:a044725c01c47f6181f78c9845e2c3b42 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c966d6ab9e3f8fec3b5ac458725b988 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a8c966d6ab9e3f8fec3b5ac458725b988">RLSPrincipal</a> () const</td></tr>
+<tr class="memdesc:a8c966d6ab9e3f8fec3b5ac458725b988 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a8c966d6ab9e3f8fec3b5ac458725b988">More...</a><br /></td></tr>
+<tr class="separator:a8c966d6ab9e3f8fec3b5ac458725b988 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c22d2af7b591b146dd5c3b0aa2085c1 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a9c22d2af7b591b146dd5c3b0aa2085c1">SetRLSPrincipal</a> (const std::string &amp;principal)</td></tr>
+<tr class="memdesc:a9c22d2af7b591b146dd5c3b0aa2085c1 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a9c22d2af7b591b146dd5c3b0aa2085c1">More...</a><br /></td></tr>
+<tr class="separator:a9c22d2af7b591b146dd5c3b0aa2085c1 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19120f1c904f82ec5576c47d0debbb92 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a19120f1c904f82ec5576c47d0debbb92">WithRLSPrincipal</a> (const std::string &amp;principal)</td></tr>
+<tr class="memdesc:a19120f1c904f82ec5576c47d0debbb92 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the application-level RLS principal name.  <a href="classmilvus_1_1DQLRequestBase.html#a19120f1c904f82ec5576c47d0debbb92">More...</a><br /></td></tr>
+<tr class="separator:a19120f1c904f82ec5576c47d0debbb92 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a4d733f6b0a28e272a088f17c5db234 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a5a4d733f6b0a28e272a088f17c5db234">SkipRLS</a> () const</td></tr>
+<tr class="memdesc:a5a4d733f6b0a28e272a088f17c5db234 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#a5a4d733f6b0a28e272a088f17c5db234">More...</a><br /></td></tr>
+<tr class="separator:a5a4d733f6b0a28e272a088f17c5db234 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affd6580000416b7ce2c6c17a63a56cf3 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#affd6580000416b7ce2c6c17a63a56cf3">SetSkipRLS</a> (bool skip_rls)</td></tr>
+<tr class="memdesc:affd6580000416b7ce2c6c17a63a56cf3 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#affd6580000416b7ce2c6c17a63a56cf3">More...</a><br /></td></tr>
+<tr class="separator:affd6580000416b7ce2c6c17a63a56cf3 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a9951c6e426b5ad889473bc335b7d83 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1DQLRequestBase.html#a6a9951c6e426b5ad889473bc335b7d83">WithSkipRLS</a> (bool skip_rls)</td></tr>
+<tr class="memdesc:a6a9951c6e426b5ad889473bc335b7d83 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the flag to bypass RLS enforcement for this request.  <a href="classmilvus_1_1DQLRequestBase.html#a6a9951c6e426b5ad889473bc335b7d83">More...</a><br /></td></tr>
+<tr class="separator:a6a9951c6e426b5ad889473bc335b7d83 inherit pub_methods_classmilvus_1_1DQLRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classmilvus_1_1SearchRequestVectorAssigner"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classmilvus_1_1SearchRequestVectorAssigner')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classmilvus_1_1SearchRequestVectorAssigner.html">milvus::SearchRequestVectorAssigner&lt; SearchRequest &gt;</a></td></tr>
 <tr class="memitem:ae34166ec24432f32c149b93fd500ed81 inherit pub_methods_classmilvus_1_1SearchRequestVectorAssigner"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestVectorAssigner.html#ae34166ec24432f32c149b93fd500ed81">AddBinaryVector</a> (const std::string &amp;vector)</td></tr>
 <tr class="memdesc:ae34166ec24432f32c149b93fd500ed81 inherit pub_methods_classmilvus_1_1SearchRequestVectorAssigner"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a binary vector to search request.  <a href="classmilvus_1_1SearchRequestVectorAssigner.html#ae34166ec24432f32c149b93fd500ed81">More...</a><br /></td></tr>
@@ -475,12 +502,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a70281d5a84c94ac340404e60ebe43734 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#a70281d5a84c94ac340404e60ebe43734">SetMetricType</a> (::<a class="el" href="namespacemilvus.html#a188c0c4910c0aaa1d67c0f089b55c00e">milvus::MetricType</a> metric_type)</td></tr>
 <tr class="memdesc:a70281d5a84c94ac340404e60ebe43734 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specifies the metric type.  <a href="classmilvus_1_1SearchRequestBase.html#a70281d5a84c94ac340404e60ebe43734">More...</a><br /></td></tr>
 <tr class="separator:a70281d5a84c94ac340404e60ebe43734 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af8ddd47c1801eff46a34f3e649950ad8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#af8ddd47c1801eff46a34f3e649950ad8">AddExtraParam</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
-<tr class="memdesc:af8ddd47c1801eff46a34f3e649950ad8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add extra param.  <a href="classmilvus_1_1SearchRequestBase.html#af8ddd47c1801eff46a34f3e649950ad8">More...</a><br /></td></tr>
-<tr class="separator:af8ddd47c1801eff46a34f3e649950ad8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a204a20832e1288fd44f0c65e018183a8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#a204a20832e1288fd44f0c65e018183a8">ExtraParams</a> () const</td></tr>
-<tr class="memdesc:a204a20832e1288fd44f0c65e018183a8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get extra param.  <a href="classmilvus_1_1SearchRequestBase.html#a204a20832e1288fd44f0c65e018183a8">More...</a><br /></td></tr>
-<tr class="separator:a204a20832e1288fd44f0c65e018183a8 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9753601b12e4c0dbada930697e45ea42 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#a9753601b12e4c0dbada930697e45ea42">Radius</a> () const</td></tr>
 <tr class="memdesc:a9753601b12e4c0dbada930697e45ea42 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get range radius.  <a href="classmilvus_1_1SearchRequestBase.html#a9753601b12e4c0dbada930697e45ea42">More...</a><br /></td></tr>
 <tr class="separator:a9753601b12e4c0dbada930697e45ea42 inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -538,6 +559,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4105db78847621e7aa14fbe26155436e inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#a4105db78847621e7aa14fbe26155436e">AddInt8Vector</a> (std::string field_name, const <a class="el" href="classmilvus_1_1FieldData.html#a921c839e5d8df646cb7a20029ddb17f6">Int8VecFieldData::ElementT</a> &amp;vector)</td></tr>
 <tr class="memdesc:a4105db78847621e7aa14fbe26155436e inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an int8 vector to search.  <a href="classmilvus_1_1SearchRequestBase.html#a4105db78847621e7aa14fbe26155436e">More...</a><br /></td></tr>
 <tr class="separator:a4105db78847621e7aa14fbe26155436e inherit pub_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a6f4ef80b2762e839a315051e0666ef6c">ExtraParams</a> () const</td></tr>
+<tr class="memdesc:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the extra parameters.  <a href="classmilvus_1_1ExtraParamsRequestBase.html#a6f4ef80b2762e839a315051e0666ef6c">More...</a><br /></td></tr>
+<tr class="separator:a6f4ef80b2762e839a315051e0666ef6c inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a1f6689add07c3403855c5ae8c7956b05">AddExtraParam</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
+<tr class="memdesc:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an extra parameter.  <a href="classmilvus_1_1ExtraParamsRequestBase.html#a1f6689add07c3403855c5ae8c7956b05">More...</a><br /></td></tr>
+<tr class="separator:a1f6689add07c3403855c5ae8c7956b05 inherit pub_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -556,6 +584,11 @@ Additional Inherited Members</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1SearchRequestBase.html#a3750a5f7a631341d5b75b70345e40abf">SearchRequestBase</a> ()=default</td></tr>
 <tr class="memdesc:a3750a5f7a631341d5b75b70345e40abf inherit pro_methods_classmilvus_1_1SearchRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
 <tr class="separator:a3750a5f7a631341d5b75b70345e40abf inherit pro_methods_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="a382e74093e3376f2f45910f44d3d61bd"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html#a382e74093e3376f2f45910f44d3d61bd">ExtraParamsRequestBase</a> ()=default</td></tr>
+<tr class="memdesc:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
+<tr class="separator:a382e74093e3376f2f45910f44d3d61bd inherit pro_methods_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_classmilvus_1_1SearchRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classmilvus_1_1SearchRequestBase')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="classmilvus_1_1SearchRequestBase.html">milvus::SearchRequestBase</a></td></tr>
 <tr class="memitem:a2463f08df699dc7d1ffbf6f828da01da inherit pro_attribs_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="a2463f08df699dc7d1ffbf6f828da01da"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>ann_field_</b></td></tr>
@@ -578,9 +611,10 @@ std::unordered_map&lt; std::string, nlohmann::json &gt;&#160;</td><td class="mem
 <tr class="memitem:ad7e3537ca50ba83dd76404d70e1c9558 inherit pro_attribs_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="ad7e3537ca50ba83dd76404d70e1c9558"></a>
 ::<a class="el" href="namespacemilvus.html#a188c0c4910c0aaa1d67c0f089b55c00e">milvus::MetricType</a>&#160;</td><td class="memItemRight" valign="bottom"><b>metric_type_</b> {::milvus::MetricType::DEFAULT}</td></tr>
 <tr class="separator:ad7e3537ca50ba83dd76404d70e1c9558 inherit pro_attribs_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abf9702078543de45fadc0da9543460a6 inherit pro_attribs_classmilvus_1_1SearchRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="abf9702078543de45fadc0da9543460a6"></a>
+<tr class="inherit_header pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classmilvus_1_1ExtraParamsRequestBase')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="classmilvus_1_1ExtraParamsRequestBase.html">milvus::ExtraParamsRequestBase</a></td></tr>
+<tr class="memitem:aef505d250473d0878b918c3795b9ae48 inherit pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td class="memItemLeft" align="right" valign="top"><a id="aef505d250473d0878b918c3795b9ae48"></a>
 std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>extra_params_</b></td></tr>
-<tr class="separator:abf9702078543de45fadc0da9543460a6 inherit pro_attribs_classmilvus_1_1SearchRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:aef505d250473d0878b918c3795b9ae48 inherit pro_attribs_classmilvus_1_1ExtraParamsRequestBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Used by <a class="el" href="classmilvus_1_1MilvusClientV2.html#a73d98aca0639840ba941c3693a87f054" title="Search a collection based on the given parameters and return results.">MilvusClientV2::Search()</a> </p>
@@ -594,7 +628,7 @@ std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memIte
 <div class="line">}</div>
 <div class="ttc" id="aclassmilvus_1_1DQLRequestBase_html_a3ba13f2b21094a990eebd48c7ced1c6e"><div class="ttname"><a href="classmilvus_1_1DQLRequestBase.html#a3ba13f2b21094a990eebd48c7ced1c6e">milvus::DQLRequestBase::WithOutputFields</a></div><div class="ttdeci">T &amp; WithOutputFields(std::set&lt; std::string &gt; &amp;&amp;output_field_names)</div><div class="ttdoc">Set the output field names.</div><div class="ttdef"><b>Definition:</b> <a href="DQLRequestBase_8h_source.html#l00157">DQLRequestBase.h:157</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1DQLRequestBase_html_a8a8b48090a78688159b46e49e902a626"><div class="ttname"><a href="classmilvus_1_1DQLRequestBase.html#a8a8b48090a78688159b46e49e902a626">milvus::DQLRequestBase::WithCollectionName</a></div><div class="ttdeci">T &amp; WithCollectionName(const std::string &amp;collection_name)</div><div class="ttdoc">Set name of the collection.</div><div class="ttdef"><b>Definition:</b> <a href="DQLRequestBase_8h_source.html#l00089">DQLRequestBase.h:89</a></div></div>
-<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00475">SearchRequestBase.h:475</a></div></div>
+<div class="ttc" id="aclassmilvus_1_1SearchRequestVectorAssigner_html_a300d5e5be5bb073bee86a9ec4e1ed6d6"><div class="ttname"><a href="classmilvus_1_1SearchRequestVectorAssigner.html#a300d5e5be5bb073bee86a9ec4e1ed6d6">milvus::SearchRequestVectorAssigner::AddFloatVector</a></div><div class="ttdeci">T &amp; AddFloatVector(const FloatVecFieldData::ElementT &amp;vector)</div><div class="ttdoc">Add a float vector to search request.</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequestBase_8h_source.html#l00491">SearchRequestBase.h:491</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html">milvus::SearchRequest</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchRequest_8h_source.html#l00047">SearchRequest.h:48</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchRequest_html_a3ff85bbfd7e2470aa9df758e31ee161b"><div class="ttname"><a href="classmilvus_1_1SearchRequest.html#a3ff85bbfd7e2470aa9df758e31ee161b">milvus::SearchRequest::WithLimit</a></div><div class="ttdeci">SearchRequest &amp; WithLimit(int64_t limit)</div><div class="ttdoc">Set search limit(topk).</div></div>
 <div class="ttc" id="aclassmilvus_1_1SearchResponse_html"><div class="ttname"><a href="classmilvus_1_1SearchResponse.html">milvus::SearchResponse</a></div><div class="ttdoc">Used by MilvusClientV2::Search()</div><div class="ttdef"><b>Definition:</b> <a href="SearchResponse_8h_source.html#l00030">SearchResponse.h:30</a></div></div>
@@ -1288,6 +1322,32 @@ std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memIte
 
 </div>
 </div>
+<a id="a82ffd24191ed54e5efe4134d5e123ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82ffd24191ed54e5efe4134d5e123ebb">&#9670;&nbsp;</a></span>SetTimeFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::SearchRequest::SetTimeFields </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>time_fields</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the timestamp elements to extract from Timestamptz fields. </p>
+<p>Note: this value is stored in the ExtraParams. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">time_fields</td><td>a comma-separated list of elements, for example "year, month, day". </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a66b5460acbefdc1aa8e33af4a57a6c41"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a66b5460acbefdc1aa8e33af4a57a6c41">&#9670;&nbsp;</a></span>StrictGroupSize()</h2>
 
@@ -1305,6 +1365,26 @@ std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memIte
 
 <p>Get strict group size flag. </p>
 <dl class="section return"><dt>Returns</dt><dd>the strict group size. </dd></dl>
+
+</div>
+</div>
+<a id="a225808c73de2dea74c07a16441d0a216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225808c73de2dea74c07a16441d0a216">&#9670;&nbsp;</a></span>TimeFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string milvus::SearchRequest::TimeFields </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the timestamp elements to extract from Timestamptz fields. </p>
+<p>Note: this value is stored in the ExtraParams. </p><dl class="section return"><dt>Returns</dt><dd>the time fields, a comma-separated list such as "year, month, day". </dd></dl>
 
 </div>
 </div>
@@ -1848,6 +1928,32 @@ std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memIte
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">strict_group_size</td><td>the strict group size. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4a192fa8182939e30d68c8c0c22ae63c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a192fa8182939e30d68c8c0c22ae63c">&#9670;&nbsp;</a></span>WithTimeFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1SearchRequest.html">SearchRequest</a>&amp; milvus::SearchRequest::WithTimeFields </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>time_fields</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the timestamp elements to extract from Timestamptz fields. </p>
+<p>Note: this value is stored in the ExtraParams. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">time_fields</td><td>a comma-separated list of elements, for example "year, month, day". </td></tr>
   </table>
   </dd>
 </dl>

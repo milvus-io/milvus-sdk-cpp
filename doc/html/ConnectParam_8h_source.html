@@ -112,184 +112,198 @@ $(document).ready(function(){initNavTree('ConnectParam_8h_source.html',''); init
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keyword">namespace </span><a class="code" href="namespacemilvus.html">milvus</a> {</div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160; </div>
-<div class="line"><a name="l00037"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html">   37</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a> {</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00042"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a157c1889d21aa6cb1ca7c2d06208c3da">   42</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a157c1889d21aa6cb1ca7c2d06208c3da">ConnectParam</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    operator=(<span class="keyword">const</span> <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;);</div>
+<div class="line"><a name="l00028"></a><span class="lineno"><a class="line" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">   28</a></span>&#160;<span class="keyword">enum class</span> <a class="code" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a> : uint8_t { NONE, GZIP };</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html">   40</a></span>&#160;<span class="keyword">class </span>MILVUS_SDK_API <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a> {</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a157c1889d21aa6cb1ca7c2d06208c3da">   45</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a157c1889d21aa6cb1ca7c2d06208c3da">ConnectParam</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
-<div class="line"><a name="l00052"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aaa8a620ff94f773642810b15a024ef44">   52</a></span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classmilvus_1_1ConnectParam.html#aaa8a620ff94f773642810b15a024ef44">ConnectParam</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00061"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af73e37c374e99b05347ead82faa6cb1b">   61</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af73e37c374e99b05347ead82faa6cb1b">ConnectParam</a>(<span class="keyword">const</span> std::string&amp; uri, <span class="keyword">const</span> std::string&amp; token);</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
-<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a1aa8a859d021328320c19a3b3930ff72">   69</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a1aa8a859d021328320c19a3b3930ff72">ConnectParam</a>(std::string host, uint16_t port);</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
-<div class="line"><a name="l00078"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aac6f1beb992b82d39b1dc0517f1ae032">   78</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aac6f1beb992b82d39b1dc0517f1ae032">ConnectParam</a>(std::string host, uint16_t port, <span class="keyword">const</span> std::string&amp; token);</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
-<div class="line"><a name="l00088"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a9db93643e84952947d07847ed99305de">   88</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a9db93643e84952947d07847ed99305de">ConnectParam</a>(std::string host, uint16_t port, std::string username, std::string password);</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    std::string</div>
-<div class="line"><a name="l00095"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a2466c819447c61c3e39e1857971bdad5">   95</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a2466c819447c61c3e39e1857971bdad5">Host</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    uint16_t</div>
-<div class="line"><a name="l00102"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a3865c62e27d546cde694637dd4fb2d62">  102</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a3865c62e27d546cde694637dd4fb2d62">Port</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160; </div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    std::string</div>
-<div class="line"><a name="l00109"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aae0f9f0a2226a16462690750a78ee9a1">  109</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aae0f9f0a2226a16462690750a78ee9a1">Uri</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160; </div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00116"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab31f6315a624e2131e1bcd7d7570bc69">  116</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab31f6315a624e2131e1bcd7d7570bc69">SetUri</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160; </div>
-<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00123"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a415275baaf8c9b7d90b9c0c878e29ecc">  123</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a415275baaf8c9b7d90b9c0c878e29ecc">WithUri</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
-<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160; </div>
-<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00130"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a97c3e4313da744b31d98769d01868f52">  130</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a97c3e4313da744b31d98769d01868f52">Token</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160; </div>
-<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00138"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">  138</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">SetToken</a>(<span class="keyword">const</span> std::string&amp; token);</div>
-<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160; </div>
-<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00146"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af26446cab1e8bbbe6c6376210edbc49c">  146</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af26446cab1e8bbbe6c6376210edbc49c">WithToken</a>(<span class="keyword">const</span> std::string&amp; token);</div>
-<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160; </div>
-<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00154"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a2d7d72482b10c1f0f8ba786ef7eff43c">  154</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a2d7d72482b10c1f0f8ba786ef7eff43c">Authorizations</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160; </div>
-<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00163"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a5f838d977fd78122fd135916d2d9498a">  163</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a5f838d977fd78122fd135916d2d9498a">SetAuthorizations</a>(std::string username, std::string password);</div>
-<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160; </div>
-<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00172"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af168bdc1918578a88f58bdebd17590d5">  172</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af168bdc1918578a88f58bdebd17590d5">WithAuthorizations</a>(std::string username, std::string password);</div>
-<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160; </div>
-<div class="line"><a name="l00179"></a><span class="lineno">  179</span>&#160;    uint64_t</div>
-<div class="line"><a name="l00180"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a39168544935605479f4bc570feb77f2b">  180</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a39168544935605479f4bc570feb77f2b">ConnectTimeout</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160; </div>
-<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00188"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#abd05de7e2b6e7095140afdcf20a6cef0">  188</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#abd05de7e2b6e7095140afdcf20a6cef0">SetConnectTimeout</a>(uint64_t connect_timeout_ms);</div>
-<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160; </div>
-<div class="line"><a name="l00194"></a><span class="lineno">  194</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00195"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab8cf8f6cd08f555c96cdca9cd1311c34">  195</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab8cf8f6cd08f555c96cdca9cd1311c34">WithConnectTimeout</a>(uint64_t connect_timeout_ms);</div>
-<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160; </div>
-<div class="line"><a name="l00204"></a><span class="lineno">  204</span>&#160;    uint64_t</div>
-<div class="line"><a name="l00205"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a10facc28d0ff6a623ab05602a4202c3b">  205</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a10facc28d0ff6a623ab05602a4202c3b">KeepaliveTimeMs</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00206"></a><span class="lineno">  206</span>&#160; </div>
-<div class="line"><a name="l00212"></a><span class="lineno">  212</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00213"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a8cecca154cb2843f22ac4f62677d277f">  213</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a8cecca154cb2843f22ac4f62677d277f">SetKeepaliveTimeMs</a>(uint64_t keepalive_time_ms);</div>
-<div class="line"><a name="l00214"></a><span class="lineno">  214</span>&#160; </div>
-<div class="line"><a name="l00219"></a><span class="lineno">  219</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00220"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a7fb32c040ce1975f681a2676a2163b8b">  220</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a7fb32c040ce1975f681a2676a2163b8b">WithKeepaliveTimeMs</a>(uint64_t keepalive_time_ms);</div>
-<div class="line"><a name="l00221"></a><span class="lineno">  221</span>&#160; </div>
-<div class="line"><a name="l00227"></a><span class="lineno">  227</span>&#160;    uint64_t</div>
-<div class="line"><a name="l00228"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ae9794a9332132275b20025e48b2339de">  228</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ae9794a9332132275b20025e48b2339de">KeepaliveTimeoutMs</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00229"></a><span class="lineno">  229</span>&#160; </div>
-<div class="line"><a name="l00235"></a><span class="lineno">  235</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00236"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a4a4028b93bb93fc6d1ddfbe87bd23fbd">  236</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a4a4028b93bb93fc6d1ddfbe87bd23fbd">SetKeepaliveTimeoutMs</a>(uint64_t keepalive_timeout_ms);</div>
-<div class="line"><a name="l00237"></a><span class="lineno">  237</span>&#160; </div>
-<div class="line"><a name="l00242"></a><span class="lineno">  242</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00243"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a14b164cba6b991e30fa864059cb44d3f">  243</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a14b164cba6b991e30fa864059cb44d3f">WithKeepaliveTimeoutMs</a>(uint64_t keepalive_timeout_ms);</div>
-<div class="line"><a name="l00244"></a><span class="lineno">  244</span>&#160; </div>
-<div class="line"><a name="l00250"></a><span class="lineno">  250</span>&#160;    <span class="keywordtype">bool</span></div>
-<div class="line"><a name="l00251"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6dbca8ef7f15678a44ce74ea86b2eec2">  251</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6dbca8ef7f15678a44ce74ea86b2eec2">KeepaliveWithoutCalls</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00252"></a><span class="lineno">  252</span>&#160; </div>
-<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00259"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a69f7e29e14e5a8a947512919662f23f4">  259</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a69f7e29e14e5a8a947512919662f23f4">SetKeepaliveWithoutCalls</a>(<span class="keywordtype">bool</span> keepalive_without_calls);</div>
-<div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160; </div>
-<div class="line"><a name="l00265"></a><span class="lineno">  265</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00266"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">  266</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">WithKeepaliveWithoutCalls</a>(<span class="keywordtype">bool</span> keepalive_without_calls);</div>
-<div class="line"><a name="l00267"></a><span class="lineno">  267</span>&#160; </div>
-<div class="line"><a name="l00273"></a><span class="lineno">  273</span>&#160;    uint64_t</div>
-<div class="line"><a name="l00274"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">  274</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">RpcDeadlineMs</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00275"></a><span class="lineno">  275</span>&#160; </div>
-<div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00282"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a9dfa53723efe530a003b20e67d816f7c">  282</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a9dfa53723efe530a003b20e67d816f7c">SetRpcDeadlineMs</a>(uint64_t rpc_deadline_ms);</div>
-<div class="line"><a name="l00283"></a><span class="lineno">  283</span>&#160; </div>
-<div class="line"><a name="l00288"></a><span class="lineno">  288</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00289"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6cac966821223c1ac73274c497c1233b">  289</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6cac966821223c1ac73274c497c1233b">WithRpcDeadlineMs</a>(uint64_t rpc_deadline_ms);</div>
-<div class="line"><a name="l00290"></a><span class="lineno">  290</span>&#160; </div>
-<div class="line"><a name="l00295"></a><span class="lineno">  295</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00296"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab15028c46d2da6ee1b3673d0af4371f9">  296</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab15028c46d2da6ee1b3673d0af4371f9">WithTls</a>();</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    operator=(<span class="keyword">const</span> <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;);</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aaa8a620ff94f773642810b15a024ef44">   55</a></span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classmilvus_1_1ConnectParam.html#aaa8a620ff94f773642810b15a024ef44">ConnectParam</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af73e37c374e99b05347ead82faa6cb1b">   64</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af73e37c374e99b05347ead82faa6cb1b">ConnectParam</a>(<span class="keyword">const</span> std::string&amp; uri, <span class="keyword">const</span> std::string&amp; token);</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
+<div class="line"><a name="l00072"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a1aa8a859d021328320c19a3b3930ff72">   72</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a1aa8a859d021328320c19a3b3930ff72">ConnectParam</a>(std::string host, uint16_t port);</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
+<div class="line"><a name="l00081"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aac6f1beb992b82d39b1dc0517f1ae032">   81</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aac6f1beb992b82d39b1dc0517f1ae032">ConnectParam</a>(std::string host, uint16_t port, <span class="keyword">const</span> std::string&amp; token);</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
+<div class="line"><a name="l00091"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a9db93643e84952947d07847ed99305de">   91</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a9db93643e84952947d07847ed99305de">ConnectParam</a>(std::string host, uint16_t port, std::string username, std::string password);</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160; </div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    std::string</div>
+<div class="line"><a name="l00098"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a2466c819447c61c3e39e1857971bdad5">   98</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a2466c819447c61c3e39e1857971bdad5">Host</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160; </div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    uint16_t</div>
+<div class="line"><a name="l00105"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a3865c62e27d546cde694637dd4fb2d62">  105</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a3865c62e27d546cde694637dd4fb2d62">Port</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160; </div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    std::string</div>
+<div class="line"><a name="l00112"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aae0f9f0a2226a16462690750a78ee9a1">  112</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aae0f9f0a2226a16462690750a78ee9a1">Uri</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160; </div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00119"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab31f6315a624e2131e1bcd7d7570bc69">  119</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab31f6315a624e2131e1bcd7d7570bc69">SetUri</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160; </div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00126"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a415275baaf8c9b7d90b9c0c878e29ecc">  126</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a415275baaf8c9b7d90b9c0c878e29ecc">WithUri</a>(<span class="keyword">const</span> std::string&amp; uri);</div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160; </div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00133"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a97c3e4313da744b31d98769d01868f52">  133</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a97c3e4313da744b31d98769d01868f52">Token</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160; </div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00141"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">  141</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af2402342f29e1d63d073cc86415fd11a">SetToken</a>(<span class="keyword">const</span> std::string&amp; token);</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160; </div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00149"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af26446cab1e8bbbe6c6376210edbc49c">  149</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af26446cab1e8bbbe6c6376210edbc49c">WithToken</a>(<span class="keyword">const</span> std::string&amp; token);</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160; </div>
+<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00157"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a2d7d72482b10c1f0f8ba786ef7eff43c">  157</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a2d7d72482b10c1f0f8ba786ef7eff43c">Authorizations</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160; </div>
+<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00166"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a5f838d977fd78122fd135916d2d9498a">  166</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a5f838d977fd78122fd135916d2d9498a">SetAuthorizations</a>(std::string username, std::string password);</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160; </div>
+<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00175"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af168bdc1918578a88f58bdebd17590d5">  175</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af168bdc1918578a88f58bdebd17590d5">WithAuthorizations</a>(std::string username, std::string password);</div>
+<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160; </div>
+<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160;    uint64_t</div>
+<div class="line"><a name="l00183"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a39168544935605479f4bc570feb77f2b">  183</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a39168544935605479f4bc570feb77f2b">ConnectTimeout</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160; </div>
+<div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00191"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#abd05de7e2b6e7095140afdcf20a6cef0">  191</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#abd05de7e2b6e7095140afdcf20a6cef0">SetConnectTimeout</a>(uint64_t connect_timeout_ms);</div>
+<div class="line"><a name="l00192"></a><span class="lineno">  192</span>&#160; </div>
+<div class="line"><a name="l00197"></a><span class="lineno">  197</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00198"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab8cf8f6cd08f555c96cdca9cd1311c34">  198</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab8cf8f6cd08f555c96cdca9cd1311c34">WithConnectTimeout</a>(uint64_t connect_timeout_ms);</div>
+<div class="line"><a name="l00199"></a><span class="lineno">  199</span>&#160; </div>
+<div class="line"><a name="l00207"></a><span class="lineno">  207</span>&#160;    uint64_t</div>
+<div class="line"><a name="l00208"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a10facc28d0ff6a623ab05602a4202c3b">  208</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a10facc28d0ff6a623ab05602a4202c3b">KeepaliveTimeMs</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00209"></a><span class="lineno">  209</span>&#160; </div>
+<div class="line"><a name="l00215"></a><span class="lineno">  215</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00216"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a8cecca154cb2843f22ac4f62677d277f">  216</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a8cecca154cb2843f22ac4f62677d277f">SetKeepaliveTimeMs</a>(uint64_t keepalive_time_ms);</div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160; </div>
+<div class="line"><a name="l00222"></a><span class="lineno">  222</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00223"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a7fb32c040ce1975f681a2676a2163b8b">  223</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a7fb32c040ce1975f681a2676a2163b8b">WithKeepaliveTimeMs</a>(uint64_t keepalive_time_ms);</div>
+<div class="line"><a name="l00224"></a><span class="lineno">  224</span>&#160; </div>
+<div class="line"><a name="l00230"></a><span class="lineno">  230</span>&#160;    uint64_t</div>
+<div class="line"><a name="l00231"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ae9794a9332132275b20025e48b2339de">  231</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ae9794a9332132275b20025e48b2339de">KeepaliveTimeoutMs</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00232"></a><span class="lineno">  232</span>&#160; </div>
+<div class="line"><a name="l00238"></a><span class="lineno">  238</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00239"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a4a4028b93bb93fc6d1ddfbe87bd23fbd">  239</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a4a4028b93bb93fc6d1ddfbe87bd23fbd">SetKeepaliveTimeoutMs</a>(uint64_t keepalive_timeout_ms);</div>
+<div class="line"><a name="l00240"></a><span class="lineno">  240</span>&#160; </div>
+<div class="line"><a name="l00245"></a><span class="lineno">  245</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00246"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a14b164cba6b991e30fa864059cb44d3f">  246</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a14b164cba6b991e30fa864059cb44d3f">WithKeepaliveTimeoutMs</a>(uint64_t keepalive_timeout_ms);</div>
+<div class="line"><a name="l00247"></a><span class="lineno">  247</span>&#160; </div>
+<div class="line"><a name="l00253"></a><span class="lineno">  253</span>&#160;    <span class="keywordtype">bool</span></div>
+<div class="line"><a name="l00254"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6dbca8ef7f15678a44ce74ea86b2eec2">  254</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6dbca8ef7f15678a44ce74ea86b2eec2">KeepaliveWithoutCalls</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160; </div>
+<div class="line"><a name="l00261"></a><span class="lineno">  261</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00262"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a69f7e29e14e5a8a947512919662f23f4">  262</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a69f7e29e14e5a8a947512919662f23f4">SetKeepaliveWithoutCalls</a>(<span class="keywordtype">bool</span> keepalive_without_calls);</div>
+<div class="line"><a name="l00263"></a><span class="lineno">  263</span>&#160; </div>
+<div class="line"><a name="l00268"></a><span class="lineno">  268</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00269"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">  269</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">WithKeepaliveWithoutCalls</a>(<span class="keywordtype">bool</span> keepalive_without_calls);</div>
+<div class="line"><a name="l00270"></a><span class="lineno">  270</span>&#160; </div>
+<div class="line"><a name="l00272"></a><span class="lineno">  272</span>&#160;    <a class="code" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a></div>
+<div class="line"><a name="l00273"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a4b682c4af0519ed2b818162f0ba166c0">  273</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a4b682c4af0519ed2b818162f0ba166c0">Compression</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00274"></a><span class="lineno">  274</span>&#160; </div>
+<div class="line"><a name="l00275"></a><span class="lineno">  275</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00276"></a><span class="lineno">  276</span>&#160;    SetCompression(<a class="code" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a> compression);</div>
+<div class="line"><a name="l00277"></a><span class="lineno">  277</span>&#160; </div>
+<div class="line"><a name="l00279"></a><span class="lineno">  279</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00280"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a48af64e5f57d1fff97ddca676de96b46">  280</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a48af64e5f57d1fff97ddca676de96b46">WithCompression</a>(<a class="code" href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">GrpcCompression</a> compression);</div>
+<div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160; </div>
+<div class="line"><a name="l00287"></a><span class="lineno">  287</span>&#160;    uint64_t</div>
+<div class="line"><a name="l00288"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">  288</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">RpcDeadlineMs</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00289"></a><span class="lineno">  289</span>&#160; </div>
+<div class="line"><a name="l00295"></a><span class="lineno">  295</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00296"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a9dfa53723efe530a003b20e67d816f7c">  296</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a9dfa53723efe530a003b20e67d816f7c">SetRpcDeadlineMs</a>(uint64_t rpc_deadline_ms);</div>
 <div class="line"><a name="l00297"></a><span class="lineno">  297</span>&#160; </div>
-<div class="line"><a name="l00301"></a><span class="lineno">  301</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00302"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6c3415047f4084919d992365a0f45ce1">  302</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6c3415047f4084919d992365a0f45ce1">EnableTls</a>();</div>
-<div class="line"><a name="l00303"></a><span class="lineno">  303</span>&#160; </div>
+<div class="line"><a name="l00302"></a><span class="lineno">  302</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00303"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6cac966821223c1ac73274c497c1233b">  303</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6cac966821223c1ac73274c497c1233b">WithRpcDeadlineMs</a>(uint64_t rpc_deadline_ms);</div>
+<div class="line"><a name="l00304"></a><span class="lineno">  304</span>&#160; </div>
 <div class="line"><a name="l00309"></a><span class="lineno">  309</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00310"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a01ece5a992aad1ea4f6c64caf8feb169">  310</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a01ece5a992aad1ea4f6c64caf8feb169">WithTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; ca_cert);</div>
+<div class="line"><a name="l00310"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab15028c46d2da6ee1b3673d0af4371f9">  310</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab15028c46d2da6ee1b3673d0af4371f9">WithTls</a>();</div>
 <div class="line"><a name="l00311"></a><span class="lineno">  311</span>&#160; </div>
-<div class="line"><a name="l00317"></a><span class="lineno">  317</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00318"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a3f245dac9dd0101cab9f4001ed0472f1">  318</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a3f245dac9dd0101cab9f4001ed0472f1">EnableTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; ca_cert);</div>
-<div class="line"><a name="l00319"></a><span class="lineno">  319</span>&#160; </div>
-<div class="line"><a name="l00324"></a><span class="lineno">  324</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00325"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#afc18d6ca54dfde0bf650868daf0c9a9f">  325</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#afc18d6ca54dfde0bf650868daf0c9a9f">WithTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; cert, <span class="keyword">const</span> std::string&amp; key,</div>
-<div class="line"><a name="l00326"></a><span class="lineno">  326</span>&#160;            <span class="keyword">const</span> std::string&amp; ca_cert);</div>
-<div class="line"><a name="l00327"></a><span class="lineno">  327</span>&#160; </div>
+<div class="line"><a name="l00315"></a><span class="lineno">  315</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00316"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a6c3415047f4084919d992365a0f45ce1">  316</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a6c3415047f4084919d992365a0f45ce1">EnableTls</a>();</div>
+<div class="line"><a name="l00317"></a><span class="lineno">  317</span>&#160; </div>
+<div class="line"><a name="l00323"></a><span class="lineno">  323</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00324"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a01ece5a992aad1ea4f6c64caf8feb169">  324</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a01ece5a992aad1ea4f6c64caf8feb169">WithTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; ca_cert);</div>
+<div class="line"><a name="l00325"></a><span class="lineno">  325</span>&#160; </div>
 <div class="line"><a name="l00331"></a><span class="lineno">  331</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00332"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ac3310a44bace962142fbb3a989303d50">  332</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ac3310a44bace962142fbb3a989303d50">EnableTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; cert, <span class="keyword">const</span> std::string&amp; key,</div>
-<div class="line"><a name="l00333"></a><span class="lineno">  333</span>&#160;              <span class="keyword">const</span> std::string&amp; ca_cert);</div>
-<div class="line"><a name="l00334"></a><span class="lineno">  334</span>&#160; </div>
-<div class="line"><a name="l00338"></a><span class="lineno">  338</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00339"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aaea6edde0caf57f11a0375198d2c56f9">  339</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aaea6edde0caf57f11a0375198d2c56f9">DisableTls</a>();</div>
-<div class="line"><a name="l00340"></a><span class="lineno">  340</span>&#160; </div>
-<div class="line"><a name="l00345"></a><span class="lineno">  345</span>&#160;    <span class="keywordtype">bool</span></div>
-<div class="line"><a name="l00346"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a00f6a5ee1e4289d8ac194583b2f70672">  346</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a00f6a5ee1e4289d8ac194583b2f70672">TlsEnabled</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00347"></a><span class="lineno">  347</span>&#160; </div>
-<div class="line"><a name="l00352"></a><span class="lineno">  352</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00353"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af4f3c1322e3b3d64ea14e9d3054fd2c5">  353</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af4f3c1322e3b3d64ea14e9d3054fd2c5">ServerName</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00332"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a3f245dac9dd0101cab9f4001ed0472f1">  332</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a3f245dac9dd0101cab9f4001ed0472f1">EnableTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; ca_cert);</div>
+<div class="line"><a name="l00333"></a><span class="lineno">  333</span>&#160; </div>
+<div class="line"><a name="l00338"></a><span class="lineno">  338</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00339"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#afc18d6ca54dfde0bf650868daf0c9a9f">  339</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#afc18d6ca54dfde0bf650868daf0c9a9f">WithTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; cert, <span class="keyword">const</span> std::string&amp; key,</div>
+<div class="line"><a name="l00340"></a><span class="lineno">  340</span>&#160;            <span class="keyword">const</span> std::string&amp; ca_cert);</div>
+<div class="line"><a name="l00341"></a><span class="lineno">  341</span>&#160; </div>
+<div class="line"><a name="l00345"></a><span class="lineno">  345</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00346"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ac3310a44bace962142fbb3a989303d50">  346</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ac3310a44bace962142fbb3a989303d50">EnableTls</a>(<span class="keyword">const</span> std::string&amp; server_name, <span class="keyword">const</span> std::string&amp; cert, <span class="keyword">const</span> std::string&amp; key,</div>
+<div class="line"><a name="l00347"></a><span class="lineno">  347</span>&#160;              <span class="keyword">const</span> std::string&amp; ca_cert);</div>
+<div class="line"><a name="l00348"></a><span class="lineno">  348</span>&#160; </div>
+<div class="line"><a name="l00352"></a><span class="lineno">  352</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00353"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aaea6edde0caf57f11a0375198d2c56f9">  353</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aaea6edde0caf57f11a0375198d2c56f9">DisableTls</a>();</div>
 <div class="line"><a name="l00354"></a><span class="lineno">  354</span>&#160; </div>
-<div class="line"><a name="l00359"></a><span class="lineno">  359</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00360"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aff1c4646740af0dec80325de67067a84">  360</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aff1c4646740af0dec80325de67067a84">Cert</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00359"></a><span class="lineno">  359</span>&#160;    <span class="keywordtype">bool</span></div>
+<div class="line"><a name="l00360"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a00f6a5ee1e4289d8ac194583b2f70672">  360</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a00f6a5ee1e4289d8ac194583b2f70672">TlsEnabled</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00361"></a><span class="lineno">  361</span>&#160; </div>
 <div class="line"><a name="l00366"></a><span class="lineno">  366</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00367"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a29116c116d16cee7d91eb327f8316d0b">  367</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a29116c116d16cee7d91eb327f8316d0b">Key</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00367"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af4f3c1322e3b3d64ea14e9d3054fd2c5">  367</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af4f3c1322e3b3d64ea14e9d3054fd2c5">ServerName</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00368"></a><span class="lineno">  368</span>&#160; </div>
 <div class="line"><a name="l00373"></a><span class="lineno">  373</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00374"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aa77baa195fd2d710a44ffe61d3890466">  374</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aa77baa195fd2d710a44ffe61d3890466">CaCert</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00374"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aff1c4646740af0dec80325de67067a84">  374</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aff1c4646740af0dec80325de67067a84">Cert</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00375"></a><span class="lineno">  375</span>&#160; </div>
 <div class="line"><a name="l00380"></a><span class="lineno">  380</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
-<div class="line"><a name="l00381"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a16a683c0770109b163153c59b6db8aa0">  381</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a16a683c0770109b163153c59b6db8aa0">Username</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00381"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a29116c116d16cee7d91eb327f8316d0b">  381</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a29116c116d16cee7d91eb327f8316d0b">Key</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00382"></a><span class="lineno">  382</span>&#160; </div>
-<div class="line"><a name="l00387"></a><span class="lineno">  387</span>&#160;    std::string</div>
-<div class="line"><a name="l00388"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af947c38024cf92f2da86b7e91b3877fe">  388</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af947c38024cf92f2da86b7e91b3877fe">DbName</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00387"></a><span class="lineno">  387</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00388"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aa77baa195fd2d710a44ffe61d3890466">  388</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aa77baa195fd2d710a44ffe61d3890466">CaCert</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00389"></a><span class="lineno">  389</span>&#160; </div>
-<div class="line"><a name="l00394"></a><span class="lineno">  394</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00395"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a27e7e0ec521dea86d5281ea8de2c7a84">  395</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a27e7e0ec521dea86d5281ea8de2c7a84">SetDbName</a>(<span class="keyword">const</span> std::string&amp; db_name);</div>
+<div class="line"><a name="l00394"></a><span class="lineno">  394</span>&#160;    <span class="keyword">const</span> std::string&amp;</div>
+<div class="line"><a name="l00395"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a16a683c0770109b163153c59b6db8aa0">  395</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a16a683c0770109b163153c59b6db8aa0">Username</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00396"></a><span class="lineno">  396</span>&#160; </div>
-<div class="line"><a name="l00401"></a><span class="lineno">  401</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00402"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab76ffd5d5b655d06a002ee933f9f9828">  402</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab76ffd5d5b655d06a002ee933f9f9828">WithDbName</a>(<span class="keyword">const</span> std::string&amp; db_name);</div>
+<div class="line"><a name="l00401"></a><span class="lineno">  401</span>&#160;    std::string</div>
+<div class="line"><a name="l00402"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#af947c38024cf92f2da86b7e91b3877fe">  402</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#af947c38024cf92f2da86b7e91b3877fe">DbName</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00403"></a><span class="lineno">  403</span>&#160; </div>
-<div class="line"><a name="l00408"></a><span class="lineno">  408</span>&#160;    <span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp;</div>
-<div class="line"><a name="l00409"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a5a523ff5ff23110414d7efd77a122add">  409</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a5a523ff5ff23110414d7efd77a122add">Telemetry</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00408"></a><span class="lineno">  408</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00409"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a27e7e0ec521dea86d5281ea8de2c7a84">  409</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a27e7e0ec521dea86d5281ea8de2c7a84">SetDbName</a>(<span class="keyword">const</span> std::string&amp; db_name);</div>
 <div class="line"><a name="l00410"></a><span class="lineno">  410</span>&#160; </div>
-<div class="line"><a name="l00416"></a><span class="lineno">  416</span>&#160;    <span class="keywordtype">void</span></div>
-<div class="line"><a name="l00417"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#afb5ce5c86636dd66c82c4c400361e34a">  417</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#afb5ce5c86636dd66c82c4c400361e34a">SetTelemetryConfig</a>(<span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp; config);</div>
-<div class="line"><a name="l00418"></a><span class="lineno">  418</span>&#160; </div>
-<div class="line"><a name="l00424"></a><span class="lineno">  424</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
-<div class="line"><a name="l00425"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aa5d8f657abd75734afa227d46054e649">  425</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aa5d8f657abd75734afa227d46054e649">WithTelemetryConfig</a>(<span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp; config);</div>
-<div class="line"><a name="l00426"></a><span class="lineno">  426</span>&#160; </div>
-<div class="line"><a name="l00427"></a><span class="lineno">  427</span>&#160; <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00428"></a><span class="lineno">  428</span>&#160;    std::string uri_ = <span class="stringliteral">&quot;http://localhost:19530&quot;</span>;</div>
-<div class="line"><a name="l00429"></a><span class="lineno">  429</span>&#160; </div>
-<div class="line"><a name="l00430"></a><span class="lineno">  430</span>&#160;    uint64_t connect_timeout_ms_ = 10000;   <span class="comment">// the same with pymilvus</span></div>
-<div class="line"><a name="l00431"></a><span class="lineno">  431</span>&#160;    uint64_t keepalive_time_ms_ = 10000;    <span class="comment">// Send keepalive pings every 10 seconds</span></div>
-<div class="line"><a name="l00432"></a><span class="lineno">  432</span>&#160;    uint64_t keepalive_timeout_ms_ = 5000;  <span class="comment">// Keepalive ping timeout after 5 seconds</span></div>
-<div class="line"><a name="l00433"></a><span class="lineno">  433</span>&#160;    <span class="keywordtype">bool</span> keepalive_without_calls_ = <span class="keyword">true</span>;   <span class="comment">// Allow keepalive pings when there are no gRPC calls</span></div>
-<div class="line"><a name="l00434"></a><span class="lineno">  434</span>&#160;    uint64_t rpc_deadline_ms_ = 0;          <span class="comment">// the same with java sdk</span></div>
-<div class="line"><a name="l00435"></a><span class="lineno">  435</span>&#160; </div>
-<div class="line"><a name="l00436"></a><span class="lineno">  436</span>&#160;    <span class="keywordtype">bool</span> tls_{<span class="keyword">false</span>};</div>
-<div class="line"><a name="l00437"></a><span class="lineno">  437</span>&#160;    std::string server_name_;</div>
-<div class="line"><a name="l00438"></a><span class="lineno">  438</span>&#160;    std::string cert_;</div>
-<div class="line"><a name="l00439"></a><span class="lineno">  439</span>&#160;    std::string key_;</div>
-<div class="line"><a name="l00440"></a><span class="lineno">  440</span>&#160;    std::string ca_cert_;</div>
-<div class="line"><a name="l00441"></a><span class="lineno">  441</span>&#160; </div>
-<div class="line"><a name="l00442"></a><span class="lineno">  442</span>&#160;    std::string authorizations_;</div>
-<div class="line"><a name="l00443"></a><span class="lineno">  443</span>&#160;    std::string username_;</div>
-<div class="line"><a name="l00444"></a><span class="lineno">  444</span>&#160;    std::string token_;</div>
-<div class="line"><a name="l00445"></a><span class="lineno">  445</span>&#160;    std::string db_name_;</div>
-<div class="line"><a name="l00446"></a><span class="lineno">  446</span>&#160;    <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a> telemetry_config_;</div>
-<div class="line"><a name="l00447"></a><span class="lineno">  447</span>&#160;};</div>
-<div class="line"><a name="l00448"></a><span class="lineno">  448</span>&#160; </div>
-<div class="line"><a name="l00449"></a><span class="lineno">  449</span>&#160;}  <span class="comment">// namespace milvus</span></div>
-<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00037">ConnectParam.h:37</a></div></div>
+<div class="line"><a name="l00415"></a><span class="lineno">  415</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00416"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#ab76ffd5d5b655d06a002ee933f9f9828">  416</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#ab76ffd5d5b655d06a002ee933f9f9828">WithDbName</a>(<span class="keyword">const</span> std::string&amp; db_name);</div>
+<div class="line"><a name="l00417"></a><span class="lineno">  417</span>&#160; </div>
+<div class="line"><a name="l00422"></a><span class="lineno">  422</span>&#160;    <span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp;</div>
+<div class="line"><a name="l00423"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#a5a523ff5ff23110414d7efd77a122add">  423</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#a5a523ff5ff23110414d7efd77a122add">Telemetry</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00424"></a><span class="lineno">  424</span>&#160; </div>
+<div class="line"><a name="l00430"></a><span class="lineno">  430</span>&#160;    <span class="keywordtype">void</span></div>
+<div class="line"><a name="l00431"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#afb5ce5c86636dd66c82c4c400361e34a">  431</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#afb5ce5c86636dd66c82c4c400361e34a">SetTelemetryConfig</a>(<span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp; config);</div>
+<div class="line"><a name="l00432"></a><span class="lineno">  432</span>&#160; </div>
+<div class="line"><a name="l00438"></a><span class="lineno">  438</span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html">ConnectParam</a>&amp;</div>
+<div class="line"><a name="l00439"></a><span class="lineno"><a class="line" href="classmilvus_1_1ConnectParam.html#aa5d8f657abd75734afa227d46054e649">  439</a></span>&#160;    <a class="code" href="classmilvus_1_1ConnectParam.html#aa5d8f657abd75734afa227d46054e649">WithTelemetryConfig</a>(<span class="keyword">const</span> <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a>&amp; config);</div>
+<div class="line"><a name="l00440"></a><span class="lineno">  440</span>&#160; </div>
+<div class="line"><a name="l00441"></a><span class="lineno">  441</span>&#160; <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00442"></a><span class="lineno">  442</span>&#160;    std::string uri_ = <span class="stringliteral">&quot;http://localhost:19530&quot;</span>;</div>
+<div class="line"><a name="l00443"></a><span class="lineno">  443</span>&#160; </div>
+<div class="line"><a name="l00444"></a><span class="lineno">  444</span>&#160;    uint64_t connect_timeout_ms_ = 10000;   <span class="comment">// the same with pymilvus</span></div>
+<div class="line"><a name="l00445"></a><span class="lineno">  445</span>&#160;    uint64_t keepalive_time_ms_ = 10000;    <span class="comment">// Send keepalive pings every 10 seconds</span></div>
+<div class="line"><a name="l00446"></a><span class="lineno">  446</span>&#160;    uint64_t keepalive_timeout_ms_ = 5000;  <span class="comment">// Keepalive ping timeout after 5 seconds</span></div>
+<div class="line"><a name="l00447"></a><span class="lineno">  447</span>&#160;    <span class="keywordtype">bool</span> keepalive_without_calls_ = <span class="keyword">true</span>;   <span class="comment">// Allow keepalive pings when there are no gRPC calls</span></div>
+<div class="line"><a name="l00448"></a><span class="lineno">  448</span>&#160;    uint64_t rpc_deadline_ms_ = 0;          <span class="comment">// the same with java sdk</span></div>
+<div class="line"><a name="l00449"></a><span class="lineno">  449</span>&#160; </div>
+<div class="line"><a name="l00450"></a><span class="lineno">  450</span>&#160;    <span class="comment">// Older client binaries initialize this TLS byte to 0 or 1. Keep TLS in</span></div>
+<div class="line"><a name="l00451"></a><span class="lineno">  451</span>&#160;    <span class="comment">// bit 0 so both values retain the default message compression.</span></div>
+<div class="line"><a name="l00452"></a><span class="lineno">  452</span>&#160;    <span class="keyword">static</span> constexpr uint8_t tls_enabled = 1;</div>
+<div class="line"><a name="l00453"></a><span class="lineno">  453</span>&#160;    uint8_t transport_flags_{0};</div>
+<div class="line"><a name="l00454"></a><span class="lineno">  454</span>&#160;    std::string server_name_;</div>
+<div class="line"><a name="l00455"></a><span class="lineno">  455</span>&#160;    std::string cert_;</div>
+<div class="line"><a name="l00456"></a><span class="lineno">  456</span>&#160;    std::string key_;</div>
+<div class="line"><a name="l00457"></a><span class="lineno">  457</span>&#160;    std::string ca_cert_;</div>
+<div class="line"><a name="l00458"></a><span class="lineno">  458</span>&#160; </div>
+<div class="line"><a name="l00459"></a><span class="lineno">  459</span>&#160;    std::string authorizations_;</div>
+<div class="line"><a name="l00460"></a><span class="lineno">  460</span>&#160;    std::string username_;</div>
+<div class="line"><a name="l00461"></a><span class="lineno">  461</span>&#160;    std::string token_;</div>
+<div class="line"><a name="l00462"></a><span class="lineno">  462</span>&#160;    std::string db_name_;</div>
+<div class="line"><a name="l00463"></a><span class="lineno">  463</span>&#160;    <a class="code" href="structmilvus_1_1TelemetryConfig.html">TelemetryConfig</a> telemetry_config_;</div>
+<div class="line"><a name="l00464"></a><span class="lineno">  464</span>&#160;};</div>
+<div class="line"><a name="l00465"></a><span class="lineno">  465</span>&#160; </div>
+<div class="line"><a name="l00466"></a><span class="lineno">  466</span>&#160;}  <span class="comment">// namespace milvus</span></div>
+<div class="ttc" id="aclassmilvus_1_1ConnectParam_html"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html">milvus::ConnectParam</a></div><div class="ttdoc">Connection parameters.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00040">ConnectParam.h:40</a></div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a00f6a5ee1e4289d8ac194583b2f70672"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a00f6a5ee1e4289d8ac194583b2f70672">milvus::ConnectParam::TlsEnabled</a></div><div class="ttdeci">bool TlsEnabled() const</div><div class="ttdoc">TlsEnabled.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a01ece5a992aad1ea4f6c64caf8feb169"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a01ece5a992aad1ea4f6c64caf8feb169">milvus::ConnectParam::WithTls</a></div><div class="ttdeci">ConnectParam &amp; WithTls(const std::string &amp;server_name, const std::string &amp;ca_cert)</div><div class="ttdoc">With ssl.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a04d91264b508c84e38c650a159c8bc7f"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a04d91264b508c84e38c650a159c8bc7f">milvus::ConnectParam::WithKeepaliveWithoutCalls</a></div><div class="ttdeci">ConnectParam &amp; WithKeepaliveWithoutCalls(bool keepalive_without_calls)</div><div class="ttdoc">Set keepalive without calls or not.</div></div>
@@ -306,8 +320,10 @@ $(document).ready(function(){initNavTree('ConnectParam_8h_source.html',''); init
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a39168544935605479f4bc570feb77f2b"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a39168544935605479f4bc570feb77f2b">milvus::ConnectParam::ConnectTimeout</a></div><div class="ttdeci">uint64_t ConnectTimeout() const</div><div class="ttdoc">Connect timeout in milliseconds.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a3f245dac9dd0101cab9f4001ed0472f1"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a3f245dac9dd0101cab9f4001ed0472f1">milvus::ConnectParam::EnableTls</a></div><div class="ttdeci">void EnableTls(const std::string &amp;server_name, const std::string &amp;ca_cert)</div><div class="ttdoc">Enable ssl.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a415275baaf8c9b7d90b9c0c878e29ecc"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a415275baaf8c9b7d90b9c0c878e29ecc">milvus::ConnectParam::WithUri</a></div><div class="ttdeci">ConnectParam &amp; WithUri(const std::string &amp;uri)</div><div class="ttdoc">Set the URI for connecting to Milvus.</div></div>
+<div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a48af64e5f57d1fff97ddca676de96b46"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a48af64e5f57d1fff97ddca676de96b46">milvus::ConnectParam::WithCompression</a></div><div class="ttdeci">ConnectParam &amp; WithCompression(GrpcCompression compression)</div><div class="ttdoc">Select the outgoing gRPC message compression for this connection.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a493640d0514a2603e2911082e897d67a"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a493640d0514a2603e2911082e897d67a">milvus::ConnectParam::RpcDeadlineMs</a></div><div class="ttdeci">uint64_t RpcDeadlineMs() const</div><div class="ttdoc">Get deadline value of rpc call in milliseconds.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a4a4028b93bb93fc6d1ddfbe87bd23fbd"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a4a4028b93bb93fc6d1ddfbe87bd23fbd">milvus::ConnectParam::SetKeepaliveTimeoutMs</a></div><div class="ttdeci">void SetKeepaliveTimeoutMs(uint64_t keepalive_timeout_ms)</div><div class="ttdoc">Set keepalive timeout value in milliseconds.</div></div>
+<div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a4b682c4af0519ed2b818162f0ba166c0"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a4b682c4af0519ed2b818162f0ba166c0">milvus::ConnectParam::Compression</a></div><div class="ttdeci">GrpcCompression Compression() const</div><div class="ttdoc">Get the outgoing gRPC message compression. Defaults to NONE.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a5a523ff5ff23110414d7efd77a122add"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a5a523ff5ff23110414d7efd77a122add">milvus::ConnectParam::Telemetry</a></div><div class="ttdeci">const TelemetryConfig &amp; Telemetry() const</div><div class="ttdoc">Get the telemetry configuration.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a5f838d977fd78122fd135916d2d9498a"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a5f838d977fd78122fd135916d2d9498a">milvus::ConnectParam::SetAuthorizations</a></div><div class="ttdeci">void SetAuthorizations(std::string username, std::string password)</div><div class="ttdoc">Set the username and password used to connect to Milvus.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_a69f7e29e14e5a8a947512919662f23f4"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#a69f7e29e14e5a8a947512919662f23f4">milvus::ConnectParam::SetKeepaliveWithoutCalls</a></div><div class="ttdeci">void SetKeepaliveWithoutCalls(bool keepalive_without_calls)</div><div class="ttdoc">Set keepalive without calls or not.</div></div>
@@ -341,7 +357,8 @@ $(document).ready(function(){initNavTree('ConnectParam_8h_source.html',''); init
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_afb5ce5c86636dd66c82c4c400361e34a"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#afb5ce5c86636dd66c82c4c400361e34a">milvus::ConnectParam::SetTelemetryConfig</a></div><div class="ttdeci">void SetTelemetryConfig(const TelemetryConfig &amp;config)</div><div class="ttdoc">Set the telemetry configuration.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_afc18d6ca54dfde0bf650868daf0c9a9f"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#afc18d6ca54dfde0bf650868daf0c9a9f">milvus::ConnectParam::WithTls</a></div><div class="ttdeci">ConnectParam &amp; WithTls(const std::string &amp;server_name, const std::string &amp;cert, const std::string &amp;key, const std::string &amp;ca_cert)</div><div class="ttdoc">With ssl and provides certificates.</div></div>
 <div class="ttc" id="aclassmilvus_1_1ConnectParam_html_aff1c4646740af0dec80325de67067a84"><div class="ttname"><a href="classmilvus_1_1ConnectParam.html#aff1c4646740af0dec80325de67067a84">milvus::ConnectParam::Cert</a></div><div class="ttdeci">const std::string &amp; Cert() const</div><div class="ttdoc">Cert tls cert file.</div></div>
-<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00025">BulkImport.h:25</a></div></div>
+<div class="ttc" id="anamespacemilvus_html"><div class="ttname"><a href="namespacemilvus.html">milvus</a></div><div class="ttdoc">namespace milvus</div><div class="ttdef"><b>Definition:</b> <a href="BulkImport_8h_source.html#l00038">BulkImport.h:38</a></div></div>
+<div class="ttc" id="anamespacemilvus_html_a71f94448ef4248ad34e9d03dde1ee066"><div class="ttname"><a href="namespacemilvus.html#a71f94448ef4248ad34e9d03dde1ee066">milvus::GrpcCompression</a></div><div class="ttdeci">GrpcCompression</div><div class="ttdoc">Default compression for outgoing gRPC messages on a connection.</div><div class="ttdef"><b>Definition:</b> <a href="ConnectParam_8h_source.html#l00028">ConnectParam.h:28</a></div></div>
 <div class="ttc" id="astructmilvus_1_1TelemetryConfig_html"><div class="ttname"><a href="structmilvus_1_1TelemetryConfig.html">milvus::TelemetryConfig</a></div><div class="ttdoc">Client metrics, heartbeat, and server-pushed command configuration.</div><div class="ttdef"><b>Definition:</b> <a href="TelemetryConfig_8h_source.html#l00024">TelemetryConfig.h:24</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
