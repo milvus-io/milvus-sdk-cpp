@@ -128,6 +128,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae5d793cc0c3bcf56da1b532b0e29b95b"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryResults.html#ae5d793cc0c3bcf56da1b532b0e29b95b">GetRowCount</a> () const</td></tr>
 <tr class="memdesc:ae5d793cc0c3bcf56da1b532b0e29b95b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get row count of the result.  <a href="classmilvus_1_1QueryResults.html#ae5d793cc0c3bcf56da1b532b0e29b95b">More...</a><br /></td></tr>
 <tr class="separator:ae5d793cc0c3bcf56da1b532b0e29b95b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6622eb54f5bc9b3682f3484aded9b3ff"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::vector&lt; int64_t &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryResults.html#a6622eb54f5bc9b3682f3484aded9b3ff">ElementIndices</a> () const</td></tr>
+<tr class="memdesc:a6622eb54f5bc9b3682f3484aded9b3ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the per-row element indices.  <a href="classmilvus_1_1QueryResults.html#a6622eb54f5bc9b3682f3484aded9b3ff">More...</a><br /></td></tr>
+<tr class="separator:a6622eb54f5bc9b3682f3484aded9b3ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e6ed7754009ca7b3e67d64e1df758c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryResults.html#a8e6ed7754009ca7b3e67d64e1df758c9">SetElementIndices</a> (std::vector&lt; std::vector&lt; int64_t &gt;&gt; &amp;&amp;element_indices)</td></tr>
+<tr class="memdesc:a8e6ed7754009ca7b3e67d64e1df758c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the per-row element indices.  <a href="classmilvus_1_1QueryResults.html#a8e6ed7754009ca7b3e67d64e1df758c9">More...</a><br /></td></tr>
+<tr class="separator:a8e6ed7754009ca7b3e67d64e1df758c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74782dbd0a6252faef2b70060cf112ea"><td class="memItemLeft" align="right" valign="top"><a id="a74782dbd0a6252faef2b70060cf112ea"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1QueryResults.html#a74782dbd0a6252faef2b70060cf112ea">Clear</a> ()</td></tr>
 <tr class="memdesc:a74782dbd0a6252faef2b70060cf112ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the result data. <br /></td></tr>
@@ -136,7 +142,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Results returned by <a class="el" href="classmilvus_1_1MilvusClient.html#a2c27e3b681313329ccf491867d717182" title="Query with a set of criteria, and results in a list of records that match the query exactly.">MilvusClient::Query()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="QueryResults_8h_source.html#l00031">31</a> of file <a class="el" href="QueryResults_8h_source.html">QueryResults.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QueryResults_8h_source.html#l00032">32</a> of file <a class="el" href="QueryResults_8h_source.html">QueryResults.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a721504fd8bc819a676e7565249cf266f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a721504fd8bc819a676e7565249cf266f">&#9670;&nbsp;</a></span>QueryResults() <span class="overload">[1/2]</span></h2>
@@ -229,6 +235,26 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6622eb54f5bc9b3682f3484aded9b3ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6622eb54f5bc9b3682f3484aded9b3ff">&#9670;&nbsp;</a></span>ElementIndices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;std::vector&lt;int64_t&gt; &gt;&amp; milvus::QueryResults::ElementIndices </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the per-row element indices. </p>
+<p>Each inner list holds the element offsets within an entity that matched an element_filter query; ordinary queries leave this empty. The query iterator instead expands each entity into one row per matched element with an appended "offset" column, so its delivered pages carry no element indices. </p><dl class="section return"><dt>Returns</dt><dd>the element indices, one list per entity row. </dd></dl>
+
+</div>
+</div>
 <a id="affd16dfdba2961667c8974eb18f30a01"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#affd16dfdba2961667c8974eb18f30a01">&#9670;&nbsp;</a></span>GetFieldByName()</h2>
 
@@ -246,7 +272,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 </div><div class="memdoc">
 
 <p>Get output field data by name. </p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000037">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryResults.html#a954611f2594abf553f414fd015bb60b0" title="Get an output field by name.">OutputField()</a> </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000047">Deprecated:</a></b></dt><dd>replaced by <a class="el" href="classmilvus_1_1QueryResults.html#a954611f2594abf553f414fd015bb60b0" title="Get an output field by name.">OutputField()</a> </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>the name. </td></tr>
@@ -336,7 +362,7 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="QueryResults_8h_source.html#l00070">70</a> of file <a class="el" href="QueryResults_8h_source.html">QueryResults.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QueryResults_8h_source.html#l00071">71</a> of file <a class="el" href="QueryResults_8h_source.html">QueryResults.h</a>.</p>
 
 </div>
 </div>
@@ -437,6 +463,32 @@ template&lt;typename T &gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">rows</td><td>the rows. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8e6ed7754009ca7b3e67d64e1df758c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e6ed7754009ca7b3e67d64e1df758c9">&#9670;&nbsp;</a></span>SetElementIndices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::QueryResults::SetElementIndices </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int64_t &gt;&gt; &amp;&amp;&#160;</td>
+          <td class="paramname"><em>element_indices</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the per-row element indices. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">element_indices</td><td>the element indices, one list per entity row. </td></tr>
   </table>
   </dd>
 </dl>

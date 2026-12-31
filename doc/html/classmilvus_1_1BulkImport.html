@@ -92,31 +92,635 @@ $(document).ready(function(){initNavTree('classmilvus_1_1BulkImport.html',''); i
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aa09e31ca709c8af5f0667bbfd89e78c9"><td class="memItemLeft" align="right" valign="top"><a id="aa09e31ca709c8af5f0667bbfd89e78c9"></a>
-static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#aa09e31ca709c8af5f0667bbfd89e78c9">CreateImportJobs</a> (const std::string &amp;url, const std::string &amp;collection_name, const std::vector&lt; std::string &gt; &amp;files, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;, const std::string &amp;partition_name=&quot;&quot;, const nlohmann::json &amp;options=nlohmann::json{})</td></tr>
-<tr class="memdesc:aa09e31ca709c8af5f0667bbfd89e78c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an import job by restful api. <br /></td></tr>
+<tr class="memitem:aa09e31ca709c8af5f0667bbfd89e78c9"><td class="memItemLeft" align="right" valign="top">static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#aa09e31ca709c8af5f0667bbfd89e78c9">CreateImportJobs</a> (const std::string &amp;url, const std::string &amp;collection_name, const std::vector&lt; std::string &gt; &amp;files, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;, const std::string &amp;partition_name=&quot;&quot;, const nlohmann::json &amp;options=nlohmann::json{})</td></tr>
+<tr class="memdesc:aa09e31ca709c8af5f0667bbfd89e78c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an import job by restful api.  <a href="classmilvus_1_1BulkImport.html#aa09e31ca709c8af5f0667bbfd89e78c9">More...</a><br /></td></tr>
 <tr class="separator:aa09e31ca709c8af5f0667bbfd89e78c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8a119b28eaed812c146367d722193006"><td class="memItemLeft" align="right" valign="top"><a id="a8a119b28eaed812c146367d722193006"></a>
-static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a8a119b28eaed812c146367d722193006">ListImportJobs</a> (const std::string &amp;url, const std::string &amp;collection_name, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
-<tr class="memdesc:a8a119b28eaed812c146367d722193006"><td class="mdescLeft">&#160;</td><td class="mdescRight">List all import jobs by restful api. <br /></td></tr>
+<tr class="memitem:a6a9a035312b144655419721c8baf1527"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a6a9a035312b144655419721c8baf1527"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a6a9a035312b144655419721c8baf1527">CreateImportJobs</a> (const std::string &amp;url, const <a class="el" href="classmilvus_1_1BaseImportRequest.html">BaseImportRequest</a>&lt; T &gt; &amp;request, <a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;response, const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;config=<a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{})</td></tr>
+<tr class="memdesc:a6a9a035312b144655419721c8baf1527"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an import job by restful api.  <a href="classmilvus_1_1BulkImport.html#a6a9a035312b144655419721c8baf1527">More...</a><br /></td></tr>
+<tr class="separator:a6a9a035312b144655419721c8baf1527"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a119b28eaed812c146367d722193006"><td class="memItemLeft" align="right" valign="top">static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a8a119b28eaed812c146367d722193006">ListImportJobs</a> (const std::string &amp;url, const std::string &amp;collection_name, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
+<tr class="memdesc:a8a119b28eaed812c146367d722193006"><td class="mdescLeft">&#160;</td><td class="mdescRight">List all import jobs by restful api.  <a href="classmilvus_1_1BulkImport.html#a8a119b28eaed812c146367d722193006">More...</a><br /></td></tr>
 <tr class="separator:a8a119b28eaed812c146367d722193006"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a79f87b58cdf6e02221f83d1bd6dd423f"><td class="memItemLeft" align="right" valign="top"><a id="a79f87b58cdf6e02221f83d1bd6dd423f"></a>
-static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a79f87b58cdf6e02221f83d1bd6dd423f">GetImportJobProgress</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
-<tr class="memdesc:a79f87b58cdf6e02221f83d1bd6dd423f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get import job progress by restful api. <br /></td></tr>
+<tr class="memitem:aa9f2603d5682d32fba6b1e134033e4b1"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:aa9f2603d5682d32fba6b1e134033e4b1"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#aa9f2603d5682d32fba6b1e134033e4b1">ListImportJobs</a> (const std::string &amp;url, const <a class="el" href="classmilvus_1_1BaseListImportJobsRequest.html">BaseListImportJobsRequest</a>&lt; T &gt; &amp;request, <a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;response, const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;config=<a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{})</td></tr>
+<tr class="memdesc:aa9f2603d5682d32fba6b1e134033e4b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">List all import jobs by restful api.  <a href="classmilvus_1_1BulkImport.html#aa9f2603d5682d32fba6b1e134033e4b1">More...</a><br /></td></tr>
+<tr class="separator:aa9f2603d5682d32fba6b1e134033e4b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79f87b58cdf6e02221f83d1bd6dd423f"><td class="memItemLeft" align="right" valign="top">static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a79f87b58cdf6e02221f83d1bd6dd423f">GetImportJobProgress</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
+<tr class="memdesc:a79f87b58cdf6e02221f83d1bd6dd423f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get import job progress by restful api.  <a href="classmilvus_1_1BulkImport.html#a79f87b58cdf6e02221f83d1bd6dd423f">More...</a><br /></td></tr>
 <tr class="separator:a79f87b58cdf6e02221f83d1bd6dd423f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acdfcdbdd05621ffa7894829b6d61e6d1"><td class="memItemLeft" align="right" valign="top"><a id="acdfcdbdd05621ffa7894829b6d61e6d1"></a>
-static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#acdfcdbdd05621ffa7894829b6d61e6d1">CommitImport</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
-<tr class="memdesc:acdfcdbdd05621ffa7894829b6d61e6d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit a 2PC import job created with options.auto_commit=false, making its staged imported data visible. <br /></td></tr>
+<tr class="memitem:adbd44d5e64aad98d426f5e83c93b8333"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:adbd44d5e64aad98d426f5e83c93b8333"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#adbd44d5e64aad98d426f5e83c93b8333">GetImportJobProgress</a> (const std::string &amp;url, const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;request, <a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;response, const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;config=<a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{})</td></tr>
+<tr class="memdesc:adbd44d5e64aad98d426f5e83c93b8333"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get import job progress by restful api.  <a href="classmilvus_1_1BulkImport.html#adbd44d5e64aad98d426f5e83c93b8333">More...</a><br /></td></tr>
+<tr class="separator:adbd44d5e64aad98d426f5e83c93b8333"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdfcdbdd05621ffa7894829b6d61e6d1"><td class="memItemLeft" align="right" valign="top">static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#acdfcdbdd05621ffa7894829b6d61e6d1">CommitImport</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
+<tr class="memdesc:acdfcdbdd05621ffa7894829b6d61e6d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit a 2PC import job created with options.auto_commit=false, making its staged imported data visible.  <a href="classmilvus_1_1BulkImport.html#acdfcdbdd05621ffa7894829b6d61e6d1">More...</a><br /></td></tr>
 <tr class="separator:acdfcdbdd05621ffa7894829b6d61e6d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14afb4c205dd6016236a8199658a9379"><td class="memItemLeft" align="right" valign="top"><a id="a14afb4c205dd6016236a8199658a9379"></a>
-static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a14afb4c205dd6016236a8199658a9379">AbortImport</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
-<tr class="memdesc:a14afb4c205dd6016236a8199658a9379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort a 2PC import job created with options.auto_commit=false, discarding its staged imported data. <br /></td></tr>
+<tr class="memitem:aa989643688fb946641006fca91575d8c"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:aa989643688fb946641006fca91575d8c"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#aa989643688fb946641006fca91575d8c">CommitImport</a> (const std::string &amp;url, const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;request, <a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;response, const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;config=<a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{})</td></tr>
+<tr class="memdesc:aa989643688fb946641006fca91575d8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit a 2PC import job created with options.auto_commit=false, making its staged imported data visible.  <a href="classmilvus_1_1BulkImport.html#aa989643688fb946641006fca91575d8c">More...</a><br /></td></tr>
+<tr class="separator:aa989643688fb946641006fca91575d8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14afb4c205dd6016236a8199658a9379"><td class="memItemLeft" align="right" valign="top">static nlohmann::json&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a14afb4c205dd6016236a8199658a9379">AbortImport</a> (const std::string &amp;url, const std::string &amp;job_id, const std::string &amp;db_name=&quot;default&quot;, const std::string &amp;api_key=&quot;&quot;)</td></tr>
+<tr class="memdesc:a14afb4c205dd6016236a8199658a9379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort a 2PC import job created with options.auto_commit=false, discarding its staged imported data.  <a href="classmilvus_1_1BulkImport.html#a14afb4c205dd6016236a8199658a9379">More...</a><br /></td></tr>
 <tr class="separator:a14afb4c205dd6016236a8199658a9379"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a377d74f4ce5bd30d7dc39b1d466cd3ac"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a377d74f4ce5bd30d7dc39b1d466cd3ac"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classmilvus_1_1Status.html">Status</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmilvus_1_1BulkImport.html#a377d74f4ce5bd30d7dc39b1d466cd3ac">AbortImport</a> (const std::string &amp;url, const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;request, <a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;response, const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;config=<a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{})</td></tr>
+<tr class="memdesc:a377d74f4ce5bd30d7dc39b1d466cd3ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort a 2PC import job created with options.auto_commit=false, discarding its staged imported data.  <a href="classmilvus_1_1BulkImport.html#a377d74f4ce5bd30d7dc39b1d466cd3ac">More...</a><br /></td></tr>
+<tr class="separator:a377d74f4ce5bd30d7dc39b1d466cd3ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00027">27</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00040">40</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a377d74f4ce5bd30d7dc39b1d466cd3ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a377d74f4ce5bd30d7dc39b1d466cd3ac">&#9670;&nbsp;</a></span>AbortImport() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::BulkImport::AbortImport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em> = <code><a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Abort a 2PC import job created with options.auto_commit=false, discarding its staged imported data. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>the platform endpoint. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>the abort import request (a BaseDescribeImportRequest-derived DTO). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>the transport options. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00149">149</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+
+</div>
+</div>
+<a id="a14afb4c205dd6016236a8199658a9379"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14afb4c205dd6016236a8199658a9379">&#9670;&nbsp;</a></span>AbortImport() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static nlohmann::json milvus::BulkImport::AbortImport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>job_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>db_name</em> = <code>&quot;default&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>api_key</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Abort a 2PC import job created with options.auto_commit=false, discarding its staged imported data. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000005">Deprecated:</a></b></dt><dd>Use the request/response overload taking a <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html" title="Base class for describing, committing or aborting an import job.">BaseDescribeImportRequest</a> instead. </dd></dl>
+
+</div>
+</div>
+<a id="aa989643688fb946641006fca91575d8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa989643688fb946641006fca91575d8c">&#9670;&nbsp;</a></span>CommitImport() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::BulkImport::CommitImport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em> = <code><a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commit a 2PC import job created with options.auto_commit=false, making its staged imported data visible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>the platform endpoint. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>the commit import request (a BaseDescribeImportRequest-derived DTO). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>the transport options. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00127">127</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+
+</div>
+</div>
+<a id="acdfcdbdd05621ffa7894829b6d61e6d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdfcdbdd05621ffa7894829b6d61e6d1">&#9670;&nbsp;</a></span>CommitImport() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static nlohmann::json milvus::BulkImport::CommitImport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>job_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>db_name</em> = <code>&quot;default&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>api_key</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commit a 2PC import job created with options.auto_commit=false, making its staged imported data visible. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated:</a></b></dt><dd>Use the request/response overload taking a <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html" title="Base class for describing, committing or aborting an import job.">BaseDescribeImportRequest</a> instead. </dd></dl>
+
+</div>
+</div>
+<a id="a6a9a035312b144655419721c8baf1527"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a9a035312b144655419721c8baf1527">&#9670;&nbsp;</a></span>CreateImportJobs() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::BulkImport::CreateImportJobs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BaseImportRequest.html">BaseImportRequest</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em> = <code><a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create an import job by restful api. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>the platform endpoint. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>the import request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>the transport options. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00060">60</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+
+</div>
+</div>
+<a id="aa09e31ca709c8af5f0667bbfd89e78c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa09e31ca709c8af5f0667bbfd89e78c9">&#9670;&nbsp;</a></span>CreateImportJobs() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static nlohmann::json milvus::BulkImport::CreateImportJobs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>collection_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>db_name</em> = <code>&quot;default&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>api_key</em> = <code>&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>partition_name</em> = <code>&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nlohmann::json &amp;&#160;</td>
+          <td class="paramname"><em>options</em> = <code>nlohmann::json{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create an import job by restful api. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated:</a></b></dt><dd>Use the request/response overload taking a <a class="el" href="classmilvus_1_1BaseImportRequest.html" title="Base class for data import requests.">BaseImportRequest</a> instead. </dd></dl>
+
+</div>
+</div>
+<a id="adbd44d5e64aad98d426f5e83c93b8333"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbd44d5e64aad98d426f5e83c93b8333">&#9670;&nbsp;</a></span>GetImportJobProgress() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::BulkImport::GetImportJobProgress </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html">BaseDescribeImportRequest</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em> = <code><a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get import job progress by restful api. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>the platform endpoint. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>the describe import request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>the transport options. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00104">104</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+
+</div>
+</div>
+<a id="a79f87b58cdf6e02221f83d1bd6dd423f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f87b58cdf6e02221f83d1bd6dd423f">&#9670;&nbsp;</a></span>GetImportJobProgress() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static nlohmann::json milvus::BulkImport::GetImportJobProgress </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>job_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>db_name</em> = <code>&quot;default&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>api_key</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get import job progress by restful api. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000003">Deprecated:</a></b></dt><dd>Use the request/response overload taking a <a class="el" href="classmilvus_1_1BaseDescribeImportRequest.html" title="Base class for describing, committing or aborting an import job.">BaseDescribeImportRequest</a> instead. </dd></dl>
+
+</div>
+</div>
+<a id="aa9f2603d5682d32fba6b1e134033e4b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9f2603d5682d32fba6b1e134033e4b1">&#9670;&nbsp;</a></span>ListImportJobs() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classmilvus_1_1Status.html">Status</a> milvus::BulkImport::ListImportJobs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BaseListImportJobsRequest.html">BaseListImportJobsRequest</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmilvus_1_1BulkImportResponse.html">BulkImportResponse</a> &amp;&#160;</td>
+          <td class="paramname"><em>response</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em> = <code><a class="el" href="classmilvus_1_1BulkImportConfig.html">BulkImportConfig</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List all import jobs by restful api. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>the platform endpoint. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">request</td><td>the list import jobs request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>the transport options. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">response</td><td>the response. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="BulkImport_8h_source.html#l00082">82</a> of file <a class="el" href="BulkImport_8h_source.html">BulkImport.h</a>.</p>
+
+</div>
+</div>
+<a id="a8a119b28eaed812c146367d722193006"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a119b28eaed812c146367d722193006">&#9670;&nbsp;</a></span>ListImportJobs() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static nlohmann::json milvus::BulkImport::ListImportJobs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>url</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>collection_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>db_name</em> = <code>&quot;default&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>api_key</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List all import jobs by restful api. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated:</a></b></dt><dd>Use the request/response overload taking a <a class="el" href="classmilvus_1_1BaseListImportJobsRequest.html" title="Base class for listing import jobs.">BaseListImportJobsRequest</a> instead. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/include/milvus/<a class="el" href="BulkImport_8h_source.html">BulkImport.h</a></li>
 </ul>
 </div><!-- contents -->

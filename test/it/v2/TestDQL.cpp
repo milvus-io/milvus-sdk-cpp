@@ -404,6 +404,264 @@ TEST_F(UnconnectMilvusMockedTest, QueryTimeFields) {
     EXPECT_TRUE(status.IsOk());
 }
 
+TEST_F(UnconnectMilvusMockedTest, QueryFunctionChainGrepOnWire) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::QueryRequest* request,
+                     ::milvus::proto::milvus::QueryResults* response) {
+            EXPECT_EQ(request->collection_name(), "foo");
+            if (request->function_chains_size() != 1) {
+                ADD_FAILURE() << "Expected one function chain, got " << request->function_chains_size();
+                return ::grpc::Status{};
+            }
+            const auto& chain = request->function_chains(0);
+            EXPECT_EQ(chain.stage(), ::milvus::proto::schema::FunctionChainStage::FunctionChainStageQueryScan);
+            if (chain.ops_size() != 1) {
+                ADD_FAILURE() << "Expected one op, got " << chain.ops_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.ops(0).op(), "grep");
+            if (chain.ops(0).inputs_size() != 1) {
+                ADD_FAILURE() << "Expected one input";
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.ops(0).inputs(0), "text");
+            if (chain.ops(0).outputs_size() != 1) {
+                ADD_FAILURE() << "Expected one output";
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.ops(0).outputs(0), "matches");
+            EXPECT_EQ(chain.ops(0).params().at("arguments").string_value(), "-i -e 'timeout'");
+            if (chain.output_columns_size() != 1) {
+                ADD_FAILURE() << "Expected one output column, got " << chain.output_columns_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.output_columns(0), "matches");
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            return ::grpc::Status{};
+        });
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("text", "-i -e 'timeout'");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_TRUE(status.IsOk());
+}
+
+TEST_F(UnconnectMilvusMockedTest, GrepFacadeBuildsQueryScanChainOnWire) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, Query(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::QueryRequest* request,
+                     ::milvus::proto::milvus::QueryResults* response) {
+            EXPECT_EQ(request->collection_name(), "foo");
+            if (request->function_chains_size() != 1) {
+                ADD_FAILURE() << "Expected one function chain, got " << request->function_chains_size();
+                return ::grpc::Status{};
+            }
+            const auto& chain = request->function_chains(0);
+            EXPECT_EQ(chain.stage(), ::milvus::proto::schema::FunctionChainStage::FunctionChainStageQueryScan);
+            EXPECT_EQ(chain.name(), "grep");
+            if (chain.ops_size() != 1) {
+                ADD_FAILURE() << "Expected one op, got " << chain.ops_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.ops(0).op(), "grep");
+            EXPECT_EQ(chain.ops(0).inputs(0), "text");
+            EXPECT_EQ(chain.ops(0).outputs(0), "matches");
+            EXPECT_EQ(chain.ops(0).params().at("arguments").string_value(), "-i -e 'milvus'");
+            if (chain.output_columns_size() != 1) {
+                ADD_FAILURE() << "Expected one output column, got " << chain.output_columns_size();
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(chain.output_columns(0), "matches");
+            bool found_limit = false;
+            for (const auto& kv : request->query_params()) {
+                if (kv.key() == "limit") {
+                    EXPECT_EQ(kv.value(), "10");
+                    found_limit = true;
+                }
+            }
+            EXPECT_TRUE(found_limit);
+            // return a JSON "matches" column so the response path exposes the exported column
+            ::milvus::proto::schema::FieldData field;
+            field.set_field_name("matches");
+            field.set_type(::milvus::proto::schema::DataType::JSON);
+            auto* json_scalars = field.mutable_scalars()->mutable_json_data();
+            json_scalars->add_data(R"({"line_number":1,"content":"a milvus line"})");
+            *response->mutable_fields_data()->Add() = std::move(field);
+            response->add_output_fields("matches");
+            response->mutable_status()->set_code(milvus::proto::common::ErrorCode::Success);
+            return ::grpc::Status{};
+        });
+
+    milvus::GrepRequest request;
+    request.WithCollectionName("foo").WithTextField("text").WithArgs("-i -e 'milvus'").WithLimit(10);
+
+    milvus::QueryResponse response;
+    auto status = client->Grep(request, response);
+    EXPECT_TRUE(status.IsOk());
+    ASSERT_EQ(response.Results().GetRowCount(), 1u);
+    milvus::EntityRow row;
+    status = response.Results().OutputRow(0, row);
+    EXPECT_TRUE(status.IsOk());
+    ASSERT_TRUE(row.contains("matches"));
+    EXPECT_EQ(row["matches"]["line_number"], 1);
+}
+
+TEST_F(UnconnectMilvusMockedTest, GrepFacadeRejectsInvalidRequest) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::GrepRequest request;
+    request.WithCollectionName("foo");
+    milvus::QueryResponse response;
+    auto status = client->Grep(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsNonQueryScanFunctionChain) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK, "chain");
+    chain.Limit(5);
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsMultipleQueryScanFunctionChains) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain_a(milvus::FunctionChainStage::QUERY_SCAN, "chain_a");
+    chain_a.Grep("text", "-i -e 'timeout'");
+    milvus::FunctionChain chain_b(milvus::FunctionChainStage::QUERY_SCAN, "chain_b");
+    chain_b.Grep("text", "-i -e 'error'");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain_a, chain_b});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("At most one QUERY_SCAN"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsQueryScanFunctionChainWithoutOps) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "empty_chain");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("at least one op"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsUnnamedChainWithOutputColumns) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN);
+    chain.Grep("text", "-i -e 'timeout'", "matches");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("output_columns require a named QUERY_SCAN chain"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsNonQueryScanChainWithOutputColumns) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK, "chain");
+    chain.WithOutputColumns({"matches"});
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("output_columns require a named QUERY_SCAN chain"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsDuplicateOutputColumns) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("text", "-i -e 'timeout'", "matches");
+    chain.AddOutputColumn("matches");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("output_columns must be unique"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsReservedOutputColumnName) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("text", "-i -e 'timeout'", "matches");
+    chain.AddOutputColumn("_original_idx");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("reserved name: _original_idx"), std::string::npos);
+}
+
+
+TEST_F(UnconnectMilvusMockedTest, SearchRejectsGrepOutsideQueryScanStage) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::L2_RERANK, "chain");
+    chain.Grep("text", "-i -e 'timeout'", "matches");
+
+    auto request = CreateV2SearchRequest();
+    request.WithFunctionChains({chain});
+    milvus::SearchResponse response;
+    auto status = client->Search(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("grep op is only supported in a QUERY_SCAN"), std::string::npos);
+}
+
+TEST_F(UnconnectMilvusMockedTest, QueryRejectsEmptyGrepInput) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::FunctionChain chain(milvus::FunctionChainStage::QUERY_SCAN, "grep_chain");
+    chain.Grep("", "-i -e 'timeout'", "matches");
+
+    milvus::QueryRequest request;
+    request.WithCollectionName("foo").WithFilter("id > 0").WithFunctionChains({chain});
+    milvus::QueryResponse response;
+    auto status = client->Query(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("input column name cannot be empty"), std::string::npos);
+}
+
 TEST_F(UnconnectMilvusMockedTest, SearchTimeFields) {
     auto client = CreateConnectedV2Client(service_, server_.ListenPort());
 

@@ -72,6 +72,7 @@
 #include "request/dml/InsertRequest.h"
 #include "request/dml/UpsertRequest.h"
 #include "request/dql/GetRequest.h"
+#include "request/dql/GrepRequest.h"
 #include "request/dql/HybridSearchRequest.h"
 #include "request/dql/QueryIteratorRequest.h"
 #include "request/dql/QueryRequest.h"
@@ -940,6 +941,22 @@ class MILVUS_SDK_API MilvusClientV2 {
      */
     virtual Status
     Query(const QueryRequest& request, QueryResponse& response) = 0;
+
+    /**
+     * @brief Match a VarChar/Text field using a QueryScan grep chain.
+     *
+     * Greps the target text field with rg-style arguments through ordinary query
+     * semantics. Each returned row carries a column named by GrepRequest::MatchField()
+     * with the matching-line details (content, line_number, line_start_offset,
+     * starts, ends). Requires a server supporting QueryScan; older servers may ignore
+     * the chain.
+     *
+     * @param [in] request input parameters
+     * @param [out] response output results
+     * @return Status operation successfully or not
+     */
+    virtual Status
+    Grep(const GrepRequest& request, QueryResponse& response) = 0;
 
     /**
      * @brief Query with primary keys, and results in a list of records.

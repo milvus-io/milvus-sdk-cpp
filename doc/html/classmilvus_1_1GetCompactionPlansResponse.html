@@ -119,12 +119,38 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae387e2116618d882715075d83b73eb53"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html#ae387e2116618d882715075d83b73eb53">SetState</a> (<a class="el" href="namespacemilvus.html#ae2c03b3dbf792fba6a8ab10cb3a7cc5a">CompactionStateCode</a> state)</td></tr>
 <tr class="memdesc:ae387e2116618d882715075d83b73eb53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the state of the compaction.  <a href="classmilvus_1_1GetCompactionPlansResponse.html#ae387e2116618d882715075d83b73eb53">More...</a><br /></td></tr>
 <tr class="separator:ae387e2116618d882715075d83b73eb53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8fd42f8cc1a7a82eccf1766989db8a6"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html#ae8fd42f8cc1a7a82eccf1766989db8a6">CollectionName</a> () const</td></tr>
+<tr class="memdesc:ae8fd42f8cc1a7a82eccf1766989db8a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the collection name the compaction tasks belong to.  <a href="classmilvus_1_1GetCompactionPlansResponse.html#ae8fd42f8cc1a7a82eccf1766989db8a6">More...</a><br /></td></tr>
+<tr class="separator:ae8fd42f8cc1a7a82eccf1766989db8a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acaf59fccf6d1e58f04008f50d069002e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1GetCompactionPlansResponse.html#acaf59fccf6d1e58f04008f50d069002e">SetCollectionName</a> (const std::string &amp;collection_name)</td></tr>
+<tr class="memdesc:acaf59fccf6d1e58f04008f50d069002e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the collection name the compaction tasks belong to.  <a href="classmilvus_1_1GetCompactionPlansResponse.html#acaf59fccf6d1e58f04008f50d069002e">More...</a><br /></td></tr>
+<tr class="separator:acaf59fccf6d1e58f04008f50d069002e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Used by <a class="el" href="classmilvus_1_1MilvusClientV2.html#a6da972ed183e20df0be8608755b97e54" title="Get plans of a compaction action.">MilvusClientV2::GetCompactionPlans()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="GetCompactionPlansResponse_8h_source.html#l00030">30</a> of file <a class="el" href="GetCompactionPlansResponse_8h_source.html">GetCompactionPlansResponse.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GetCompactionPlansResponse_8h_source.html#l00031">31</a> of file <a class="el" href="GetCompactionPlansResponse_8h_source.html">GetCompactionPlansResponse.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae8fd42f8cc1a7a82eccf1766989db8a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8fd42f8cc1a7a82eccf1766989db8a6">&#9670;&nbsp;</a></span>CollectionName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; milvus::GetCompactionPlansResponse::CollectionName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the collection name the compaction tasks belong to. </p>
+<dl class="section return"><dt>Returns</dt><dd>the collection name. </dd></dl>
+
+</div>
+</div>
 <a id="a4b00163ba4544e48757aecc38b598d47"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b00163ba4544e48757aecc38b598d47">&#9670;&nbsp;</a></span>CompactionID()</h2>
 
@@ -162,6 +188,32 @@ Public Member Functions</h2></td></tr>
 
 <p>Get plans of the compaction. </p>
 <dl class="section return"><dt>Returns</dt><dd>the plans. </dd></dl>
+
+</div>
+</div>
+<a id="acaf59fccf6d1e58f04008f50d069002e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaf59fccf6d1e58f04008f50d069002e">&#9670;&nbsp;</a></span>SetCollectionName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::GetCompactionPlansResponse::SetCollectionName </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>collection_name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the collection name the compaction tasks belong to. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">collection_name</td><td>the collection name. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

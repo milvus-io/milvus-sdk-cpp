@@ -2,8 +2,9 @@ var classmilvus_1_1HybridSearchRequest =
 [
     [ "HybridSearchRequest", "classmilvus_1_1HybridSearchRequest.html#a7ec0f564198c33bb23a5c60a83e3491c", null ],
     [ "AddExtraParam", "classmilvus_1_1HybridSearchRequest.html#aa19394833eb0dad9fa2bdf091f2ab683", null ],
+    [ "AddFunctionChain", "classmilvus_1_1HybridSearchRequest.html#aba27074dab1dca4dd915c890ad9faa65", null ],
     [ "AddSubRequest", "classmilvus_1_1HybridSearchRequest.html#a716ad47d6a0f7200523b246c5d441ccf", null ],
-    [ "ExtraParams", "classmilvus_1_1HybridSearchRequest.html#aefdf46f2a4efa00e5110d5b6b9470e7e", null ],
+    [ "FunctionChains", "classmilvus_1_1HybridSearchRequest.html#ae6d8c32dc5c4db2f2ff2dfea2ffa2811", null ],
     [ "GetGroupByField", "classmilvus_1_1HybridSearchRequest.html#a315b25af3fdf41c8df14406533e564c3", null ],
     [ "GetRoundDecimal", "classmilvus_1_1HybridSearchRequest.html#aab29560f1e1fe906c691554c253062a2", null ],
     [ "GroupSize", "classmilvus_1_1HybridSearchRequest.html#aae5f006e54c6dc9f5f74f5ae2667b8a3", null ],
@@ -11,6 +12,7 @@ var classmilvus_1_1HybridSearchRequest =
     [ "Limit", "classmilvus_1_1HybridSearchRequest.html#af7628e28a0b0beb898e4b53dca29320a", null ],
     [ "Offset", "classmilvus_1_1HybridSearchRequest.html#ab18177eb9e27a0e992447c180a6b560c", null ],
     [ "Rerank", "classmilvus_1_1HybridSearchRequest.html#a2233b84b7ce7bbe5b3f6b975f1336856", null ],
+    [ "SetFunctionChains", "classmilvus_1_1HybridSearchRequest.html#adb817fa549b8be6fc934e18f16697a65", null ],
     [ "SetGroupByField", "classmilvus_1_1HybridSearchRequest.html#ad5f8683eaafe7d2aafa67ff6fc0abf79", null ],
     [ "SetGroupSize", "classmilvus_1_1HybridSearchRequest.html#a5a27eaedeb8ffbfb598504328b2d32c3", null ],
     [ "SetIgnoreGrowing", "classmilvus_1_1HybridSearchRequest.html#a24bf1a3cc663c8564851012bbf59390f", null ],
@@ -20,9 +22,12 @@ var classmilvus_1_1HybridSearchRequest =
     [ "SetRoundDecimal", "classmilvus_1_1HybridSearchRequest.html#a20986ff81642adaf2602c506ae9de5a4", null ],
     [ "SetStrictGroupSize", "classmilvus_1_1HybridSearchRequest.html#a04063ed1fd907ebe2e891a6cb97a2bda", null ],
     [ "SetSubRequests", "classmilvus_1_1HybridSearchRequest.html#a29d1ca8e5f26155a3d672cdccc536b06", null ],
+    [ "SetTimeFields", "classmilvus_1_1HybridSearchRequest.html#a492236e1862b8d31c5f5a6a5ba408b0f", null ],
     [ "StrictGroupSize", "classmilvus_1_1HybridSearchRequest.html#af62bf6ee22a44dc319d17604e0510e70", null ],
     [ "SubRequests", "classmilvus_1_1HybridSearchRequest.html#ae90f41c893ccf5e1c463878ca68535a0", null ],
+    [ "TimeFields", "classmilvus_1_1HybridSearchRequest.html#af6afe433b4b351c917d5d603d54d91a1", null ],
     [ "Validate", "classmilvus_1_1HybridSearchRequest.html#ac1e9a1c64d7f3f7e979a63c71234cdd6", null ],
+    [ "WithFunctionChains", "classmilvus_1_1HybridSearchRequest.html#a5fd654c884d95210feee8cf5245e2526", null ],
     [ "WithGroupByField", "classmilvus_1_1HybridSearchRequest.html#af5c221c420a89cb57c256c4c840945e6", null ],
     [ "WithGroupSize", "classmilvus_1_1HybridSearchRequest.html#a0013347a209421e7ed32773146e19a6a", null ],
     [ "WithIgnoreGrowing", "classmilvus_1_1HybridSearchRequest.html#a0477b0a8549a1d57b055f5d7561b6184", null ],
@@ -31,5 +36,6 @@ var classmilvus_1_1HybridSearchRequest =
     [ "WithRerank", "classmilvus_1_1HybridSearchRequest.html#ae6bc59eb449fea2de14ddc7dfb62602c", null ],
     [ "WithRoundDecimal", "classmilvus_1_1HybridSearchRequest.html#ae8419406c635a323b33588c6969925a1", null ],
     [ "WithStrictGroupSize", "classmilvus_1_1HybridSearchRequest.html#a71f9ba1ae9db6dd3ea0a08d06ef7e66a", null ],
-    [ "WithSubRequests", "classmilvus_1_1HybridSearchRequest.html#a2abae46143345bcc151d372d74278cfd", null ]
+    [ "WithSubRequests", "classmilvus_1_1HybridSearchRequest.html#a2abae46143345bcc151d372d74278cfd", null ],
+    [ "WithTimeFields", "classmilvus_1_1HybridSearchRequest.html#a270b93e33ab60ad5681aa9307fa77471", null ]
 ];

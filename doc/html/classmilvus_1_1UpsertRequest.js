@@ -14,5 +14,7 @@ var classmilvus_1_1UpsertRequest =
     [ "WithFieldOps", "classmilvus_1_1UpsertRequest.html#a196e2143e5e3a15ca24a5233129f0dfe", null ],
     [ "WithPartialUpdate", "classmilvus_1_1UpsertRequest.html#afba9c3d64a1a8e71b5d063752085e6e5", null ],
     [ "WithPartitionName", "classmilvus_1_1UpsertRequest.html#aba9694ee862a00d4b22ba8b63d157a2a", null ],
-    [ "WithRowsData", "classmilvus_1_1UpsertRequest.html#a6c56e078d83d91bd64a33f651988b00c", null ]
+    [ "WithRLSPrincipal", "classmilvus_1_1UpsertRequest.html#ae7bd99c58b36d2505f0c87a97372558e", null ],
+    [ "WithRowsData", "classmilvus_1_1UpsertRequest.html#a6c56e078d83d91bd64a33f651988b00c", null ],
+    [ "WithSkipRLS", "classmilvus_1_1UpsertRequest.html#a2f8df3b9d9fb9076266aac82481a9cbd", null ]
 ];

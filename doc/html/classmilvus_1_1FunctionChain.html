@@ -116,6 +116,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a034a4469ecc6102b61cb6b2a7e846187"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a034a4469ecc6102b61cb6b2a7e846187">Limit</a> (int64_t limit, int64_t offset=0)</td></tr>
 <tr class="memdesc:a034a4469ecc6102b61cb6b2a7e846187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a limit operation with an optional offset.  <a href="classmilvus_1_1FunctionChain.html#a034a4469ecc6102b61cb6b2a7e846187">More...</a><br /></td></tr>
 <tr class="separator:a034a4469ecc6102b61cb6b2a7e846187"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e05eff411b15aec57275cc5a2cef87d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a4e05eff411b15aec57275cc5a2cef87d">Grep</a> (const std::string &amp;input, const std::string &amp;arguments, const std::string &amp;output=&quot;matches&quot;)</td></tr>
+<tr class="memdesc:a4e05eff411b15aec57275cc5a2cef87d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a grep operation that matches a VarChar/Text field.  <a href="classmilvus_1_1FunctionChain.html#a4e05eff411b15aec57275cc5a2cef87d">More...</a><br /></td></tr>
+<tr class="separator:a4e05eff411b15aec57275cc5a2cef87d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbc7ca4cc9414950adf1412f7e84dacb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#afbc7ca4cc9414950adf1412f7e84dacb">AddOp</a> (const <a class="el" href="classmilvus_1_1FunctionChainOp.html">FunctionChainOp</a> &amp;op)</td></tr>
 <tr class="memdesc:afbc7ca4cc9414950adf1412f7e84dacb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a raw operation.  <a href="classmilvus_1_1FunctionChain.html#afbc7ca4cc9414950adf1412f7e84dacb">More...</a><br /></td></tr>
 <tr class="separator:afbc7ca4cc9414950adf1412f7e84dacb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -128,11 +131,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a18c28b879c52f91158014e02d09e3cd2"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classmilvus_1_1FunctionChainOp.html">FunctionChainOp</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a18c28b879c52f91158014e02d09e3cd2">Ops</a> () const</td></tr>
 <tr class="memdesc:a18c28b879c52f91158014e02d09e3cd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the operations of the chain in pipeline order.  <a href="classmilvus_1_1FunctionChain.html#a18c28b879c52f91158014e02d09e3cd2">More...</a><br /></td></tr>
 <tr class="separator:a18c28b879c52f91158014e02d09e3cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bb843c455bcc1c13c3f960628bbbd79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a3bb843c455bcc1c13c3f960628bbbd79">AddOutputColumn</a> (const std::string &amp;output)</td></tr>
+<tr class="memdesc:a3bb843c455bcc1c13c3f960628bbbd79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an output column exported by the chain.  <a href="classmilvus_1_1FunctionChain.html#a3bb843c455bcc1c13c3f960628bbbd79">More...</a><br /></td></tr>
+<tr class="separator:a3bb843c455bcc1c13c3f960628bbbd79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c149e5e82596a5fea56517a67dec43f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a2c149e5e82596a5fea56517a67dec43f">WithOutputColumns</a> (std::vector&lt; std::string &gt; outputs)</td></tr>
+<tr class="memdesc:a2c149e5e82596a5fea56517a67dec43f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the output columns exported by the chain.  <a href="classmilvus_1_1FunctionChain.html#a2c149e5e82596a5fea56517a67dec43f">More...</a><br /></td></tr>
+<tr class="separator:a2c149e5e82596a5fea56517a67dec43f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ada29894ee5a17c5a3a1b9873e10610"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FunctionChain.html#a7ada29894ee5a17c5a3a1b9873e10610">OutputColumns</a> () const</td></tr>
+<tr class="memdesc:a7ada29894ee5a17c5a3a1b9873e10610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the output columns exported by the chain.  <a href="classmilvus_1_1FunctionChain.html#a7ada29894ee5a17c5a3a1b9873e10610">More...</a><br /></td></tr>
+<tr class="separator:a7ada29894ee5a17c5a3a1b9873e10610"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Builder for composing and serializing a function chain for search. </p>
 
-<p class="definition">Definition at line <a class="el" href="FunctionChain_8h_source.html#l00308">308</a> of file <a class="el" href="FunctionChain_8h_source.html">FunctionChain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FunctionChain_8h_source.html#l00309">309</a> of file <a class="el" href="FunctionChain_8h_source.html">FunctionChain.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a33b73c0a9660e608fad9a0c573564e72"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a33b73c0a9660e608fad9a0c573564e72">&#9670;&nbsp;</a></span>FunctionChain()</h2>
@@ -200,6 +212,76 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>the op. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3bb843c455bcc1c13c3f960628bbbd79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bb843c455bcc1c13c3f960628bbbd79">&#9670;&nbsp;</a></span>AddOutputColumn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a>&amp; milvus::FunctionChain::AddOutputColumn </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>output</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add an output column exported by the chain. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">output</td><td>the output. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4e05eff411b15aec57275cc5a2cef87d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e05eff411b15aec57275cc5a2cef87d">&#9670;&nbsp;</a></span>Grep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a>&amp; milvus::FunctionChain::Grep </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>arguments</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>output</em> = <code>&quot;matches&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append a grep operation that matches a VarChar/Text field. </p>
+<p><code>arguments</code> is an rg-style string, for example <code>-i -e 'timeout'</code>, forwarded unchanged to the server for validation. Export <code>output</code> through the chain output columns to return JSON matching-line details. Requires the QUERY_SCAN stage and a server supporting QueryScan. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">input</td><td>the input. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">arguments</td><td>the arguments. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">output</td><td>the output. </td></tr>
   </table>
   </dd>
 </dl>
@@ -320,6 +402,26 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a7ada29894ee5a17c5a3a1b9873e10610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ada29894ee5a17c5a3a1b9873e10610">&#9670;&nbsp;</a></span>OutputColumns()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;std::string&gt;&amp; milvus::FunctionChain::OutputColumns </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the output columns exported by the chain. </p>
+<dl class="section return"><dt>Returns</dt><dd>the outputs. </dd></dl>
+
+</div>
+</div>
 <a id="a6490197eff356d733e4dbf9b5b945817"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6490197eff356d733e4dbf9b5b945817">&#9670;&nbsp;</a></span>Sort()</h2>
 
@@ -404,6 +506,32 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>the name. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2c149e5e82596a5fea56517a67dec43f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c149e5e82596a5fea56517a67dec43f">&#9670;&nbsp;</a></span>WithOutputColumns()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1FunctionChain.html">FunctionChain</a>&amp; milvus::FunctionChain::WithOutputColumns </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; std::string &gt;&#160;</td>
+          <td class="paramname"><em>outputs</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the output columns exported by the chain. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">outputs</td><td>the outputs. </td></tr>
   </table>
   </dd>
 </dl>

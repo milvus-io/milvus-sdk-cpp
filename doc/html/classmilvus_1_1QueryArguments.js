@@ -1,14 +1,12 @@
 var classmilvus_1_1QueryArguments =
 [
     [ "~QueryArguments", "classmilvus_1_1QueryArguments.html#ab25782a6510306e7cb0a0e4aa259f1d1", null ],
-    [ "AddExtraParam", "classmilvus_1_1QueryArguments.html#a5a10d25099f150052e40d7b3939740c1", null ],
     [ "AddFilterTemplate", "classmilvus_1_1QueryArguments.html#ae9e031c3205218b1ce407a386231b5a0", null ],
     [ "AddOutputField", "classmilvus_1_1QueryArguments.html#a98878f5295c25ed15ea5917839715dd4", null ],
     [ "AddPartitionName", "classmilvus_1_1QueryArguments.html#a846fdde7f072443f2847afa9134e653a", null ],
     [ "CollectionName", "classmilvus_1_1QueryArguments.html#a416be756508349aa00e1dda7274602c7", null ],
     [ "DatabaseName", "classmilvus_1_1QueryArguments.html#a64e27b1708865e7638724b4a8f446033", null ],
     [ "Expression", "classmilvus_1_1QueryArguments.html#a13a167fb62fb87e6fe63cf4f922a2ae6", null ],
-    [ "ExtraParams", "classmilvus_1_1QueryArguments.html#ae1bdada52d232796949391f060846c83", null ],
     [ "Filter", "classmilvus_1_1QueryArguments.html#a27e6fa03bf0e3ae19933583821ed15f4", null ],
     [ "FilterTemplates", "classmilvus_1_1QueryArguments.html#ac49a0a5d96637100038c0d7002dfc4a2", null ],
     [ "GetConsistencyLevel", "classmilvus_1_1QueryArguments.html#a7170c51d69d154453feaa0c43054a381", null ],

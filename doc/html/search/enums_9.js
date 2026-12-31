@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['segmentlevel_3395',['SegmentLevel',['../namespacemilvus.html#a49b65f705d9570a375f1b424a0a8f43c',1,'milvus']]],
-  ['segmentstate_3396',['SegmentState',['../namespacemilvus.html#abe8ed76f6dc4b1b12a59f67fcef5afed',1,'milvus']]],
-  ['statuscode_3397',['StatusCode',['../namespacemilvus.html#ad8f8a6a0abb456a62ed9fec3f2ff1f23',1,'milvus']]]
+  ['refreshexternalcollectionstatecode_3996',['RefreshExternalCollectionStateCode',['../namespacemilvus.html#a7ec8f2979474f5d1b5ea95ad8b0ea290',1,'milvus']]],
+  ['restoresnapshotstatecode_3997',['RestoreSnapshotStateCode',['../namespacemilvus.html#aaaaefce9b169a4365c6601dc8e860ea5',1,'milvus']]],
+  ['rowpolicyaction_3998',['RowPolicyAction',['../namespacemilvus.html#aed6f691aafdae1f3f72824f9b077daef',1,'milvus']]],
+  ['rowpolicytype_3999',['RowPolicyType',['../namespacemilvus.html#a4747620ebd352ad543e68905b9c10907',1,'milvus']]]
 ];

@@ -38,6 +38,7 @@ enum class FunctionChainStage {
     L1_RERANK = 4,
     L2_RERANK = 5,
     POST_PROCESS = 6,
+    QUERY_SCAN = 7,
 };
 
 /**
@@ -353,6 +354,20 @@ class MILVUS_SDK_API FunctionChain {
     Limit(int64_t limit, int64_t offset = 0);
 
     /**
+     * @brief Append a grep operation that matches a VarChar/Text field.
+     *
+     * ``arguments`` is an rg-style string, for example ``-i -e 'timeout'``,
+     * forwarded unchanged to the server for validation. Export ``output``
+     * through the chain output columns to return JSON matching-line details.
+     * Requires the QUERY_SCAN stage and a server supporting QueryScan.
+     * @param [in] input the input.
+     * @param [in] arguments the arguments.
+     * @param [in] output the output.
+     */
+    FunctionChain&
+    Grep(const std::string& input, const std::string& arguments, const std::string& output = "matches");
+
+    /**
      * @brief Append a raw operation.
      * @param [in] op the op.
      */
@@ -380,10 +395,32 @@ class MILVUS_SDK_API FunctionChain {
     const std::vector<FunctionChainOp>&
     Ops() const;
 
+    /**
+     * @brief Add an output column exported by the chain.
+     * @param [in] output the output.
+     */
+    FunctionChain&
+    AddOutputColumn(const std::string& output);
+
+    /**
+     * @brief Set the output columns exported by the chain.
+     * @param [in] outputs the outputs.
+     */
+    FunctionChain&
+    WithOutputColumns(std::vector<std::string> outputs);
+
+    /**
+     * @brief Get the output columns exported by the chain.
+     * @return the outputs.
+     */
+    const std::vector<std::string>&
+    OutputColumns() const;
+
  private:
     FunctionChainStage stage_{FunctionChainStage::UNSPECIFIED};
     std::string name_;
     std::vector<FunctionChainOp> ops_;
+    std::vector<std::string> output_columns_;
 };
 
 }  // namespace milvus

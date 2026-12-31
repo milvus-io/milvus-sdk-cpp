@@ -251,6 +251,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4a7d1c1b2209596d7a81d7615e9cfc05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FieldSchema.html">FieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldSchema.html#a4a7d1c1b2209596d7a81d7615e9cfc05">WithNullable</a> (bool nullable)</td></tr>
 <tr class="memdesc:a4a7d1c1b2209596d7a81d7615e9cfc05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set field value can be nullable or not.  <a href="classmilvus_1_1FieldSchema.html#a4a7d1c1b2209596d7a81d7615e9cfc05">More...</a><br /></td></tr>
 <tr class="separator:a4a7d1c1b2209596d7a81d7615e9cfc05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04d8f15add40f4cfb08904a49ee8fb83"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldSchema.html#a04d8f15add40f4cfb08904a49ee8fb83">IsElementNullable</a> () const</td></tr>
+<tr class="memdesc:a04d8f15add40f4cfb08904a49ee8fb83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get whether a nested Array sub-field's inner values (leaves) can be null.  <a href="classmilvus_1_1FieldSchema.html#a04d8f15add40f4cfb08904a49ee8fb83">More...</a><br /></td></tr>
+<tr class="separator:a04d8f15add40f4cfb08904a49ee8fb83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba6251b27fa4a28878d77be84780c140"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldSchema.html#aba6251b27fa4a28878d77be84780c140">SetElementNullable</a> (bool element_nullable)</td></tr>
+<tr class="memdesc:aba6251b27fa4a28878d77be84780c140"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether a nested Array sub-field's inner values (leaves) can be null.  <a href="classmilvus_1_1FieldSchema.html#aba6251b27fa4a28878d77be84780c140">More...</a><br /></td></tr>
+<tr class="separator:aba6251b27fa4a28878d77be84780c140"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2c8c0dbd875d0c5595b0c2316d1eda8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmilvus_1_1FieldSchema.html">FieldSchema</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldSchema.html#ad2c8c0dbd875d0c5595b0c2316d1eda8">WithElementNullable</a> (bool element_nullable)</td></tr>
+<tr class="memdesc:ad2c8c0dbd875d0c5595b0c2316d1eda8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether a nested Array sub-field's inner values (leaves) can be null.  <a href="classmilvus_1_1FieldSchema.html#ad2c8c0dbd875d0c5595b0c2316d1eda8">More...</a><br /></td></tr>
+<tr class="separator:ad2c8c0dbd875d0c5595b0c2316d1eda8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d176a87975bf0bb300f1d6ff4e8705a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmilvus_1_1FieldSchema.html#a1d176a87975bf0bb300f1d6ff4e8705a">SetDefaultValue</a> (const nlohmann::json &amp;val)</td></tr>
 <tr class="memdesc:a1d176a87975bf0bb300f1d6ff4e8705a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set default value of this field.  <a href="classmilvus_1_1FieldSchema.html#a1d176a87975bf0bb300f1d6ff4e8705a">More...</a><br /></td></tr>
 <tr class="separator:a1d176a87975bf0bb300f1d6ff4e8705a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -541,6 +550,26 @@ Public Member Functions</h2></td></tr>
 
 <p><a class="el" href="classmilvus_1_1Field.html" title="Base interface of a columnar field in a query, search or DML result.">Field</a> item's id is clustering key or not. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if this field is a clustering key. </dd></dl>
+
+</div>
+</div>
+<a id="a04d8f15add40f4cfb08904a49ee8fb83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04d8f15add40f4cfb08904a49ee8fb83">&#9670;&nbsp;</a></span>IsElementNullable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool milvus::FieldSchema::IsElementNullable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get whether a nested Array sub-field's inner values (leaves) can be null. </p>
+<p>Applies only to a nested Array sub-field used as a struct sub-field: true means each value inside the inner Array can be null, while the inner Array itself being null is controlled by the sub-field's nullable flag. Plain scalar/vector sub-fields express element-level null with WithNullable (mapped to wire element_nullable); setting this flag on a non-Array sub-field is rejected on create/add. </p><dl class="section return"><dt>Returns</dt><dd>true if the inner Array leaves are nullable. </dd></dl>
 
 </div>
 </div>
@@ -900,6 +929,32 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">dimension</td><td>the dimension. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aba6251b27fa4a28878d77be84780c140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba6251b27fa4a28878d77be84780c140">&#9670;&nbsp;</a></span>SetElementNullable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void milvus::FieldSchema::SetElementNullable </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>element_nullable</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set whether a nested Array sub-field's inner values (leaves) can be null. </p>
+<p>Applies only to a nested Array sub-field used as a struct sub-field: true permits null values inside the inner Array, while the inner Array itself being null is controlled by the sub-field's nullable flag. Plain scalar/vector sub-fields express element-level null with WithNullable; setting this flag on a non-Array sub-field is rejected on create/add. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">element_nullable</td><td>the element nullable. </td></tr>
   </table>
   </dd>
 </dl>
@@ -1388,6 +1443,32 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">dimension</td><td>the dimension. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad2c8c0dbd875d0c5595b0c2316d1eda8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2c8c0dbd875d0c5595b0c2316d1eda8">&#9670;&nbsp;</a></span>WithElementNullable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmilvus_1_1FieldSchema.html">FieldSchema</a>&amp; milvus::FieldSchema::WithElementNullable </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>element_nullable</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set whether a nested Array sub-field's inner values (leaves) can be null. </p>
+<p>Applies only to a nested Array sub-field used as a struct sub-field: true permits null values inside the inner Array, while the inner Array itself being null is controlled by the sub-field's nullable flag. Plain scalar/vector sub-fields express element-level null with WithNullable; setting this flag on a non-Array sub-field is rejected on create/add. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">element_nullable</td><td>the element nullable. </td></tr>
   </table>
   </dd>
 </dl>
