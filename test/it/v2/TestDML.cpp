@@ -41,7 +41,8 @@ CreateConnectedV2Client(testing::StrictMock<::milvus::MilvusMockedService>& serv
 }
 
 void
-FillPartialUpdateSchema(milvus::proto::milvus::DescribeCollectionResponse* response, bool include_tags = true) {
+FillPartialUpdateSchema(milvus::proto::milvus::DescribeCollectionResponse* response, bool include_tags = true,
+                        bool include_version = false) {
     auto* schema = response->mutable_schema();
 
     auto* id = schema->add_fields();
@@ -68,6 +69,14 @@ FillPartialUpdateSchema(milvus::proto::milvus::DescribeCollectionResponse* respo
     auto* dim = vector->add_type_params();
     dim->set_key("dim");
     dim->set_value("2");
+
+    if (include_version) {
+        // a non-PK Int64 version column eligible as the write-condition field
+        auto* version = schema->add_fields();
+        version->set_name("version");
+        version->set_data_type(milvus::proto::schema::DataType::Int64);
+        version->set_nullable(true);
+    }
 }
 
 void
@@ -266,6 +275,80 @@ TEST_F(UnconnectMilvusMockedTest, UpsertFieldPartialUpdateOps) {
     auto status = client->Upsert(request, response);
     EXPECT_TRUE(status.IsOk()) << status.Message();
     EXPECT_EQ(response.Results().UpsertCount(), 1);
+}
+
+TEST_F(UnconnectMilvusMockedTest, UpsertWriteConditionSendsConditionAndImpliesPartialUpdate) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    EXPECT_CALL(service_, DescribeCollection(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const ::milvus::proto::milvus::DescribeCollectionRequest*,
+                     milvus::proto::milvus::DescribeCollectionResponse* response) {
+            FillPartialUpdateSchema(response, true, true);
+            return ::grpc::Status{};
+        });
+
+    EXPECT_CALL(service_, Upsert(_, _, _))
+        .WillOnce([](::grpc::ServerContext*, const milvus::proto::milvus::UpsertRequest* request,
+                     milvus::proto::milvus::MutationResult* response) {
+            EXPECT_EQ(request->collection_name(), "partial_update_coll");
+            EXPECT_TRUE(request->partial_update());
+            if (!request->has_write_condition()) {
+                ADD_FAILURE() << "Expected a write condition";
+                return ::grpc::Status{};
+            }
+            EXPECT_EQ(request->write_condition().field(), "version");
+            EXPECT_EQ(request->write_condition().op(), milvus::proto::milvus::WriteCondition::GT);
+            EXPECT_EQ(request->write_condition().on_missing(), milvus::proto::milvus::WriteCondition::ERROR_IF_MISSING);
+            // the write-condition field must be present in the payload, otherwise a
+            // regression that drops the version column from row conversion would pass
+            bool version_sent = false;
+            for (const auto& field : request->fields_data()) {
+                if (field.field_name() == "version") {
+                    version_sent = true;
+                }
+            }
+            EXPECT_TRUE(version_sent);
+            response->mutable_status()->set_code(0);
+            response->set_upsert_cnt(1);
+            response->mutable_ids()->mutable_int_id()->add_data(1);
+            response->add_succ_index(0);
+            return ::grpc::Status{};
+        });
+
+    milvus::EntityRow row;
+    row["id"] = 1;
+    row["tags"] = nlohmann::json::array({"new_tag"});
+    row["version"] = 5;
+
+    milvus::WriteCondition condition("version", milvus::WriteCondition::Op::GT);
+    condition.WithOnMissing(milvus::WriteCondition::MissingRowPolicy::ERROR_IF_MISSING);
+
+    milvus::UpsertRequest request;
+    request.WithCollectionName("partial_update_coll").AddRowData(std::move(row)).WithWriteCondition(condition);
+
+    milvus::UpsertResponse response;
+    auto status = client->Upsert(request, response);
+    EXPECT_TRUE(status.IsOk()) << status.Message();
+    EXPECT_EQ(response.Results().UpsertCount(), 1);
+    EXPECT_EQ(response.Results().SuccIndex(), (std::vector<uint32_t>{0}));
+    ASSERT_TRUE(response.Results().IdArray().IsIntegerID());
+    EXPECT_EQ(response.Results().IdArray().IntIDArray(), (std::vector<int64_t>{1}));
+}
+
+TEST_F(UnconnectMilvusMockedTest, UpsertRejectsEmptyWriteConditionField) {
+    auto client = CreateConnectedV2Client(service_, server_.ListenPort());
+
+    milvus::EntityRow row;
+    row["id"] = 1;
+    milvus::WriteCondition condition;
+    milvus::UpsertRequest request;
+    request.WithCollectionName("partial_update_coll").AddRowData(std::move(row)).WithWriteCondition(condition);
+
+    milvus::UpsertResponse response;
+    auto status = client->Upsert(request, response);
+    EXPECT_FALSE(status.IsOk());
+    EXPECT_EQ(status.Code(), milvus::StatusCode::INVALID_ARGUMENT);
+    EXPECT_NE(status.Message().find("WriteCondition field cannot be empty"), std::string::npos);
 }
 
 TEST_F(UnconnectMilvusMockedTest, UpsertStructPathReplaceSendsOnlySelectedChild) {

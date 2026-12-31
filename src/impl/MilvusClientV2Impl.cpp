@@ -2052,6 +2052,9 @@ MilvusClientV2Impl::upsert(const UpsertRequest& request, UpsertResponse& respons
     std::vector<proto::schema::FieldData> rpc_fields;
     CollectionDescPtr collection_desc;
     auto validate = [this, &endpoint, &database_name, &request, &collection_desc, &rpc_fields]() {
+        if (request.HasWriteCondition() && request.GetWriteCondition().Field().empty()) {
+            return Status{StatusCode::INVALID_ARGUMENT, "WriteCondition field cannot be empty"};
+        }
         auto status = getCollectionDesc(endpoint, database_name, request.CollectionName(), false, collection_desc);
         if (!status.IsOk()) {
             return status;
@@ -2124,6 +2127,13 @@ MilvusClientV2Impl::upsert(const UpsertRequest& request, UpsertResponse& respons
         rpc_request.set_partial_update(request.PartialUpdate());
         rpc_request.set_rls_principal(request.RLSPrincipal());
         rpc_request.set_skip_rls(request.SkipRLS());
+        if (request.HasWriteCondition()) {
+            auto* rpc_write_condition = rpc_request.mutable_write_condition();
+            rpc_write_condition->set_field(request.GetWriteCondition().Field());
+            rpc_write_condition->set_op(WriteConditionOpCast(request.GetWriteCondition().GetOp()));
+            rpc_write_condition->set_on_missing(
+                WriteConditionMissingRowPolicyCast(request.GetWriteCondition().OnMissing()));
+        }
         for (const auto& field_op : request.FieldOps()) {
             auto* rpc_field_op = rpc_request.add_field_ops();
             rpc_field_op->set_field_name(field_op.FieldName());
@@ -2143,6 +2153,9 @@ MilvusClientV2Impl::upsert(const UpsertRequest& request, UpsertResponse& respons
         results.SetIdArray(std::move(id_array));
         results.SetTimestamp(rpc_response.timestamp());
         results.SetUpsertCount(static_cast<uint64_t>(rpc_response.upsert_cnt()));
+        if (request.HasWriteCondition()) {
+            results.SetSuccIndex({rpc_response.succ_index().begin(), rpc_response.succ_index().end()});
+        }
         FillDmlCost(rpc_response.status(), results);
         response.SetResults(std::move(results));
 

@@ -42,6 +42,7 @@
 #include "milvus/types/RestoreSnapshotState.h"
 #include "milvus/types/SearchResults.h"
 #include "milvus/types/SegmentInfo.h"
+#include "milvus/types/WriteCondition.h"
 
 namespace milvus {
 
@@ -56,6 +57,12 @@ FunctionTypeCast(FunctionType type);
 
 proto::schema::FieldPartialUpdateOp::OpType
 FieldPartialUpdateOpTypeCast(FieldPartialUpdateOp::OpType type);
+
+proto::milvus::WriteCondition::Op
+WriteConditionOpCast(WriteCondition::Op op);
+
+proto::milvus::WriteCondition::MissingRowPolicy
+WriteConditionMissingRowPolicyCast(WriteCondition::MissingRowPolicy on_missing);
 
 FunctionType
 FunctionTypeCast(proto::schema::FunctionType type);

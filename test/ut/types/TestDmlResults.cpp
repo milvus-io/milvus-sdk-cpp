@@ -51,6 +51,13 @@ TEST_F(DmlResultsTest, UpsertCount) {
     EXPECT_EQ(dml_results.UpsertCount(), 75);
 }
 
+TEST_F(DmlResultsTest, SuccIndex) {
+    milvus::DmlResults dml_results;
+    EXPECT_TRUE(dml_results.SuccIndex().empty());
+    dml_results.SetSuccIndex({0, 1, 3});
+    EXPECT_EQ(dml_results.SuccIndex(), (std::vector<uint32_t>{0, 1, 3}));
+}
+
 TEST_F(DmlResultsTest, Cost) {
     milvus::DmlResults dml_results;
     EXPECT_EQ(dml_results.Cost(), -1);

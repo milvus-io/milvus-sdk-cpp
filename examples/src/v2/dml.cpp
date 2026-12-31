@@ -26,6 +26,7 @@ const char* const collection_name = "CPP_V2_DML";
 const char* const field_id = "pk";
 const char* const field_vector = "vector";
 const char* const field_text = "text";
+const char* const field_version = "version";
 const uint32_t dimension = 4;
 
 void
@@ -49,6 +50,7 @@ buildCollection(milvus::MilvusClientV2Ptr& client, bool auto_id) {
     collection_schema->AddField(
         milvus::FieldSchema(field_vector, milvus::DataType::FLOAT_VECTOR).WithDimension(dimension));
     collection_schema->AddField(milvus::FieldSchema(field_text, milvus::DataType::VARCHAR).WithMaxLength(100));
+    collection_schema->AddField(milvus::FieldSchema(field_version, milvus::DataType::INT64).WithNullable(true));
 
     auto status = client->DropCollection(milvus::DropCollectionRequest().WithCollectionName(collection_name));
     status = client->CreateCollection(
@@ -140,6 +142,7 @@ query(milvus::MilvusClientV2Ptr& client, const std::string& filter, milvus::Cons
                        .AddOutputField(field_id)
                        .AddOutputField(field_text)
                        .AddOutputField(field_vector)
+                       .AddOutputField(field_version)
                        .WithConsistencyLevel(level);
 
     std::cout << "Query with expression: " << filter << std::endl;
@@ -234,6 +237,49 @@ doDml(milvus::MilvusClientV2Ptr& client, bool auto_id) {
     // the previous query has used SESSION to ensure the data is upsert action is consumed,
     // we can use EVENTUALLY level to ignore dml consistency check(in the server side)
     printRowCount(client, milvus::ConsistencyLevel::EVENTUALLY);
+
+    // conditional upsert: only commit when the incoming version is >= the stored version.
+    // The condition implies a partial update, so omitted fields stay unchanged.
+    // Reuse the first partially-updated row as the version-guarded target.
+    const int64_t cond_id = updated_ids[0];
+    milvus::EntityRow cond_seed;
+    cond_seed[field_id] = cond_id;
+    cond_seed[field_version] = 1;
+    cond_seed[field_text] = "version 1";
+    milvus::UpsertResponse resp_cond;
+    status = client->Upsert(
+        milvus::UpsertRequest().WithCollectionName(collection_name).WithRowsData({cond_seed}).WithPartialUpdate(true),
+        resp_cond);
+    util::CheckStatus("conditional upsert seed", status);
+
+    milvus::WriteCondition condition(field_version, milvus::WriteCondition::Op::GTE);
+    condition.WithOnMissing(milvus::WriteCondition::MissingRowPolicy::ERROR_IF_MISSING);
+
+    milvus::EntityRow cond_update;
+    cond_update[field_id] = cond_id;
+    cond_update[field_version] = 5;
+    cond_update[field_text] = "version 5";
+    status = client->Upsert(milvus::UpsertRequest()
+                                .WithCollectionName(collection_name)
+                                .WithRowsData({cond_update})
+                                .WithWriteCondition(condition),
+                            resp_cond);
+    util::CheckStatus("conditional upsert", status);
+
+    // a stale write (incoming version 3 < stored version 5) is skipped by the condition
+    milvus::EntityRow cond_stale;
+    cond_stale[field_id] = cond_id;
+    cond_stale[field_version] = 3;
+    cond_stale[field_text] = "stale write";
+    status = client->Upsert(milvus::UpsertRequest()
+                                .WithCollectionName(collection_name)
+                                .WithRowsData({cond_stale})
+                                .WithWriteCondition(condition),
+                            resp_cond);
+    util::CheckStatus("conditional upsert stale write", status);
+
+    // the version-guarded row keeps the highest committed version
+    query(client, combineFilterExpr({cond_id}), milvus::ConsistencyLevel::SESSION);
 
     // delete the two items
     std::cout << "Delete with expression: " << filter << std::endl;

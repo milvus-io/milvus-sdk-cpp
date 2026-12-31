@@ -22,6 +22,7 @@
 #include "./InsertRequest.h"
 #include "milvus/Export.h"
 #include "milvus/types/FieldPartialUpdateOp.h"
+#include "milvus/types/WriteCondition.h"
 
 namespace milvus {
 
@@ -169,9 +170,43 @@ class MILVUS_SDK_API UpsertRequest : public InsertRequest {
     UpsertRequest&
     AddFieldOp(FieldPartialUpdateOp field_op);
 
+    /**
+     * @brief Get the row-level version comparison condition.
+     * @return the write condition.
+     */
+    const WriteCondition&
+    GetWriteCondition() const;
+
+    /**
+     * @brief Set the row-level version comparison condition.
+     * The condition implies a partial update; only the specified fields are
+     * updated while others remain unchanged.
+     * @param [in] write_condition the write condition.
+     */
+    void
+    SetWriteCondition(const WriteCondition& write_condition);
+
+    /**
+     * @brief Set the row-level version comparison condition.
+     * The condition implies a partial update; only the specified fields are
+     * updated while others remain unchanged.
+     * @param [in] write_condition the write condition.
+     */
+    UpsertRequest&
+    WithWriteCondition(const WriteCondition& write_condition);
+
+    /**
+     * @brief Get whether a write condition is set.
+     * @return true when a write condition is set, false otherwise.
+     */
+    bool
+    HasWriteCondition() const;
+
  private:
     bool partial_update_{false};
     std::vector<FieldPartialUpdateOp> field_ops_;
+    WriteCondition write_condition_;
+    bool has_write_condition_{false};
 };
 
 }  // namespace milvus

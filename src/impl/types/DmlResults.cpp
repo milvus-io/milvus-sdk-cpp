@@ -16,6 +16,8 @@
 
 #include "milvus/types/DmlResults.h"
 
+#include <utility>
+
 namespace milvus {
 
 const IDArray&
@@ -71,6 +73,16 @@ DmlResults::UpsertCount() const {
 void
 DmlResults::SetUpsertCount(uint64_t count) {
     upsert_cnt_ = count;
+}
+
+const std::vector<uint32_t>&
+DmlResults::SuccIndex() const {
+    return succ_index_;
+}
+
+void
+DmlResults::SetSuccIndex(std::vector<uint32_t> succ_index) {
+    succ_index_ = std::move(succ_index);
 }
 
 int64_t

@@ -210,7 +210,7 @@
 #include "types/RowPolicyType.h"
 #include "types/RunningRequestInfo.h"
 #include "types/RunningRequestNodeResult.h"
-
+#include "types/WriteCondition.h"
 /**
  *  @brief namespace milvus
  */
